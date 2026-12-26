@@ -26,10 +26,13 @@ if (-not $Python) { $Python = Join-Path $root '.venv\Scripts\python.exe' }
 if (-not (Test-Path -LiteralPath $Python)) { throw "Python not found: $Python" }
 
 $guid = [Guid]::NewGuid().ToString('N')
+# Per-launch token: the listening host accepts a connection only after
+# {"op":"hello","token":...} (the Python host client sends it from this env var).
+$token = [Guid]::NewGuid().ToString('N') + [Guid]::NewGuid().ToString('N')
 $portFile = Join-Path $env:TEMP ("gx3port_$guid.txt")
 $outLog = Join-Path $env:TEMP ("gx3host_$guid.out.log")
 $errLog = Join-Path $env:TEMP ("gx3host_$guid.err.log")
-$proc = Start-Process -FilePath $HostExe -ArgumentList @('--listen', $portFile) -PassThru -WindowStyle Hidden `
+$proc = Start-Process -FilePath $HostExe -ArgumentList @('--listen', $portFile, '--token', $token) -PassThru -WindowStyle Hidden `
     -RedirectStandardOutput $outLog -RedirectStandardError $errLog
 
 $port = ''
@@ -42,6 +45,7 @@ while (-not (Test-Path -LiteralPath $portFile)) {
 $port = (Get-Content -LiteralPath $portFile -Raw).Trim()
 
 $env:GXW3HOST_PORT = $port
+$env:GXW3HOST_TOKEN = $token
 $env:PYTHONPATH = $root
 $env:PYTHONUTF8 = '1'
 $code = 0
@@ -61,8 +65,10 @@ try {
         $stream = $client.GetStream()
         $writer = New-Object System.IO.StreamWriter($stream, (New-Object System.Text.UTF8Encoding($false)))
         $writer.AutoFlush = $true
-        $writer.WriteLine('{"op":"shutdown"}')
         $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
+        $writer.WriteLine('{"op":"hello","token":"' + $token + '"}')
+        $null = $reader.ReadLine()
+        $writer.WriteLine('{"op":"shutdown"}')
         $null = $reader.ReadLine()
         $client.Close()
     } catch { }

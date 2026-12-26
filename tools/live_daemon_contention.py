@@ -1346,6 +1346,7 @@ def main(argv=None):
         return EXIT_REFUSED
     # The daemon must own its host; never reuse the gx3ctl.ps1 wrapper host.
     os.environ.pop("GXW3HOST_PORT", None)
+    os.environ.pop("GXW3HOST_TOKEN", None)
     try:
         copy, created = copy_project(source, run_dir)
     except OSError as exc:

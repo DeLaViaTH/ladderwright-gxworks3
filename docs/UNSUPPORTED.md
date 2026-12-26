@@ -14,13 +14,14 @@ have offline regression tests only (STATUS §12).
 
 ## 1. Real PLC, SLMP and C4 — refused by the control plane
 
-**Scope — Python control plane only, not a host security boundary.**  `REAL_PLC_DISABLED` is enforced by
-`gxw3ctl`.  `host/Gxw3Host.cs` is a raw local capability bridge that still implements the raw OpenIF
-online/transfer operations (`online_open`, `set_run_status`, `download`, `upload_project`, ...) and whose
-loopback TCP endpoint accepts the first local connection **without authentication or a handshake token**.  A
-process or agent that can execute code on the machine can bypass `gxw3ctl` (or call GX Works3 COM directly);
-receipts and flags are likewise forgeable by the same account.  **Do not run on a workstation connected to a
-real PLC.**  See README "Trust boundary".
+**Scope — control-plane policy plus partial host hardening, still not a security boundary.**  `REAL_PLC_DISABLED`
+is enforced by `gxw3ctl`.  The default `host/Gxw3Host.cs` build compiles out the real-PLC-only host operations
+(`online_close`, `logon`, `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
+`slmp_close`) and a listening host requires the per-launch `hello` token passed by `gx3ctl.ps1`.  However,
+`online_open`, `download` and `upload` remain callable because the simulator path uses the same OpenIF calls,
+and the token is only an accident guard: same-user code can read the launch arguments/environment, launch its
+own host or call GX Works3 COM directly; receipts and flags are likewise forgeable.  **Do not run on a
+workstation connected to a real PLC.**  See README "Trust boundary".
 
 - **Real PLC is hard-disabled in the control plane** (`C4`): `policy.assert_allowed` refuses every
   C4 operation with `REAL_PLC_DISABLED` (exit 2) before any host call —

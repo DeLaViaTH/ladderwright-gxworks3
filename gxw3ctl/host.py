@@ -2,8 +2,15 @@
 
 Two ways to reach a host:
   * the host already listens on a loopback port (``GXW3HOST_PORT`` or ``port=``);
+    a listening host started by ``gx3ctl.ps1`` additionally requires a
+    per-launch handshake token, read from ``GXW3HOST_TOKEN`` and sent as the
+    first line ``{"op":"hello","token":...}``.  This is an accident guard
+    against stray local clients, not a security boundary (same-user code can
+    read the environment and launch its own host);
   * this process starts a host itself (needs a medium-integrity process and an
-    ASCII exe path, because the hidden GX Works3 starts with that token/path).
+    ASCII exe path, because the hidden GX Works3 starts with that token/path);
+    the host connects back to a private listener owned by this client, so no
+    handshake token is involved.
 
 Every request has a per-operation socket timeout.  A dead host or an I/O error
 raises :class:`HostError` (or :class:`Gx3Error` for timeout) — callers must not
@@ -205,6 +212,9 @@ class Host:
                 raise HostUnreachable("cannot connect to host port %s: %s" % (port, exc))
             self._sock.settimeout(op_timeout("ping"))
             self._stream = self._sock.makefile("rwb")
+            token = os.environ.get("GXW3HOST_TOKEN")
+            if token:
+                self._authenticate(token, startup_timeout)
             return
 
         exe = exe or os.environ.get("GXW3HOST_EXE") or DEFAULT_HOST_EXE
@@ -246,6 +256,24 @@ class Host:
             self._listener = None
         self._sock.settimeout(op_timeout("ping"))
         self._stream = self._sock.makefile("rwb")
+
+    def _authenticate(self, token, timeout):
+        """Send the hello handshake a listening gx3ctl.ps1 host requires."""
+        try:
+            self._sock.settimeout(float(timeout))
+            self._stream.write(
+                json.dumps({"op": "hello", "token": token}).encode("utf-8") + b"\n")
+            self._stream.flush()
+            line = self._stream.readline()
+            resp = json.loads(line.decode("utf-8")) if line else None
+        except (OSError, ValueError) as exc:
+            self._close_transport()
+            raise HostUnreachable("host hello handshake failed: %s" % exc)
+        if not isinstance(resp, dict) or not resp.get("ok"):
+            self._close_transport()
+            detail = resp.get("error") if isinstance(resp, dict) else "no response"
+            raise HostUnreachable("host rejected the launch token: %s" % detail)
+        self._sock.settimeout(op_timeout("ping"))
 
     @property
     def pid(self):

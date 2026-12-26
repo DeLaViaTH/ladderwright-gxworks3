@@ -7,15 +7,28 @@ the authoritative status is [STATUS.md](STATUS.md) /
 [docs/experiments/](experiments/).  No new `verified` capability is claimed by
 documentation changes alone.
 
+## Unreleased — post-publication (2026-12-26)
+
+- **Docs truth pass (P0a):** reconciled test-count snapshots (670 tests / 12 skipped current after P0b;
+  663 before the host-hardening tests; 622 pre-review; 576 audit snapshot — STATUS §11); renamed the
+  "independent" review/audit wording to separate-agent AI review (not an external human audit); added an
+  explicit trust-boundary section (real-PLC refusal is a control-plane policy, not a host security boundary);
+  stated Windows-only platform support and the remaining post-review live-verification gap (STATUS §12).
+- **Host hardening (P0b):** the default `host/Gxw3Host.cs` build compiles out the real-PLC-only operations
+  (`online_close`, `logon`, `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
+  `slmp_close`; rebuild with `GXW3HOST_ALLOW_REAL_PLC` re-enables them in the host, the Python control
+  plane still refuses C4).  A listening host requires a per-launch `hello` token (`--token` /
+  `GXW3HOST_TOKEN`), implemented in `gx3ctl.ps1` and `gxw3ctl/host.py`.  `bin/Gxw3Host.exe` rebuilt and
+  `registry/host.json` re-pinned.  Still not a security boundary: `online_open`, `download` and `upload`
+  stay callable for the simulator path and same-user code can bypass the control plane.  New tests:
+  `tests/test_host_hardening.py` (7); live tools strip `GXW3HOST_TOKEN` alongside the port.  Local host
+  smoke: no-hello rejected (exit 3), hello accepted, the 8 C4-only ops returned `REAL_PLC_DISABLED`, shutdown
+  exit 0.  No GX project session was run for this change.
+
 ## 0.3.0 — first public release (Ladderwright) — 2026-12-26
 
 - Repository renamed from `DeLaViaTH/ladderwright` to **`DeLaViaTH/ladderwright-gxworks3`** so the name says
   which IDE it targets (GX Works3); GitHub redirects the old URLs.
-- **Docs truth pass (2026-12-26, post-publication):** reconciled test-count snapshots (663 tests / 12
-  skipped current; 622 pre-review; 576 audit snapshot — STATUS §11); renamed the "independent"
-  review/audit wording to separate-agent AI review (not an external human audit); added an explicit
-  trust-boundary warning (real-PLC refusal is a Python control-plane policy, not a host security boundary);
-  stated Windows-only platform support and the remaining post-review live-verification gap (STATUS §12).
 - Renamed the public project to **Ladderwright** (repository `DeLaViaTH/ladderwright-gxworks3`); the CLI and package
   stay `gxw3ctl`.  The public tree excludes vendor sample projects, bundled Python / venv, third-party study
   checkouts (`refs/`), raw live-work dirs and the stale pre-upgrade `AGENT_PROMPT.md`.  Local Windows user
@@ -370,8 +383,8 @@ documentation changes alone.
 - full offline suite `& '.venv\Scripts\python.exe' -m unittest discover -s
   tests -t .` → **`Ran 622 tests`, `OK` (exit 0)**, measured 2026-12-26
   ~18:07 +07:00 (576 at the t29 final audit; +9 t43, +29 t44, +1 t48, +7 t49).
-  Historical snapshot: the 41 review regression tests were added afterwards, making the current
-  Windows count **663 tests / 12 skipped**; see STATUS §11.
+  Historical snapshot: the 41 review regression tests were added afterwards (663 tests), and the 7
+  host-hardening tests after that (670 tests / 12 skipped current); see STATUS §11.
   Earlier counts (128 / 116 / 217 / 357 / 484 / 514 / 520 / 575 / 576 / 585 /
   614) are historical or intermediate; audit documents keep their snapshot
   counts with a note.

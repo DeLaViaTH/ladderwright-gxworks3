@@ -204,7 +204,7 @@ def latest_results_path(run_dir):
 def clean_session_env(environ=None):
     """Strip host/session overrides so the daemon owns its host and the registry wins."""
     environ = os.environ if environ is None else environ
-    for key in ("GXW3HOST_PORT", "GX3_SESSION_PORT", "GX3_SESSION_TOKEN"):
+    for key in ("GXW3HOST_PORT", "GXW3HOST_TOKEN", "GX3_SESSION_PORT", "GX3_SESSION_TOKEN"):
         environ.pop(key, None)
     return environ
 

@@ -1606,11 +1606,13 @@ class ResultsJsonShapeTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 class ChildEnvTest(unittest.TestCase):
     def test_child_env_strips_session_vars_and_sets_pythonpath(self):
-        base = {"GXW3HOST_PORT": "1234", "GX3_SESSION_PORT": "5678",
+        base = {"GXW3HOST_PORT": "1234", "GXW3HOST_TOKEN": "host-secret",
+                "GX3_SESSION_PORT": "5678",
                 "GX3_SESSION_TOKEN": "secret", "PYTHONPATH": "C:/other",
                 "KEEP": "yes"}
         env = tool.child_env(root="C:/repo", base=base)
-        for key in ("GXW3HOST_PORT", "GX3_SESSION_PORT", "GX3_SESSION_TOKEN"):
+        for key in ("GXW3HOST_PORT", "GXW3HOST_TOKEN", "GX3_SESSION_PORT",
+                    "GX3_SESSION_TOKEN"):
             self.assertNotIn(key, env)
         self.assertEqual(env["KEEP"], "yes")
         self.assertEqual(env["PYTHONPATH"], "C:/repo" + os.pathsep + "C:/other")
@@ -1625,7 +1627,8 @@ class ChildEnvTest(unittest.TestCase):
         self.assertEqual(env["PYTHONUTF8"], "1")
 
     def test_clean_session_env(self):
-        env = {"GXW3HOST_PORT": "1", "GX3_SESSION_PORT": "2", "GX3_SESSION_TOKEN": "3",
+        env = {"GXW3HOST_PORT": "1", "GXW3HOST_TOKEN": "h", "GX3_SESSION_PORT": "2",
+               "GX3_SESSION_TOKEN": "3",
                "GX3_STATE_DIR": "C:/state", "PATH": "x"}
         same = tool.clean_session_env(env)
         self.assertIs(same, env)

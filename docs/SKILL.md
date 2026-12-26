@@ -38,9 +38,10 @@ Simulator3 for simulation).  Repo: `D:\work\gxw3-control`.
    mutating call after `outcome_unknown` or `HOST_TIMEOUT` (exit 124) — read
    the receipt, file sha and flags first.
 4. **Real PLC / SLMP / C4 is refused in the `gxw3ctl` control plane**
-   (`REAL_PLC_DISABLED`; host raw ops are not a security boundary — never run
-   on a machine connected to a real PLC); never move, resize or reposition GX
-   windows (target-bound `simui` buttons only).
+   (`REAL_PLC_DISABLED`); the default host compiles out the C4-only ops and a
+   listening host requires the launch-token hello, but this is still not a
+   security boundary — never run on a machine connected to a real PLC.  Never
+   move, resize or reposition GX windows (target-bound `simui` buttons only).
 
 ## Call convention
 

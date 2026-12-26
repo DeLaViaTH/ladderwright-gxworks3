@@ -53,9 +53,11 @@ As of 2026-12-26.  Short, enforceable rules; the details are in
   host.  Close the GUI project, work on a copy, publish with `--apply`.
 - **Real PLC / SLMP / C4 is hard-off in the `gxw3ctl` control plane**
   (`REAL_PLC_DISABLED`).  Do not try to re-enable it with env/flags/artifacts;
-  `--allow-real-plc` is ignored.  This is a Python-layer policy only: the C#
-  host still exposes raw online/transfer operations and its loopback endpoint
-  has no auth handshake.  Never run on a machine connected to a real PLC.
+  `--allow-real-plc` is ignored.  The default host build also compiles out the
+  real-PLC-only host ops and a listening host requires the launch-token hello,
+  but `online_open`/`download`/`upload` stay callable for the simulator path and
+  same-user code can bypass the guard.  Never run on a machine connected to a
+  real PLC.
 - **Window-layout invariant (C-1):** never minimize, move, resize or
   reposition GX Works3 / GX Simulator3 windows; only target-bound button
   clicks (`simui` RUN/STOP/RESET); new GUI/UIA paths need

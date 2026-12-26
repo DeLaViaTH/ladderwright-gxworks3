@@ -97,6 +97,7 @@ def main():
         return
     # The daemon must own its host; never reuse this script's wrapper host port.
     os.environ.pop("GXW3HOST_PORT", None)
+    os.environ.pop("GXW3HOST_TOKEN", None)
     copy = os.path.join(WORK, "project.gx3")
     shutil.copy2(SOURCE, copy)
     results["copy_sha_before"] = state.sha256_file(copy)

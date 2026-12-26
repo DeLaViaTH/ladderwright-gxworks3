@@ -90,11 +90,18 @@ Because "the agent changed my PLC project" has to be *checkable*. Ladderwright i
 `REAL_PLC_DISABLED`, attach read-only, preview→token→apply and receipts are enforced by the Python control
 plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security boundary**:
 
-- `host/Gxw3Host.cs` is a raw local capability bridge. It still implements the OpenIF calls for `online_open`,
-  `set_run_status`, `download`, `upload_project` and others, and its loopback TCP endpoint accepts the first
-  local connection **without authentication or a handshake token**.
-- Any process or agent that can execute code on the machine can bypass `gxw3ctl` — by talking to the host or
-  by calling GX Works3 COM directly. Receipts and flags can likewise be forged by the same account.
+- **Default host build:** the real-PLC-only host operations (`online_close`, `logon`, `set_status_mode`,
+  `set_run_status`, `upload_project`, `slmp`, `slmp_open`, `slmp_close`) are compiled out and return
+  `REAL_PLC_DISABLED` (`host/Gxw3Host.cs`, `#if GXW3HOST_ALLOW_REAL_PLC`; a source rebuild can re-enable
+  them — the Python control plane still refuses C4).
+- **Listening host (`gx3ctl.ps1`):** the host requires a per-launch token as the first line
+  `{"op":"hello","token":...}`; the wrapper generates it (`--token`) and passes it to the Python client as
+  `GXW3HOST_TOKEN`. A connection without the hello line is rejected and the host exits 3.
+- **What remains:** `online_open`, `download` and `upload` are still callable on the host because the
+  simulator path uses the same OpenIF calls (`sim_start → online_open → download`). The host cannot tell
+  whether a project's connection destination is a simulator or a real PLC. The hello token is only an accident
+  guard: same-user code can read the launch arguments/environment, launch its own host, or call GX Works3
+  COM directly. Receipts and flags can likewise be forged by the same account.
 - **Therefore: run this on a test machine or VM that is not connected to a real PLC.** Do not treat the guard
   as protection against a hostile or unrestricted agent.
 
@@ -123,7 +130,7 @@ plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security
 
 - `host/Gxw3Host.cs` — 32-bit COM host; resolves `GXW3Call.dll` methods through the real type library
   (`GXW3Call_local_tlb.txt`), opens projects with `lUserInterfaceMode=2` (hidden), and speaks newline-delimited
-  JSON on loopback TCP.
+  JSON on loopback TCP (listening mode requires the launch-token hello; C4-only ops are compiled out).
 - `gxw3ctl/` — ~11k lines of stdlib-only Python: host client, project API, authoring/validators, transaction
   pipeline, session daemon, MCP server, receipts, capability registry, offline `.gx3` reader, SLMP client.
 - `gx3ctl.ps1` — wrapper that launches the x86 host at the shell's integrity level (a low-integrity shell makes
@@ -225,7 +232,7 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows: 663 tests, 12 skipped (2026-12-26); latest green CI is authoritative
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows: 670 tests, 12 skipped (2026-12-26); latest green CI is authoritative
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -265,9 +272,11 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   (fake host / dummy socket); the live GX Works3 experiments and receipts were not re-run after them.
 - **One environment only:** Windows 11, GX Works3 1.130.0.1, FX5U, GX Simulator3. Other GX Works3 versions,
   CPU families and real PLC hardware are untested. Linux is unsupported.
-- **The real-PLC refusal is a control-plane policy, not a host-level security boundary**
+- **The real-PLC refusal is still not a host-level security boundary** even though the default host compiles
+  out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
+  `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** 663 tests / 12 skipped on Windows (2026-12-26); older docs say 622 or 576
+- **Test count is a snapshot:** 670 tests / 12 skipped on Windows (2026-12-26); older docs say 663, 622 or 576
   because they were written before later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
 - **No external human review or third-party trial is recorded yet.**
 

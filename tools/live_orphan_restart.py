@@ -70,6 +70,7 @@ def main():
         print(json.dumps({"results": RESULTS, "blocked": True}))
         return
     os.environ.pop("GXW3HOST_PORT", None)
+    os.environ.pop("GXW3HOST_TOKEN", None)
     copy = os.path.join(WORK, "orphan.gx3")
     shutil.copy2(SOURCE, copy)
     results["source_sha"] = state.sha256_file(SOURCE)

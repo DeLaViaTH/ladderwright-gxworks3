@@ -31,17 +31,27 @@ internal static class Program
         string dll = null;
         string selftest = null;
         string listenFile = null;
+        string token = null;
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i] == "--connect" && i + 1 < args.Length) port = int.Parse(args[++i]);
             else if (args[i] == "--listen" && i + 1 < args.Length) listenFile = args[++i];
             else if (args[i] == "--dll" && i + 1 < args.Length) dll = args[++i];
             else if (args[i] == "--selftest" && i + 1 < args.Length) selftest = args[++i];
+            else if (args[i] == "--token" && i + 1 < args.Length) token = args[++i];
             else if (args[i] == "--version") { Console.WriteLine("gxw3host 0.1 (x86)"); return 0; }
         }
         if (port <= 0 && selftest == null && listenFile == null)
         {
-            Console.Error.WriteLine("usage: Gxw3Host.exe --connect PORT | --listen PORTFILE [--dll PATH]");
+            Console.Error.WriteLine("usage: Gxw3Host.exe --connect PORT | --listen PORTFILE --token TOKEN [--dll PATH]");
+            return 2;
+        }
+        // A listening host is reachable by any local process; it must not accept a
+        // connection without the per-launch token (gx3ctl.ps1 generates it).  The
+        // --connect mode talks to a private listener created by the Python client.
+        if (listenFile != null && string.IsNullOrEmpty(token))
+        {
+            Console.Error.WriteLine("--listen requires --token");
             return 2;
         }
         System.Net.Sockets.TcpListener listener = null;
@@ -82,6 +92,16 @@ internal static class Program
             using (StreamWriter writer = new StreamWriter(net, new UTF8Encoding(false)))
             {
                 writer.AutoFlush = true;
+                if (listenFile != null)
+                {
+                    // First line must be {"op":"hello","token":"..."} with the
+                    // token passed at launch.  Core.Hello builds the JSON reply;
+                    // the Python client fails with a clear HostUnreachable.
+                    string hello = reader.ReadLine();
+                    bool authed;
+                    writer.WriteLine(core.Hello(hello, token, out authed));
+                    if (!authed) return 3;
+                }
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
@@ -514,18 +534,48 @@ internal sealed unsafe class Core : IDisposable
             case "sim_state": return SimState(req);
             case "sim_start": return SimStart(req);
             case "sim_stop": return SimStop(req);
+            // Shared with the simulator path: Project.download() sends
+            // sim_start -> online_open -> download, so these three stay callable.
+            // A direct host caller can therefore still attempt a transfer; the
+            // host has no notion of "this project is connected to a real PLC".
+            // See README "Trust boundary" / docs/UNSUPPORTED.md section 1.
             case "online_open": return OnlineOpen(req);
-            case "online_close": return OnlineClose(req);
-            case "logon": return Logon(req);
+            case "online_close":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return OnlineClose(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
+            case "logon":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return Logon(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
             case "plc_run_status": return PlcRunStatus(req);
             case "plc_mode": return PlcMode(req);
-            case "set_status_mode": return SetStatusMode(req);
-            case "set_run_status": return SetRunStatus(req);
+            case "set_status_mode":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return SetStatusMode(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
+            case "set_run_status":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return SetRunStatus(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
             case "download_files": return DownloadFiles(req);
             case "plc_file_list": return PlcFileList(req);
             case "download": return Download(req);
             case "upload": return Upload(req);
-            case "upload_project": return UploadProject(req);
+            case "upload_project":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return UploadProject(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
             case "export_plc_format": return PlcFormatData(req, true);
             case "import_plc_format": return PlcFormatData(req, false);
             case "hardware_config": return HardwareConfig(req);
@@ -534,12 +584,51 @@ internal sealed unsafe class Core : IDisposable
             case "monitor_all": return MonitorAll(req);
             case "monitor_pou": return MonitorPou(req);
             case "read_buffer": return ReadBuffer(req);
-            case "slmp": return Slmp(req);
-            case "slmp_open": return SlmpOpen(req, true);
-            case "slmp_close": return SlmpOpen(req, false);
+            case "slmp":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return Slmp(req);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
+            case "slmp_open":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return SlmpOpen(req, true);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
+            case "slmp_close":
+#if GXW3HOST_ALLOW_REAL_PLC
+                return SlmpOpen(req, false);
+#else
+                return Json(Err("REAL_PLC_DISABLED: " + op + " is compiled out of this host build"));
+#endif
             case "shutdown": return Shutdown();
             default: return Json(Err("unknown op: " + op));
         }
+    }
+
+    internal string Hello(string helloLine, string token, out bool authed)
+    {
+        // The listening host requires {"op":"hello","token":"..."} as its first
+        // line.  This keeps stray local clients from driving the COM bridge; it
+        // is an accident guard, not a security boundary (same-user code can read
+        // the launch arguments or rebuild the host).
+        authed = false;
+        if (helloLine != null)
+        {
+            try
+            {
+                Dictionary<string, object> hreq = json.Deserialize<Dictionary<string, object>>(helloLine);
+                string hop = Convert.ToString(hreq.ContainsKey("op") ? hreq["op"] : "");
+                string htok = Convert.ToString(hreq.ContainsKey("token") ? hreq["token"] : "");
+                authed = hop == "hello" && token != null && htok != null &&
+                    string.Equals(htok, token, StringComparison.Ordinal);
+            }
+            catch (Exception) { authed = false; }
+        }
+        if (!authed)
+            return Json(Err("host authentication required (send hello with the launch token)"));
+        return Json(Ok(0, 0, new Dictionary<string, object> { { "hello", true } }));
     }
 
     internal string Handle(string line)

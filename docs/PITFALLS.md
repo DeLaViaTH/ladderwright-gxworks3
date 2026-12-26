@@ -102,12 +102,14 @@ Each item records the symptom, the evidence, and what the tool now does.
 ## 12. Real PLC is hard-off in the control plane (not a host boundary)
 - `upload-project` from a real PLC, SLMP, and download/upload to a real PLC
   return `REAL_PLC_DISABLED`; `--allow-real-plc` is accepted but ignored.
-- **Scope:** this refusal lives in the Python control plane only.
-  `host/Gxw3Host.cs` still implements `online_open`, `set_run_status`,
-  `download`, `upload_project`, ... and its loopback listener accepts the first
-  local connection without a token.  A local process/agent can bypass
-  `gxw3ctl`; never treat `REAL_PLC_DISABLED` as a host/security boundary or
-  run on a machine connected to a real PLC.
+- **Scope:** the refusal is enforced in the Python control plane.  The default
+  host build compiles out the real-PLC-only ops (`online_close`, `logon`,
+  `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
+  `slmp_close`) and a listening host requires the launch-token `hello`, but
+  `online_open`, `download` and `upload` remain callable for the simulator
+  path, the token is only an accident guard, and a local process/agent can
+  bypass `gxw3ctl` (or launch its own host).  Never treat `REAL_PLC_DISABLED`
+  as a host/security boundary or run on a machine connected to a real PLC.
 
 ## 13. A RUN program can overwrite a device you just wrote
 - **Symptom:** `write_devices(bits={"M0": 1}, words={"D100": 1234})` on the
