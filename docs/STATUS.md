@@ -8,7 +8,9 @@ Scope of this pass: it integrates the round-5/6 work (E2c live, U-12b live
 doctor/sweep, MCP per-call timeout, validators, MAIN-scan fix, audit fixes,
 U-18 doc set), the **round-6 delta** (t43 token retry-until-APPLIED G32,
 t44 G29–G31 tests, t45 live G34 per-flow logs / G22 rect measurement / G3
-host kill, G33 Factors sections), and the audit snapshots in
+host kill, G33 Factors sections), the **M0 closure t51** (E0d visible-GUI
+coexistence G1 live `20261226T214941`; E0b/E0d decisions in
+`registry/decisions.json` + `gxw3ctl/policy.py` G2; `tests/test_e0_decisions.py`), and the audit snapshots in
 [experiments/ACCEPTANCE-AUDIT-ROUND5.md](experiments/ACCEPTANCE-AUDIT-ROUND5.md)
 and [experiments/ACCEPTANCE-AUDIT-FINAL.md](experiments/ACCEPTANCE-AUDIT-FINAL.md)
 (t29).  Those audit sections are **historical**: items they flagged are fixed
@@ -42,9 +44,9 @@ matches the registry"; see `docs/PITFALLS.md`.  All 8 evidence files carry a
 
 | Milestone | Offline | Live on this machine | Overall |
 |---|---|---|---|
-| **M0 — Trust floor** | implemented + tests | E0, E1, E4a, live M1 preview/apply/publish/restore, live simulator M0 flow; **t45 live kill mid-import/mid-save (G3)** and rect-invariance measurement (G22) | **partial / substantially met, not fully closed**: visible-GUI coexistence (G1, G2) is not exercised; the live kill mid-import/mid-save is now covered (t45, G3 closed) and the window rect was re-measured with 0 changes (G22 closed); the M0-live #5 clause is PASS against the design failure table, with one literal reading PARTIAL — the mid-save sha changed after the kill (`3b6698f5…` → `fc3f5211…`) because the GX child completed the save, while the outcome stays `outcome_unknown` (disclosed, t47 addendum §3; see item 4); see gaps |
+| **M0 — Trust floor** | implemented + tests | E0, E1, E4a, live M1 preview/apply/publish/restore, live simulator M0 flow; **t45 live kill mid-import/mid-save (G3)** and rect-invariance measurement (G22); **t51 live E0d visible-GUI coexistence `20261226T214941` (G1) + E0b/E0d decision record (G2)** | **PASS — G1/G2 closed (t51), one disclosed literal-reading nuance**: a visible GX GUI project A (`ui=0`) and a hidden-host copy B (`ui=2`, different file) are separate GX processes with no window/foreground change, A usable, no attach (`data/E0-VISIBLE-COEXIST-live-results.json`); decisions in `registry/decisions.json` + `policy.py`; the M0-live #5 clause is PASS against the design failure table, with one literal reading PARTIAL — the mid-save sha changed after the kill (`3b6698f5…` → `fc3f5211…`) because the GX child completed the save, while the outcome stays `outcome_unknown` (disclosed, t47 addendum §3; see item 4) |
 | **M1 — Authoring truth** | implemented + tests | E1/E4a/E2/E2b/E2c/E4b/E5 + transaction/publish + live sim + simulator M0 flow | **PASS — 10/10 criteria per the t47 addendum** (auditor re-audit after t43–t49; G32 closed, replay after APPLIED still refused, verify-only intact): validators, ladder/comments, diff, transaction, E2/E2b/E2c paths are evidenced.  Honest qualifiers: token retry-until-APPLIED is tested **offline only** (no live retry run); U-12b stays `partial` (live sweep 13 read-only probes, not every capability); TH/EN reviewer sign-off + independent evidence review are U-18/M2 items and still open; see gaps |
-| **M2 — Surface & evidence** | session/MCP/reader/sim contract code + offline tests; U-18 docs + registry/evidence | simulator M0 flow + E5; session daemon + MCP live smoke x2; round-4 timeout/orphan; **post-t24 contention `20261226T170305` (13/13 gates)**; **MCP per-call timeout `20261226T171217` (17/17 checks)**; close-in-finally + CLI daemon/no-daemon tests (G31) | **partial** (no live run against a truly stuck host that never returns; high-contention queue fairness not benchmarked; visible-GUI coexistence open; DSH MCP-client smoke open) |
+| **M2 — Surface & evidence** | session/MCP/reader/sim contract code + offline tests; U-18 docs + registry/evidence | simulator M0 flow + E5; session daemon + MCP live smoke x2; round-4 timeout/orphan; **post-t24 contention `20261226T170305` (13/13 gates)**; **MCP per-call timeout `20261226T171217` (17/17 checks)**; close-in-finally + CLI daemon/no-daemon tests (G31) | **partial** (no live run against a truly stuck host that never returns; high-contention queue fairness not benchmarked; DSH MCP-client smoke open) |
 | **M3 — Frontier** | E2/E2b/E2c passed → INT-wired FB pins, multi-instance, FUN BOOL pin and ST callers verified on 1.130/FX5U; U-19 helper + MAIN-scan fix | staged FB (`FBCALL`) and FUN (`FUNCALL`) verified live; U-16/t16 live scan re-verify 25/25 | **partially unblocked; C4 blocked as designed** — priority P1; PRM-first / `PRM_CPU_MISMATCH` not experimentally verified; no M3 "DONE" |
 
 ## Card-by-card
@@ -57,7 +59,7 @@ acceptance list was exercised.  Remaining gaps are listed at the end.
 
 | Card | Status | Evidence / notes |
 |---|---|---|
-| U-00 E0 baseline | **Done (live)** | [experiments/E0.md](experiments/E0.md), `data/E0-results.json`, `receipts/E0-save-…json`. Gaps: visible-GUI coexistence not exercised; E0b/E0d decisions not in registry/policy (audit G1/G2). |
+| U-00 E0 baseline | **Done (live)** | [experiments/E0.md](experiments/E0.md), `data/E0-results.json`, `receipts/E0-save-…json`. **G1 closed (t51)**: E0d visible-GUI coexistence live `20261226T214941` — visible GX GUI project A (`ui=0`, GX 13964, window hwnd 16056600 rect `[289,65,2209,1124]`) + copy-first hidden host copy B (`ui=2`, GX 4616, no visible window); separate hosts/GX, foreground and A's rects unchanged, A usable (flags/POUs/export equal), no attach, shas unchanged, clean cleanup — [data/E0-VISIBLE-COEXIST-live-results.json](experiments/data/E0-VISIBLE-COEXIST-live-results.json). **G2 closed (t51)**: E0b/E0d decisions in `registry/decisions.json` + `gxw3ctl/policy.py`; `tests/test_e0_decisions.py` (7). Limits: one run; A opened by our own host (`ui=0`), not a human double-click. |
 | U-01 strict gate + cold reopen (M0) / transaction + publish (M1) | **Done (live + offline)** | `commit.py`, `transaction.py`; offline `tests/test_m0_gate.py`, `tests/test_m1_m2.py`, `tests/test_acceptance_gaps.py`. Live M1 flow below. Live kill *during* save/import is covered in t45 (run `20261226T175809`, G3): `OUTCOME_UNKNOWN` exit 1, one attempt, no retry, no orphan/lock; offline host-death tests assert `outcome_unknown`, lock release, no orphan and no retry (`test_host_death_in_session_releases_lock_and_leaves_no_orphan`, `test_import_host_death_is_outcome_unknown_without_retry`, `test_save_timeout_is_exit_124_without_retry`). |
 | U-02 backup + preview + file hash / token binding | **Done (live + offline)** | backup/restore/retention + preview/token in `state.py`/`commit.py`; live preview→apply→publish→restore. Fixed: stamp-ordered prune (PITFALLS §7); token/preview receipt separation + non-burning failed check (PITFALLS §1, §8); preview record is never overwritten by a token apply/refusal (D1 → t20/t39; `verify_receipt(_N).json` for token+dry_run verify-only). Offline: `test_no_change_local_diff_equal_is_no_op_without_import_or_save`, `test_locked_file_open_refused_before_any_host_call`, `test_receipt_write_failure_after_commit_reports_mutation_completed`. **Token retry until APPLIED (G32, t43; offline)**: `TOKEN_REPLAYED` only when `applied_at` is set; a consumed-but-not-applied token is retryable with the same token while every binding re-validates incl. `state_hash` (drift → `TOKEN_STATE_MISMATCH`); `consume_token`/`mark_token_applied` idempotent (first timestamps, TTL/bindings never refreshed); a non-committed token apply writes `rejected_receipt(_N).json` / `outcome_unknown_receipt(_N).json` / `saved_unverified_receipt(_N).json` / `no_op_receipt(_N).json` instead of `receipt.json`; `outcome_unknown` = one attempt / no auto-retry. `tests/test_token_retry_until_applied.py` (9 tests); retry-to-APPLIED tested **offline** (no live run; PITFALLS §25). The `TOKEN_REPLAYED` **catalog** entry (t49, `errors.py`; code/stage/exit unchanged, exit 2) reads message "preview token was already applied (used to the end)" with remediation "create a new preview and token; an APPLIED token cannot be reused" — that message surfaces only via a default `Gx3Error("TOKEN_REPLAYED")` / the MCP unit construction.  The real commit-pipeline refusals (`commit.py`, four sites: `pipeline_dry_run_finish`/`run_save`/`run_action`/`run_xml_change`, lines 497/709/775/1031) override the message, so the surfaced text is `TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED token cannot be reused` (message "token replayed", new remediation); `tests/test_token_replay_message.py` (7 tests) pins the catalog message/remediation, not the overridden pipeline message (audit NF5). |
 | U-03 error model + envelope + exit codes | **Done (offline + live error path)** | `errors.py`; exit-code matrix test (`tests/test_acceptance_gaps.py::ExitCodeMatrixTest`, incl. 255 only for `HOST_UNAVAILABLE`); live `GX_IMPORT_FAILED` RC 6403 = 0x1903 exit 3 (E4a bad payload; E2 same-import FBCALL with importErrors=136); `0x1AA0` → `GX_REBUILD_FAILED` exit 3 (t8). **G29 closed (t44)**: `tests/test_acceptance_gaps_final.py` (`NoErrorStringTest`, 6 tests) scans 27 `gxw3ctl/**/*.py` modules and error catalogs / CLI envelopes / API / session wire / MCP for a bare/leading `ERROR:` string (`SESSION_ERROR` legitimately contains the substring). |
@@ -91,7 +93,7 @@ acceptance list was exercised.  Remaining gaps are listed at the end.
 | U-16 session daemon + queue + locks | **Partial — live timeout/orphan + post-fix contention evidence** | `session.py`: single host, global call lock, per-project single-writer lock, per-call `inflight` map (`call_id` keyed, `queued`/`running`), stale-lock/orphan report on restart, daemon registry (`_write_registry`), per-op timeout (120 s default, 300 s build/import style, `timeout` 0.01–3600 s override), threaded accept. Live: [SESSION-MCP-LIVE](experiments/SESSION-MCP-LIVE.md) `20261226T155359` (5 calls one host, cross-target refusals); **round-4 timeout/orphan** `20261226T160519` / `20261226T160609` ([SESSION-TIMEOUT-LIVE](experiments/SESSION-TIMEOUT-LIVE.md)) — **pre-t24**; **t28 post-fix contention** `20261226T170305` (13/13 gates, warnings=[]): daemon 27708 / host 28336 / session `s-0403282ef2dd`, 5 mixed reads ok, 2 concurrent writers serialised (`write_b` `20261226T100315Z-23be39`, then `write_a` `20261226T100328Z-3b9983`; both committed, cold reopen equal), second write `open` refused `PROJECT_LOCKED` holder `s-0403282ef2dd`, re-attach `--extra` ok, read-only open ok, timeout `HOST_TIMEOUT` 124 / `outcome_unknown` / `call_id c-bf4fc5248b` with state `unknown` then late completion `recovered_after_timeout` + `unknown_at_recovery=true`, late receipt `20261226T100339Z-d98af0` committed cold reopen equal, final state `open` after a successful `info`, lock held while open / released after close, clean stop, source sha `dcfc818f` unchanged. Offline: `test_registry_records_orphan_sessions`, `FastSessionDaemonTest`, `tests/test_daemon_contention_tool.py` (29+ tests), t38/t42 fix tests. **Remaining:** never driven against a truly stuck host that never returns; high-contention queue fairness/writer hammering not benchmarked (2 writers + 6 readers in separate runs); 6 concurrent clients were readers only; close-in-finally and CLI with/without a daemon are covered by offline tests (G31, t44), not a live scenario. `SESSION_ERROR` over the daemon wire now carries the documented exit **1** (daemon response includes `exit_code`; the client stops defaulting to 2 — t48, tests in `test_acceptance_gaps_final.py`). |
 | U-17 MCP server | **Partial — live smoke + forced two-step + live per-call timeout** | `mcp_server.py` stateless JSON-RPC stdio; initialize/tools/list (24 tools); session tools; capability filter hides `kind != operation` and real transfer; refusal → `isError`; parameters are forwarded and change the checks reported (G23: `write_devices` `bits` feeds `readback`, `comments_apply` `remove` feeds count/readback; offline tests). **Forced two-step** for file-mutating tools (`TOKEN_TOOLS`: apply_xml, write_st, write_ladder, add_st_pou, add_ladder_pou, apply_model, comments_apply, save): no `token` → forced preview (`preview_required`, `token`, `run_id`, `run_dir`); apply needs `token` + `run_dir`; `token` + `run_dir` + `dry_run` = verify-only (`verify_only=true`, token unburned); `save` validates/consumes the token. Optional per-call `timeout` (0.01–3600 s) forwarded to the daemon; overflow/invalid → `INVALID_INPUT`. **Live MCP timeout** `20261226T171217` (17/17 checks, exit 0): `save` with `timeout=0.02` → `HOST_TIMEOUT` 124 / `outcome_unknown` / `session_state=unknown` / `call_id c-e2e5f6b335`; `ping` 6.4 ms and `sessions_list` 23.3 ms answered in flight; late completion 11.182 s → `recovered_after_timeout`, row stays `unknown`; `project_info` ok then row `open`; receipt `20261226T101226Z-4b7158` == token run_id, preview run `20261226T101225Z-4faa52`, copy sha == receipt after sha, source unchanged, clean stop ([data/MCP-TIMEOUT-live-results.json](experiments/data/MCP-TIMEOUT-live-results.json)). Simulator/device tools are single-step, policy-gated. **Remaining:** live smoke used a direct JSON-RPC child, not the DSH MCP client; mutating tools are enabled while U-12b is still partial (mitigated by the live doctor 14/14 + live read-only sweep; no "U-12b Done" claim); no COM by inspection. |
 | U-18 docs/skills/migration/provenance (full) | **Done (docs) — with caveats** | [CAPABILITIES.md](CAPABILITIES.md) (generated by `tools/gen_capabilities.py`, `--check`), [UNSUPPORTED.md](UNSUPPORTED.md), [RECIPES.md](RECIPES.md), [RECOVERY.md](RECOVERY.md), [VERIFY.md](VERIFY.md), [provenance.md](provenance.md), [AGENTS.md](AGENTS.md), [SKILL.md](SKILL.md), [CHANGELOG.md](CHANGELOG.md); [MIGRATION.md](MIGRATION.md) has the enumerated call-site inventory (128 `.py` files, 92 gx-related, 69 files, 479 `Project.*` call sites across 21 of 68 public methods); provenance per item; `tools/check_docs.py` requires the doc set and fails on drift. **Not evidenced:** Thai/English reviewer sign-off (a U-18 acceptance item) and an independent (non-self) evidence review. |
-| UI/runtime session test | **Done (live smoke, post-t24 evidence included)** | [SESSION-MCP-LIVE.md](experiments/SESSION-MCP-LIVE.md) (round 3, pre-t24) + [SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md) (round 4, pre-t24) + post-t24 contention `20261226T170305` (`data/DAEMON-CONTENTION-results.json`) + MCP timeout `20261226T171217` (`data/MCP-TIMEOUT-live-results.json`). Remaining open: timeout against a truly stuck host; visible-GUI coexistence. |
+| UI/runtime session test | **Done (live smoke, post-t24 evidence included)** | [SESSION-MCP-LIVE.md](experiments/SESSION-MCP-LIVE.md) (round 3, pre-t24) + [SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md) (round 4, pre-t24) + post-t24 contention `20261226T170305` (`data/DAEMON-CONTENTION-results.json`) + MCP timeout `20261226T171217` (`data/MCP-TIMEOUT-live-results.json`). Remaining open: timeout against a truly stuck host (visible-GUI coexistence closed t51, G1). |
 
 ### M3 frontier (conditional)
 
@@ -184,9 +186,20 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
    (simulator-boundary receipts lack L4 project cold reopen).  Real PLC is
    hard-off by design.  Foreign pre-existing simulator live / host `0x1026`
    `already_simulating` remain unexercised (G21 residual).
-3. **Visible-GUI coexistence** was not exercised (hidden/hidden only in E0),
-   and E0b/E0d decisions are not recorded in the registry/policy
-   (audit G1/G2).
+3. **Visible-GUI coexistence (G1) and E0b/E0d decisions (G2) are closed (t51,
+   live `20261226T214941`):** a visible GX Works3 GUI project A (`ui=0`,
+   read-only) and a hidden-host copy B (`ui=2`, different file) coexist as
+   separate host/GX processes (host 29020/26412, GX 13964/4616); B has no
+   visible window, the foreground window and A's window rects/titles do not
+   change, A stays usable (flags/POUs/export equal), neither instance attaches,
+   and both files stay `3b6698f5…b262`.  Evidence
+   [data/E0-VISIBLE-COEXIST-live-results.json](experiments/data/E0-VISIBLE-COEXIST-live-results.json)
+   (20/20 checks; earlier attempts `T214707`/`T214832` failed only in harness
+   cleanup checks, not product checks); decisions in
+   `registry/decisions.json` + `gxw3ctl/policy.py`; `tests/test_e0_decisions.py`
+   (7).  Limits: one run; A was opened by our own host with `ui=0`, not a human
+   double-click; the default remains the hidden (`ui=2`) copy-first path.  The
+   original hidden/hidden E0 run stays the baseline record.
 4. **Kill host *mid-save* / *mid-import*** is now covered **live** (t45, run
    `20261226T175809`, G3): one attempt each, `OUTCOME_UNKNOWN` exit 1, receipt
    `outcome_unknown`, no auto-retry, host exited, GX child held the file lock
@@ -278,8 +291,11 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       live run and host `0x1026` stay **open (G21 partial)**.
     - **Resolved as documented deviation:** G18 — 54 vs 35 commands
       (`MIGRATION.md` "Command count"); listed once, here.
-    - **Still open:** G1/G2 visible-GUI coexistence + E0b/E0d decisions in
-      registry/policy; G21 residual (foreign pre-existing simulator live; host
+    - **Closed (t51):** G1 visible-GUI coexistence (E0d live `20261226T214941`,
+      `data/E0-VISIBLE-COEXIST-live-results.json`) and G2 E0b/E0d decisions
+      (`registry/decisions.json`, `gxw3ctl/policy.py`; `tests/test_e0_decisions.py`
+      7).
+    - **Still open:** G21 residual (foreign pre-existing simulator live; host
       `0x1026` `already_simulating`); G24 DSH MCP-client smoke (direct
       JSON-RPC child used); G25 mutating MCP tools while U-12b partial
       (mitigated, disclosed); G26 TH/EN reviewer sign-off + independent
@@ -309,15 +325,17 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    → **Ran 686 tests, `OK`** on Windows 11, measured 2026-12-26 after the G36 fix (local run:
-    11 skipped because the sample archive exists on this machine; the green `offline-ci` run on
-    `8e43acf` [run 51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053)
-    is green on both `windows-latest` and `ubuntu-latest`, with the same skip guards as the 680-test
-    run: 12 skipped on `windows-latest` and 28 skipped on `ubuntu-latest`).
+    → **Ran 693 tests, `OK`** on Windows 11, measured 2026-12-26 after the t51 M0-closure tests (local run:
+    11 skipped because the sample archive exists on this machine; the latest green `offline-ci` run
+    before these tests is on `8e43acf`
+    [run 51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053):
+    686 tests, 12 skipped on `windows-latest`, 28 skipped on `ubuntu-latest`; the 693-test CI run is
+    reported in [CHANGELOG.md](CHANGELOG.md) / the commit once green).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after G36 fix | **686** (11 skipped locally; 12 Windows CI / 28 ubuntu) | current — +6 `test_g36_reset_reconnect.py` |
+    | after M0 closure (t51) | **693** (11 skipped locally; CI pending) | current — +7 `test_e0_decisions.py` |
+    | after G36 fix | **686** (11 skipped locally; 12 Windows CI / 28 ubuntu) | +6 `test_g36_reset_reconnect.py` |
     | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
     | after remote routing fix (P0d) | 675 (11 skipped locally) | +5 `test_remote_session_route.py` |
     | after host hardening (P0b) | 670 (12 skipped) | +7 `test_host_hardening.py` |
@@ -331,9 +349,9 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     suite now runs on `ubuntu-latest` in the `offline-ci` workflow as a skip-guard check:
     `gxw3ctl.simui` imports without Win32 (its default backend refuses with `GUI_TARGET_MISMATCH`;
     tests install a fake backend), the Windows-only doctor tests and the drive-letter `run_dir` test
-    are skipped with `@unittest.skipUnless(os.name == "nt", ...)`, and the rest passes (the skips are
-    unchanged by G36: 686 tests, 28 skipped on ubuntu in the green run above). An earlier external Linux run (663 tests, 27
-    skipped, 1 failure, 7 errors) was the trigger for these guards.
+    are skipped with `@unittest.skipUnless(os.name == "nt", ...)`, and the rest passes (the G36 run had
+    686 tests, 28 skipped on ubuntu; the t51 `test_e0_decisions.py` tests are platform-neutral). An
+    earlier external Linux run (663 tests, 27 skipped, 1 failure, 7 errors) was the trigger for these guards.
 12. **Post-review verification (P0c, 2026-12-26) and host hardening (P0b).** The 11 confirmed review fixes
     have offline regression tests; a post-fix live re-run ([P0c](experiments/P0c.md), stamps
     `20261226T200824` / `20261226T201055`, GX Works3 1.130.0.1 / FX5U, hidden host, GX Simulator3 for the

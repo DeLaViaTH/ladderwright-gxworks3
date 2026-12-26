@@ -456,3 +456,27 @@ Each item records the symptom, the evidence, and what the tool now does.
   [G36](../experiments/G36.md)); offline `tests/test_g36_reset_reconnect.py`
   (6) — the retry window itself was not exercised live because the RESET wait
   covered it.
+
+## 27. Visible-GUI coexistence (E0d) and Windows process-liveness probes (G1/G2, t51)
+- **Rule:** `GxWorks3.open(path, ..., ui=2)` defaults to the hidden UI mode;
+  `ui=0`/`1` open a **visible** GX Works3 GUI window that stays open after
+  `CloseProject` (the GX child is not exited by closing the project).  A host
+  whose visible GX child outlives the host shutdown must still terminate that
+  child by recorded PID (`Host.close` -> `cleanup_children`); never by image
+  name.  The E0d decision (recorded in `registry/decisions.json` and
+  `gxw3ctl/policy.py`) keeps hidden `ui=2` copy-first as the default and states
+  that a visible GX GUI project A + a hidden-host copy B on a different file
+  coexist as separate processes with no window/foreground change and no attach.
+- **Liveness probe:** `host._pid_alive()` uses `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)`
+  alone, which can return true for a **terminated** process whose kernel object
+  is still referenced (e.g. `Popen` keeps a handle open).  Do not use it to
+  prove "no host left"; check `Popen.poll()` for a host you spawned, or
+  `GetExitCodeProcess == 259` (as `_terminate_pid` does) for a PID.  The first
+  two E0d attempts (`20261226T214707`, `T214832`) failed only in harness
+  cleanup checks because of this (and an unhashable PID list); they are not
+  evidence and did not indicate a product failure.
+- **Evidence:** live `20261226T214941`
+  ([data/E0-VISIBLE-COEXIST-live-results.json](../experiments/data/E0-VISIBLE-COEXIST-live-results.json),
+  20/20 checks; [E0](../experiments/E0.md)); `tests/test_e0_decisions.py` (7)
+  covers the decision record, policy text, ui=0/ui=2 forwarding and no-attach
+  on open.

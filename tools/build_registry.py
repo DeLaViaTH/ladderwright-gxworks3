@@ -50,10 +50,13 @@ def build():
             "partial", "L1", target="host", checks=[
                 {"name": "openif_version", "want": 35}, {"name": "bits", "want": 32}],
             notes="README live table; no formal receipt yet"),
-        cap("project.open", "project", "OpenProject hidden ui=2 / CreateNewProject",
+        cap("project.open", "project",
+            "OpenProject (default ui=2 hidden; ui=0 visible E0d) / CreateNewProject",
             "partial", "L2", params={"path": "str", "readonly": "bool"},
             checks=[{"name": "open_rc", "want": 0}, {"name": "flags", "want": "compiled"}],
-            notes="README live table; E0 baseline pending"),
+            notes="README live table; E0 baseline (hidden ui=2) and E0d visible-GUI coexistence "
+                  "(visible ui=0 project A + hidden ui=2 copy B) live 20261226T214941; "
+                  "decisions registry/decisions.json; still partial (no L4 evidence file)"),
         cap("project.attach", "project", "AttachProject (read-only inspection)",
             "partial", "L2", params={"path": "str"},
             checks=[{"name": "attach_rc", "want": 0}, {"name": "attached_readonly", "want": True}],

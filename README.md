@@ -39,9 +39,10 @@ exists under `registry/evidence/`** — no receipt, no verified claim.
 | blocked | 2 | closed by policy C4 (`transfer.real_plc`, `slmp.real` — real PLC) |
 | planned | 0 | seed / stub only |
 
-Milestones (honest, as of 2026-12-26): **M0 partial** (offline gates pass; visible-GUI coexistence and two
-open decisions remain), **M1 pass 10/10** per the separate-agent audit (t47 addendum; AI auditor, not an
-external human audit), **M2 partial**, **M3 conditional/blocked**
+Milestones (honest, as of 2026-12-26): **M0 pass with one disclosed literal-reading nuance** (G1 visible-GUI
+coexistence live `20261226T214941` and G2 E0b/E0d decisions closed in t51; the M0-live #5 mid-save sha-change
+nuance is disclosed in [docs/STATUS.md](docs/STATUS.md)), **M1 pass 10/10** per the separate-agent audit
+(t47 addendum; AI auditor, not an external human audit), **M2 partial**, **M3 conditional/blocked**
 (U-19 experiment pending, U-20 needs a bench PLC). The full gap list is in
 [docs/STATUS.md](docs/STATUS.md) §"Known gaps" and [docs/UNSUPPORTED.md](docs/UNSUPPORTED.md).
 A separate-agent capability audit (an AI auditor role in the same working session, **not an external human
@@ -52,9 +53,11 @@ What the live evidence covers (GX Works3 1.130.0.1 / FX5U / GX Simulator3, on th
 project open/save with cold-reopen verification, XML import / export, ST / FB / FUN authoring (including
 two-stage FB/FUN callers and MAIN-scan registration), device comments, simulator RUN/STOP/RESET and device
 I/O, session daemon with per-call timeouts and per-project locks, MCP stdio smoke tests, and host-kill
-recovery (`OUTCOME_UNKNOWN`, no auto-retry). **Not covered:** visible-GUI coexistence (G1), a foreign
-pre-existing simulator, PRM-first / `PRM_CPU_MISMATCH`, a DSH MCP-client smoke (the MCP smoke uses a direct
-JSON-RPC child), and anything against a real PLC.
+recovery (`OUTCOME_UNKNOWN`, no auto-retry). Visible-GUI coexistence (E0d) is live-verified: a visible GX
+Works3 GUI project A (`ui=0`) and a hidden-host copy B (`ui=2`) are separate GX processes with no
+window/foreground change and no attach (`data/E0-VISIBLE-COEXIST-live-results.json`). **Not covered:** a
+foreign pre-existing simulator, PRM-first / `PRM_CPU_MISMATCH`, a DSH MCP-client smoke (the MCP smoke uses a
+direct JSON-RPC child), a truly stuck host / high-contention writer benchmark, and anything against a real PLC.
 
 ---
 
@@ -241,7 +244,7 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows CI: 686 tests, 12 skipped (2026-12-26); latest green CI is authoritative
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 693 tests local (11 skipped, 2026-12-26); latest green CI is authoritative
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -278,19 +281,21 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
 
 **Known limitations of this release (2026-12-26):**
 
-- **Live evidence predates the review fixes.** The 11 fixes are covered by offline regression tests
-  (fake host / dummy socket); the live GX Works3 experiments and receipts were not re-run after them.
+- **Live evidence is post-fix only for the re-run paths.** The 11 review fixes have offline regression
+  tests; post-fix live re-runs cover import/rebuild save+cold reopen, reused-run-dir refusal, remote
+  `--sim`, G36 post-RESET reads and E0d visible-GUI coexistence (P0c/P0d/G36/t51). The full pre-fix live
+  suite was not re-run.
 - **One environment only:** Windows 11, GX Works3 1.130.0.1, FX5U, GX Simulator3. Other GX Works3 versions,
   CPU families and real PLC hardware are untested. Linux is unsupported.
 - **The real-PLC refusal is still not a host-level security boundary** even though the default host compiles
   out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** 686 tests / 12 skipped on Windows (2026-12-26; +6 G36 post-RESET
-  reconnect tests since the 680-test platform/host-pin pass; Ubuntu CI: 686 / 28 skipped, green run
-  [51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053)); older docs
-  say 680, 675, 670, 663, 622 or 576 because they were written before later test additions. See
-  [docs/STATUS.md](docs/STATUS.md) §11.
+- **Test count is a snapshot:** 693 tests local / 11 skipped (2026-12-26; +7 `test_e0_decisions.py` since
+  the 686-test G36 pass; the last green CI before these tests is
+  [51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053) on `8e43acf`,
+  686 tests / 12 skipped Windows / 28 skipped Ubuntu); older docs say 686, 680, 675, 670, 663, 622 or 576
+  because they were written before later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
 - **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI

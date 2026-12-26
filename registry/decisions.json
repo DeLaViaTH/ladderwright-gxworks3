@@ -1,0 +1,34 @@
+{
+  "schema": "gxw3.decisions/1",
+  "updated": "2026-12-26",
+  "note": "E0b/E0d decisions required by the U-00 acceptance (decision recorded in registry/policy). Evidence and wording must agree with docs/experiments/E0.md and gxw3ctl/policy.py; tests/test_e0_decisions.py checks this file.",
+  "decisions": [
+    {
+      "id": "E0b",
+      "title": "Cold reopen is the commit oracle; raw export bytes are not compared",
+      "decision": "committed requires save + cold reopen in a fresh hidden host with the semantic export diff equal; raw XML export bytes drift (10-char noise) and are never the comparison oracle; verification uses the semantic diff + canonical hash + offline fingerprint; the offline fingerprint accepts 1.130 archives without ConvertData/Progress.txt (level zip_config_progress_stdb).",
+      "scope": "M0 trust floor (U-00/U-01); implemented in gxw3ctl/commit.py, gxw3ctl/xmldiff.py, gxw3ctl/fingerprint.py",
+      "evidence": [
+        "docs/experiments/E0.md",
+        "docs/experiments/data/E0-results.json",
+        "gxw3ctl/commit.py",
+        "gxw3ctl/xmldiff.py",
+        "gxw3ctl/fingerprint.py"
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "id": "E0d",
+      "title": "Hidden-host copy-first coexists with a visible GX Works3 GUI project",
+      "decision": "Keep the hidden-host (ui=2) copy-first default. A visible GX Works3 GUI project A (open in its own visible GX process) and a hidden host copy B on a different project file coexist as separate host and GX processes: B has no visible window, the foreground window and A's window rects/titles do not change, A remains usable, and neither instance uses AttachProject. GX3_ATTACH is read-only attach and C1/C2 mutations on attached/GX3_ATTACH projects are refused ATTACH_NOT_ALLOWED. A project file locked by another process is refused PROJECT_LOCKED_BY_USER before any open (state.is_file_locked; allow_locked opt-out). GX Works3 / GX Simulator3 windows are never minimized, moved or resized (C-1).",
+      "scope": "M0 trust floor (U-00/U-04); implemented in gxw3ctl/policy.py, gxw3ctl/api.py, gxw3ctl/state.py; live E0d visible run 20261226T214941",
+      "evidence": [
+        "docs/experiments/E0.md",
+        "docs/experiments/data/E0-VISIBLE-COEXIST-live-results.json",
+        "gxw3ctl/policy.py",
+        "gxw3ctl/api.py"
+      ],
+      "date": "2026-12-26"
+    }
+  ]
+}

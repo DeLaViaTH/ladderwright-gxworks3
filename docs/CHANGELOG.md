@@ -9,6 +9,24 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **M0 closure — E0d visible-GUI coexistence (G1) + E0b/E0d decision record (G2), t51, 2026-12-26:**
+  new live script `tools/live_e0_visible_coexist.py` (`20261226T214941`).  A visible GX Works3 GUI
+  project A (`ui=0`, read-only) and a copy-first hidden-host copy B (`ui=2`, different file) ran as
+  separate host/GX processes (host 29020/26412, GX 13964/4616); A's window `MELSOFT GX Works3
+  ...\visible_A.gx3 (Read Only)` (hwnd 16056600, rect `[289,65,2209,1124]`) was not hung and its
+  rects/titles and the foreground window (Edge, hwnd 329808, pid 23980) were unchanged; B had no
+  visible window and no new visible window appeared; copy-first while A was open worked; A stayed
+  usable (flags/POUs/export equal), neither instance attached, sample/A/B sha stayed
+  `3b6698f5…b262`, and cleanup left no GX/host child.  Raw
+  `docs/experiments/data/E0-VISIBLE-COEXIST-live-results.json` (20/20 checks; earlier attempts
+  `T214707`/`T214832` failed only in the harness's own cleanup checks, not evidence).  E0b/E0d
+  decisions are recorded in `registry/decisions.json` + `gxw3ctl/policy.py` (`registry.load_decisions`
+  / `check_decisions`; new `tests/test_e0_decisions.py`, 7 tests: decision record, policy text,
+  negative checks, green evidence data, `ui` forwarding default 2 / explicit 0, open does not attach).
+  Suite 686 → **693 tests** (11 skipped locally; 693-test CI run recorded after it completes).
+  M0 milestone marked PASS with the existing disclosed M0-live #5 mid-save sha-change literal-reading
+  nuance; caps unchanged (8 verified / 26 partial / 20 unverified / 2 blocked); no capability promoted.
+  Docs: STATUS / UNSUPPORTED / VERIFY / E0 / README / PITFALLS §27.
 - **G36 fixed — reads after a simulator RESET (link drop + session classification, 2026-12-26):** live
   probe `tools/live_g36_probe.py` (`20261226T213349`) showed a RESET click drops the Open Interface link
   for ~0.5–1.5 s (`is_online` false, `ReadDeviceRandom` rc `0x01808201`); the link returns by itself and

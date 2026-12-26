@@ -25,7 +25,7 @@ Rows are in registry order.  The last column is the evidence receipt recorded in
 | ID | Family | Status | Kind | Level | Summary | Evidence / receipt |
 |---|---|---|---|---|---|---|
 | `host.openif` | host | partial | operation | L1 | OpenIF x86 COM host + JSON loopback (OpenIF 35) | — |
-| `project.open` | project | partial | operation | L2 | OpenProject hidden ui=2 / CreateNewProject | — |
+| `project.open` | project | partial | operation | L2 | OpenProject (default ui=2 hidden; ui=0 visible E0d) / CreateNewProject | — |
 | `project.attach` | project | partial | operation | L2 | AttachProject (read-only inspection) | — |
 | `project.close` | project | partial | operation | L1 | CloseProject | — |
 | `catalog` | host | partial | operation | L1 | catalog / find_cpu / languages | — |

@@ -21,6 +21,8 @@ REGISTRY_DIR = os.path.join(ROOT, "registry")
 CAPABILITIES_PATH = os.path.join(REGISTRY_DIR, "capabilities.json")
 EVIDENCE_DIR = os.path.join(REGISTRY_DIR, "evidence")
 HOST_PIN_PATH = os.path.join(REGISTRY_DIR, "host.json")
+DECISIONS_PATH = os.path.join(REGISTRY_DIR, "decisions.json")
+DECISION_IDS = ("E0b", "E0d")
 
 STATUSES = ("verified", "partial", "unverified", "blocked", "planned")
 KINDS = ("operation", "probe", "negative", "scenario")
@@ -208,6 +210,59 @@ def summary(path=None):
 def operations(path=None):
     """Operation-only capabilities (what an MCP surface may expose)."""
     return [cap for cap in list_capabilities(path) if cap.get("kind") == "operation"]
+
+
+# ---------------------------------------------------------------------------
+# Decisions (U-00 acceptance: E0b/E0d decisions live in registry/policy)
+# ---------------------------------------------------------------------------
+def load_decisions(path=None):
+    """Return the recorded decision rows (E0b/E0d) from registry/decisions.json."""
+    with open(path or DECISIONS_PATH, encoding="utf-8") as handle:
+        data = json.load(handle)
+    rows = data.get("decisions") if isinstance(data, dict) else data
+    return rows if isinstance(rows, list) else []
+
+
+def check_decisions(path=None):
+    """Validate the E0 decision record; returns a list of problems."""
+    problems = []
+    try:
+        with open(path or DECISIONS_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as exc:
+        return ["cannot load decisions: %s" % exc]
+    if not isinstance(data, dict) or data.get("schema") != "gxw3.decisions/1":
+        return ["decisions schema must be gxw3.decisions/1"]
+    rows = data.get("decisions")
+    if not isinstance(rows, list):
+        return ["decisions must be a list"]
+    seen = {}
+    for index, row in enumerate(rows):
+        where = "decisions[%d]" % index
+        if not isinstance(row, dict):
+            problems.append("%s is not an object" % where)
+            continue
+        decision_id = row.get("id")
+        if not decision_id:
+            problems.append("%s missing id" % where)
+            continue
+        if decision_id in seen:
+            problems.append("duplicate decision id: %s" % decision_id)
+        seen[decision_id] = row
+        for field in ("title", "decision", "scope", "date"):
+            if not str(row.get(field) or "").strip():
+                problems.append("%s missing %s" % (decision_id, field))
+        evidence = row.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
+            problems.append("%s: evidence must be a non-empty list" % decision_id)
+            continue
+        for rel in evidence:
+            if not isinstance(rel, str) or not os.path.isfile(os.path.join(ROOT, rel)):
+                problems.append("%s: evidence path not found: %r" % (decision_id, rel))
+    for wanted in DECISION_IDS:
+        if wanted not in seen:
+            problems.append("missing required decision: %s" % wanted)
+    return problems
 
 
 # ---------------------------------------------------------------------------

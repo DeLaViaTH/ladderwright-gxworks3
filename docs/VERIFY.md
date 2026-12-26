@@ -28,7 +28,8 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
 
 | Run | Date/time (+07:00; stamp) | Engine / CPU | Target (seed) | Key readback | Raw data / receipts |
 |---|---|---|---|---|---|
-| E0 baseline, save round-trip, cold reopen, coexistence, fingerprint | 14:59:44 (`20261226T145944`; save receipt run `20261226T080011Z-a332bc`) | 1.130.0.1 / FX5U | sample copy, hidden host | open read-only 6.69 s, sha unchanged `3b6698f5…b262`, `open_side_effect=false`; save `committed`, sha `e1786ef4…1ae4`, cold reopen `equal`, canonical `bc5bd192…7bc3`; fingerprint level `zip_config_progress_stdb`; two hidden hosts different pids — `visible_gui_coexistence` **not exercised** | [data/E0-results.json](experiments/data/E0-results.json); `receipts/E0-save-20261226T080011Z-a332bc.json` |
+| E0 baseline, save round-trip, cold reopen, coexistence, fingerprint | 14:59:44 (`20261226T145944`; save receipt run `20261226T080011Z-a332bc`) | 1.130.0.1 / FX5U | sample copy, hidden host | open read-only 6.69 s, sha unchanged `3b6698f5…b262`, `open_side_effect=false`; save `committed`, sha `e1786ef4…1ae4`, cold reopen `equal`, canonical `bc5bd192…7bc3`; fingerprint level `zip_config_progress_stdb`; two hidden hosts different pids — `visible_gui_coexistence` **not exercised in this original run** (follow-up row next) | [data/E0-results.json](experiments/data/E0-results.json); `receipts/E0-save-20261226T080011Z-a332bc.json` |
+| **E0d visible-GUI coexistence (G1, t51)** | 21:49:41 (`20261226T214941`) | 1.130.0.1 / FX5U | sample copy; visible GX GUI project A (`ui=0`, read-only) + hidden-host copy B (`ui=2`, rw) on a different file; script `tools/live_e0_visible_coexist.py` via `gx3ctl.ps1` | **ok=true, 20/20 checks**: host A 29020 / host B 26412; GX A 13964 / GX B 4616 (disjoint); A window `MELSOFT GX Works3 ...\visible_A.gx3 (Read Only)` hwnd 16056600 rect `[289,65,2209,1124]`, not hung; B no visible window and no new visible window; foreground hwnd 329808 (Edge pid 23980) unchanged; copy-first while A open ok; A flags/POUs/export equal after B; B POUs `[ProgPou]`; neither attached; sample/A/B sha `3b6698f5…b262` unchanged; cleanup both GX children gone + both hosts exited (poll 0) | [data/E0-VISIBLE-COEXIST-live-results.json](experiments/data/E0-VISIBLE-COEXIST-live-results.json) ← `tests/work/live_e0_visible/20261226T214941/results.json`; decisions `registry/decisions.json`; earlier attempts `T214707`/`T214832` failed only in the harness cleanup checks (an unhashable PID list, then the `_pid_alive` false positive) — not evidence |
 | E1 PRM factors | 15:22:52 (`20261226T152252`) | 1.130.0.1 / FX5U | fresh projects (+ PRM folder) | case A no-PRM: apply `committed`, import 0, rebuild 0/0/0, cold reopen ok; case B PRM-first: `import_plc_format` committed (3 files), rebuild 0, apply committed 0/0/0, cold reopen ok | [data/E1-E4a-results.json](experiments/data/E1-E4a-results.json); `receipts/E1-apply-noprm-…json`, `E1-apply-prm-…json`, `E1-prm-import-…json` |
 | E4a ladder, comments | 15:22:52 (`20261226T152252`) | 1.130.0.1 / FX5U | copy | `write_ladder` committed (structured 2 rungs / 2 comments); bad comment `GX_IMPORT_FAILED` `0x1903` exit 3, file byte-identical; `recover` rebuild ok; comments apply committed, readback `count=2919`, `D100={7:"E4A TEST COMMENT"}`, `SM0_present=false`; `Z0` `DEVICE_NOT_COMMENTABLE`, sha unchanged | [data/E1-E4a-results.json](experiments/data/E1-E4a-results.json); `receipts/E4a-write-ladder-…json`, `E4a-comments-…json`, `E4a-bad-…json`, `recover-…json` |
 | M1 acceptance (preview → apply → publish → restore) | 15:25:44 (`20261226T152544`) | 1.130.0.1 / FX5U | sample-derived copy; publish target copy | preview `outcome=preview`, token present, `file_unchanged=true` (preview record in results JSON; copied `M1-replay-refused-…json` is the `TOKEN_REPLAYED` rejected record); apply `committed`, cold reopen ok, POUs `[FB_Acc, ProgPou]`; replay `TOKEN_REPLAYED` exit 2, file unchanged; publish `committed`, backup sha = original `3b6698f5…b262`, published reopens with `FB_Acc`; restore `rolled_back`, restored sha = original; publish without `--apply` → `POLICY_REFUSED` exit 2; sample sha unchanged | [data/M1-acceptance-results.json](experiments/data/M1-acceptance-results.json); `receipts/M1-apply/publish/restore/replay-refused-20261226T152544.json` |
@@ -91,11 +92,13 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
   (round 4 daemon run, t28 contention, t34 MCP run).
 - **High-contention queue fairness** — 2 concurrent writers serialised
   (t28), 6 concurrent readers (round 4); no writer-hammering benchmark.
-- **Visible-GUI coexistence** — not exercised (hidden/hidden only; audit G1;
-  E0b/E0d decisions still absent from registry/policy, G2).  The live kill
-  mid-import/mid-save (G3) and the window-rect invariance measurement (G22)
-  are covered by t45 rows above; the foreign pre-existing simulator and host
-  `0x1026` stay unexercised (G21 residual).
+- **Visible-GUI coexistence** — **closed** (E0d, live `20261226T214941`, G1)
+  and the E0b/E0d decisions recorded in `registry/decisions.json` +
+  `gxw3ctl/policy.py` (G2); see the E0d row above and
+  `tests/test_e0_decisions.py` (7 tests).  The live kill mid-import/mid-save
+  (G3) and the window-rect invariance measurement (G22) are covered by t45 rows
+  above; the foreign pre-existing simulator and host `0x1026` stay unexercised
+  (G21 residual).
 - **U-19 / M3 conditional** — `PRM_CPU_MISMATCH` actual CPU mismatch, non-empty
   existing caller body, EN/ENO or non-primitive FUN returns, DINT/REAL pins,
   FB `VAR_IN_OUT`, global FB instances, other CPUs, positional/compact ST call

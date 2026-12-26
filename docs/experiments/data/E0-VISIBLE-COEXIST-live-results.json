@@ -1,0 +1,2344 @@
+{
+  "ts": "2026-12-26T21:49:41+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "sample": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "sample_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "gx3_attach_env": null,
+  "steps": {
+    "a_open": {
+      "open_s": 6.66,
+      "ui": 0,
+      "readonly": true,
+      "attached": false
+    },
+    "a_pids": {
+      "host": 29020,
+      "gx_children": [
+        [
+          13964,
+          "GXW3.exe"
+        ]
+      ]
+    },
+    "a_visible_window": [
+      {
+        "hwnd": 16056600,
+        "pid": 13964,
+        "visible": true,
+        "hung": false,
+        "title": "MELSOFT GX Works3 ...k\\live_e0_visible\\20261226T214941\\visible_A.gx3 (Read Only)",
+        "rect": [
+          289,
+          65,
+          2209,
+          1124
+        ]
+      }
+    ],
+    "a_baseline": {
+      "read_s": 1.26,
+      "pous": [
+        "ProgPou"
+      ],
+      "flags": {
+        "compiled": true,
+        "modified": false
+      },
+      "plc_type": {
+        "name": "FX5U",
+        "series": 11,
+        "type": 528
+      },
+      "export_chars": 715454
+    },
+    "copy_first": {
+      "ok": true,
+      "source": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\visible_A.gx3",
+      "target": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\hidden_B.gx3",
+      "source_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "before": {
+      "ts": "2026-12-26T21:49:50+07:00",
+      "foreground": {
+        "hwnd": 329808,
+        "pid": 23980,
+        "title": "รวมข้อมูลเยเกอร์ทุกตัวใน Pacific Rim (แบบละเอียดมากๆ) - YouTube และอีก 64 เพจ - ส่วนบุคคล 2 - Microsoft​ Edge",
+        "visible": true
+      },
+      "gx_a_windows": [
+        {
+          "hwnd": 13305512,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 22480972,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21170322,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 25562050,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 10685494,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21695794,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18091320,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 26938698,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13044566,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 17698492,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 19599054,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13766788,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16056600,
+          "pid": 13964,
+          "visible": true,
+          "hung": false,
+          "title": "MELSOFT GX Works3 ...k\\live_e0_visible\\20261226T214941\\visible_A.gx3 (Read Only)",
+          "rect": [
+            289,
+            65,
+            2209,
+            1124
+          ]
+        },
+        {
+          "hwnd": 12912404,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 4261982,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 854120,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 11536496,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 23267576,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 32835836,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 15927910,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21957260,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 11733916,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20188074,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 26282976,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 22088682,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 8719574,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13569328,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 24186166,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 18222420,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 25362460,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16256370,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 19008458,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21563456,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18550152,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 8130100,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20975200,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": ".NET-BroadcastEventWindow.4.0.0.0.1f550a4.0",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 12127030,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 19074764,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 9048114,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 16912132,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 13828492,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 723028,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21041136,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            170,
+            66
+          ]
+        },
+        {
+          "hwnd": 19664270,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            84,
+            38
+          ]
+        },
+        {
+          "hwnd": 19728914,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            38
+          ]
+        },
+        {
+          "hwnd": 15337978,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            66
+          ]
+        },
+        {
+          "hwnd": 6621634,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            193,
+            52
+          ]
+        },
+        {
+          "hwnd": 23464366,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            444
+          ]
+        },
+        {
+          "hwnd": 12913056,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            108
+          ]
+        },
+        {
+          "hwnd": 20450566,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "GDI+ Window (GXW3.exe)",
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "hwnd": 30543528,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "MSCTFIME UI",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20450664,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "Default IME",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gx_b_windows": [],
+      "visible_all": [
+        [
+          3868972,
+          11968,
+          ""
+        ],
+        [
+          394942,
+          11968,
+          ""
+        ],
+        [
+          196850,
+          11968,
+          ""
+        ],
+        [
+          329808,
+          23980,
+          "รวมข้อมูลเยเกอร์ทุกตัวใน Pacific Rim (แบบละเอียดมากๆ) - YouTube และอีก 64 เพจ - ส่วนบุคคล 2 - Microsoft​ Edge"
+        ],
+        [
+          16056600,
+          13964,
+          "MELSOFT GX Works3 ...k\\live_e0_visible\\20261226T214941\\visible_A.gx3 (Read Only)"
+        ],
+        [
+          67802,
+          29512,
+          "เขียนโปรแกรมเชื่อมต่อ GXWorks3 Factory — DeepSeek Harness"
+        ],
+        [
+          1903084,
+          6876,
+          "ตัวจัดการงาน"
+        ],
+        [
+          1968606,
+          24964,
+          "การตั้งค่า"
+        ],
+        [
+          265678,
+          12408,
+          "การตั้งค่า"
+        ],
+        [
+          132016,
+          17840,
+          "ประสบการณ์การป้อนข้อมูลของ Windows"
+        ],
+        [
+          65970,
+          11968,
+          ""
+        ],
+        [
+          262582,
+          11968,
+          ""
+        ],
+        [
+          65938,
+          11968,
+          ""
+        ],
+        [
+          65936,
+          11968,
+          ""
+        ],
+        [
+          65934,
+          11968,
+          ""
+        ],
+        [
+          65928,
+          11968,
+          ""
+        ],
+        [
+          197232,
+          11340,
+          "OmApSvcBroker"
+        ],
+        [
+          263320,
+          17644,
+          "#personal-legend-chat | The Room By DeLaVia - Discord"
+        ],
+        [
+          65864,
+          11968,
+          "Program Manager"
+        ]
+      ]
+    },
+    "b_open": {
+      "open_s": 6.21,
+      "ui": 2,
+      "readonly_host_result": false,
+      "attached": false
+    },
+    "b_pids": {
+      "host": 26412,
+      "gx_children": [
+        [
+          4616,
+          "GXW3.exe"
+        ]
+      ]
+    },
+    "after": {
+      "ts": "2026-12-26T21:49:57+07:00",
+      "foreground": {
+        "hwnd": 329808,
+        "pid": 23980,
+        "title": "รวมข้อมูลเยเกอร์ทุกตัวใน Pacific Rim (แบบละเอียดมากๆ) - YouTube และอีก 64 เพจ - ส่วนบุคคล 2 - Microsoft​ Edge",
+        "visible": true
+      },
+      "gx_a_windows": [
+        {
+          "hwnd": 13305512,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 22480972,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21170322,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 25562050,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 10685494,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21695794,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18091320,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 26938698,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13044566,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 17698492,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 19599054,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13766788,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16056600,
+          "pid": 13964,
+          "visible": true,
+          "hung": false,
+          "title": "MELSOFT GX Works3 ...k\\live_e0_visible\\20261226T214941\\visible_A.gx3 (Read Only)",
+          "rect": [
+            289,
+            65,
+            2209,
+            1124
+          ]
+        },
+        {
+          "hwnd": 12912404,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 4261982,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 854120,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 11536496,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 23267576,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 32835836,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 15927910,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21957260,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 11733916,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20188074,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 26282976,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 22088682,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 8719574,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13569328,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 24186166,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 18222420,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 25362460,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16256370,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 19008458,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21563456,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18550152,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 8130100,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20975200,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": ".NET-BroadcastEventWindow.4.0.0.0.1f550a4.0",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 12127030,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 19074764,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 9048114,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 16912132,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 13828492,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 723028,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21041136,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            170,
+            66
+          ]
+        },
+        {
+          "hwnd": 19664270,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            84,
+            38
+          ]
+        },
+        {
+          "hwnd": 19728914,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            38
+          ]
+        },
+        {
+          "hwnd": 15337978,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            66
+          ]
+        },
+        {
+          "hwnd": 6621634,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            193,
+            52
+          ]
+        },
+        {
+          "hwnd": 23464366,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            444
+          ]
+        },
+        {
+          "hwnd": 12913056,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            108
+          ]
+        },
+        {
+          "hwnd": 20450566,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "GDI+ Window (GXW3.exe)",
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "hwnd": 30543528,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "MSCTFIME UI",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20450664,
+          "pid": 13964,
+          "visible": false,
+          "hung": false,
+          "title": "Default IME",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gx_b_windows": [
+        {
+          "hwnd": 19599268,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 19861278,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 14814044,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "MELSOFT GX Works3 ...rk\\live_e0_visible\\20261226T214941\\hidden_B.gx3",
+          "rect": [
+            289,
+            65,
+            2209,
+            1124
+          ]
+        },
+        {
+          "hwnd": 4982438,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 19402074,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21696080,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 13569246,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 23465964,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 18352878,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18091528,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16780646,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13438448,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 20254656,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 17895394,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 13044070,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 22284730,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21367202,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 11538520,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21694768,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": ".NET-BroadcastEventWindow.4.0.0.0.1f550a4.0",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 22744950,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 21236092,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 13633902,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6752626,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 21826224,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 10356996,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 17108840,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 17633234,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18419664,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 11274696,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            140,
+            66
+          ]
+        },
+        {
+          "hwnd": 20385344,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            84,
+            38
+          ]
+        },
+        {
+          "hwnd": 23464008,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            38
+          ]
+        },
+        {
+          "hwnd": 8851336,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            66
+          ]
+        },
+        {
+          "hwnd": 7735972,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            193,
+            52
+          ]
+        },
+        {
+          "hwnd": 16650190,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            444
+          ]
+        },
+        {
+          "hwnd": 9571132,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            22,
+            53,
+            108
+          ]
+        },
+        {
+          "hwnd": 8260206,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 16387532,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        {
+          "hwnd": 17174518,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 16453588,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 8063508,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 18222836,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "",
+          "rect": [
+            0,
+            0,
+            0,
+            36
+          ]
+        },
+        {
+          "hwnd": 9965716,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "GDI+ Window (GXW3.exe)",
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "hwnd": 19795574,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "Default IME",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 12454200,
+          "pid": 4616,
+          "visible": false,
+          "hung": false,
+          "title": "MSCTFIME UI",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "visible_all": [
+        [
+          3868972,
+          11968,
+          ""
+        ],
+        [
+          394942,
+          11968,
+          ""
+        ],
+        [
+          196850,
+          11968,
+          ""
+        ],
+        [
+          329808,
+          23980,
+          "รวมข้อมูลเยเกอร์ทุกตัวใน Pacific Rim (แบบละเอียดมากๆ) - YouTube และอีก 64 เพจ - ส่วนบุคคล 2 - Microsoft​ Edge"
+        ],
+        [
+          16056600,
+          13964,
+          "MELSOFT GX Works3 ...k\\live_e0_visible\\20261226T214941\\visible_A.gx3 (Read Only)"
+        ],
+        [
+          67802,
+          29512,
+          "เขียนโปรแกรมเชื่อมต่อ GXWorks3 Factory — DeepSeek Harness"
+        ],
+        [
+          1903084,
+          6876,
+          "ตัวจัดการงาน"
+        ],
+        [
+          1968606,
+          24964,
+          "การตั้งค่า"
+        ],
+        [
+          265678,
+          12408,
+          "การตั้งค่า"
+        ],
+        [
+          132016,
+          17840,
+          "ประสบการณ์การป้อนข้อมูลของ Windows"
+        ],
+        [
+          65970,
+          11968,
+          ""
+        ],
+        [
+          262582,
+          11968,
+          ""
+        ],
+        [
+          65938,
+          11968,
+          ""
+        ],
+        [
+          65936,
+          11968,
+          ""
+        ],
+        [
+          65934,
+          11968,
+          ""
+        ],
+        [
+          65928,
+          11968,
+          ""
+        ],
+        [
+          197232,
+          11340,
+          "OmApSvcBroker"
+        ],
+        [
+          263320,
+          17644,
+          "#personal-legend-chat | The Room By DeLaVia - Discord"
+        ],
+        [
+          65864,
+          11968,
+          "Program Manager"
+        ]
+      ]
+    },
+    "b_usable": {
+      "pous": [
+        "ProgPou"
+      ],
+      "export_chars": 715453
+    },
+    "a_after": {
+      "pous_equal": true,
+      "flags_equal": true,
+      "export_equal": true,
+      "export_chars": 715454,
+      "visible_window_hung": false
+    },
+    "b_visible_windows_after": [],
+    "new_visible_windows": [],
+    "checks_snapshot": {
+      "separate_host_pids": true,
+      "separate_gx_processes": true,
+      "a_visible_gui_window": true,
+      "b_hidden_no_visible_window": true,
+      "foreground_unchanged": true,
+      "a_window_rects_unchanged": true,
+      "a_window_not_hung": true,
+      "b_no_new_visible_window": true,
+      "b_not_attached": true,
+      "a_not_attached": true,
+      "a_usable_after_b": true,
+      "b_usable": true,
+      "a_sha_unchanged_when_open": true,
+      "b_copy_equals_a": true
+    },
+    "b_close": {
+      "ok": true
+    },
+    "a_close": {
+      "ok": true
+    },
+    "host_b_close": {
+      "ok": true
+    },
+    "host_a_close": {
+      "ok": true
+    },
+    "close_timing": {
+      "host_b_close_s": 0.01,
+      "host_a_close_s": 0.01
+    },
+    "cleanup_wait_samples": 1,
+    "cleanup_wait_first": [
+      []
+    ],
+    "cleanup": {
+      "gx_a_pids_alive_after": [
+        false
+      ],
+      "gx_b_pids_alive_after": [
+        false
+      ],
+      "host_a_alive": false,
+      "host_b_alive": false,
+      "host_a_poll": 0,
+      "host_b_poll": 0,
+      "gx_a_windows_after": []
+    }
+  },
+  "checks": {
+    "separate_host_pids": true,
+    "separate_gx_processes": true,
+    "a_visible_gui_window": true,
+    "b_hidden_no_visible_window": true,
+    "foreground_unchanged": true,
+    "a_window_rects_unchanged": true,
+    "a_window_not_hung": true,
+    "b_no_new_visible_window": true,
+    "b_not_attached": true,
+    "a_not_attached": true,
+    "a_usable_after_b": true,
+    "b_usable": true,
+    "a_sha_unchanged_when_open": true,
+    "b_copy_equals_a": true,
+    "no_gx_a_child_left": true,
+    "no_gx_b_child_left": true,
+    "no_host_left": true,
+    "sample_untouched": true,
+    "copies_untouched": true,
+    "flow_completed": true
+  },
+  "paths": {
+    "a": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\visible_A.gx3",
+    "b": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\hidden_B.gx3"
+  },
+  "sha_a_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "a": {
+    "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\visible_A.gx3",
+    "host_pid": 29020,
+    "gx_children": [
+      [
+        13964,
+        "GXW3.exe"
+      ]
+    ],
+    "ui": 0,
+    "readonly": true,
+    "attached": false
+  },
+  "b": {
+    "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_e0_visible\\20261226T214941\\hidden_B.gx3",
+    "host_pid": 26412,
+    "gx_children": [
+      [
+        4616,
+        "GXW3.exe"
+      ]
+    ],
+    "ui": 2,
+    "readonly": false,
+    "attached": false
+  },
+  "sha_a_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sha_b_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_untouched": true,
+  "copies_untouched": true,
+  "ok": true,
+  "failed_checks": []
+}

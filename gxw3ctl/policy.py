@@ -13,6 +13,27 @@ Levels (proposal §3.3):
 
 Nothing in this module is an authorization: flags/artifacts are accident guards
 that the same account can forge (proposal §3.7).
+
+Recorded E0 decisions (U-00 acceptance: decision recorded in registry/policy;
+machine record ``registry/decisions.json``, checked by ``tests/test_e0_decisions.py``
+and evidence in ``docs/experiments/E0.md``):
+
+* **E0b — commit oracle.** ``committed`` requires save + cold reopen in a fresh
+  hidden host with the semantic export diff equal.  Raw XML export bytes drift
+  (10-char noise) and are never the comparison oracle; verification uses the
+  semantic diff + canonical hash + offline fingerprint, and the fingerprint
+  accepts 1.130 archives without ``ConvertData/Progress.txt`` (level
+  ``zip_config_progress_stdb``).
+* **E0d — visible-GUI coexistence.** Keep the hidden-host (``ui=2``) copy-first
+  default.  A visible GX Works3 GUI project A (its own visible GX process) and
+  a hidden-host copy B on a different project file coexist as separate host and
+  GX processes: B has no visible window, the foreground window and A's window
+  rects/titles do not change, A stays usable, and neither instance uses
+  ``AttachProject``.  ``GX3_ATTACH`` is read-only attach and C1/C2 mutations on
+  attached/``GX3_ATTACH`` projects are refused ``ATTACH_NOT_ALLOWED``; a project
+  file locked by another process is refused ``PROJECT_LOCKED_BY_USER`` before
+  any open (``allow_locked`` is the explicit opt-out).  GX Works3 /
+  GX Simulator3 windows are never minimized, moved or resized (C-1).
 """
 from __future__ import annotations
 

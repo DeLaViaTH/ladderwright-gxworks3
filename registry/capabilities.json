@@ -44,7 +44,7 @@
       "id": "project.open",
       "family": "project",
       "kind": "operation",
-      "title": "OpenProject hidden ui=2 / CreateNewProject",
+      "title": "OpenProject (default ui=2 hidden; ui=0 visible E0d) / CreateNewProject",
       "params": {
         "path": "str",
         "readonly": "bool"
@@ -76,7 +76,7 @@
         "date": null,
         "receipt": null
       },
-      "notes": "README live table; E0 baseline pending"
+      "notes": "README live table; E0 baseline (hidden ui=2) and E0d visible-GUI coexistence (visible ui=0 project A + hidden ui=2 copy B) live 20261226T214941; decisions registry/decisions.json; still partial (no L4 evidence file)"
     },
     {
       "id": "project.attach",

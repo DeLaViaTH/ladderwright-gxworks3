@@ -85,7 +85,11 @@ As of 2026-12-26.  Short, enforceable rules; the details are in
 - Hidden-host convention: `OpenProject` uses `lUserInterfaceMode=2` (hidden);
   the host is spawned lazily by the daemon on first `open`; `start_daemon`
   readiness is "live registry entry answers ping" (venv launcher pid differs
-  from the daemon pid).
+  from the daemon pid).  Visible-GUI coexistence is live-verified (E0d,
+  `20261226T214941`): a visible GX GUI project A (`ui=0`) and a hidden-host
+  copy B (`ui=2`) on a different file coexist as separate processes with no
+  window/foreground change and no attach — keep `ui=2` as the default; the
+  E0b/E0d decisions live in `registry/decisions.json` + `gxw3ctl/policy.py`.
 - Session ids are target-bound; never pass a real/simulator/other-path target
   with a session id (`SESSION_TARGET_MISMATCH`).  Per-op timeouts: 120 s
   default, 300 s build/import style; timeout = `HOST_TIMEOUT` exit 124 with

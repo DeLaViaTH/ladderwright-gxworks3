@@ -56,9 +56,16 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   branch; catalog `gxw3ctl/errors.py`).  There is no `--allow-attach-edit`.
   An attached project is read-only (`READONLY_PROJECT`); see PITFALLS §10 and
   README "ข้อจำกัด (สำคัญ)".
-- **Visible-GUI coexistence was not exercised**: E0 tested hidden/hidden only
-  (`docs/experiments/E0.md`); STATUS "Known gaps" #3.  Do not claim a visible
-  GX Works3 window is a tested working environment for mutations.
+- **Visible-GUI coexistence (E0d, live `20261226T214941`):** a visible GX
+  Works3 GUI project A (`ui=0`, read-only) and a hidden-host copy B (`ui=2`,
+  different file) are separate host/GX processes; B has no visible window, the
+  foreground window and A's window rects/titles do not change, A remains
+  usable, neither instance attaches, and both files stay byte-identical
+  (`data/E0-VISIBLE-COEXIST-live-results.json`).  The default remains the
+  hidden-host (`ui=2`) copy-first path; A was opened by our own host with
+  `ui=0`, not a human double-click (one run).  Do not claim a visible GX
+  Works3 window is a supported *mutation* target — editing a GUI-open project
+  still requires close-project → work on a copy → C2 publish (`--apply`).
 - Editing a GUI-open project: close the project in GX Works3, work on a copy
   through the gate, then publish with C2 consent (`--apply`) — see
   [MIGRATION.md](MIGRATION.md) and [RECIPES.md](RECIPES.md).
@@ -302,11 +309,13 @@ positioning GX windows.
   `outcome_unknown`), one attempt, no auto-retry, no orphan/lock left; the
   mid-save copy's sha changed after the kill because the GX child completed the
   save (`3b6698f5…` → `fc3f5211…`), the mid-import copy's sha stayed unchanged,
-  both reopened `ok`/`diff_equal=true`.  Visible-GUI coexistence is **not**
-  exercised (STATUS "Known gaps" #3).  The audit snapshot's remaining open GAPs
-  are listed in [STATUS.md](STATUS.md) "Known gaps" item 10; the final re-audit
-  is [ACCEPTANCE-AUDIT-FINAL.md](experiments/ACCEPTANCE-AUDIT-FINAL.md) (t29),
-  with the delta addendum
+  both reopened `ok`/`diff_equal=true`.  Visible-GUI coexistence was later
+  exercised (E0d, live `20261226T214941`; `data/E0-VISIBLE-COEXIST-live-results.json`)
+  and the E0b/E0d decisions are recorded in `registry/decisions.json` +
+  `gxw3ctl/policy.py` (G1/G2 closed, t51).  The audit snapshot's remaining open
+  GAPs are listed in [STATUS.md](STATUS.md) "Known gaps" item 10; the final
+  re-audit is [ACCEPTANCE-AUDIT-FINAL.md](experiments/ACCEPTANCE-AUDIT-FINAL.md)
+  (t29), with the delta addendum
   [ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md](experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md)
   (t47, after t43–t49).
 - `registry` statuses `partial` / `unverified` / `blocked` are not support
