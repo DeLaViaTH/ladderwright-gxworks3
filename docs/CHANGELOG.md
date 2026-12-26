@@ -9,6 +9,17 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **`remote --sim` through the session daemon (P0d, G35 fix):** when a live session daemon has an open
+  session for the project, the CLI routes RUN/STOP/RESET clicks through that session's
+  simulator-owning `Project` (`data.via="session"`, `session_id`, `sim_started` for `run`/`reset`);
+  the daemon `call` response carries the committed receipt path for button methods
+  (`request(..., full=True)`); `start_daemon` strips `GXW3HOST_PORT`/`GXW3HOST_TOKEN` so the daemon
+  owns its host.  `run`/`reset` auto-start an owned simulator, `stop` never does; a foreign simulator
+  is still refused.  Without a daemon session the one-shot CLI still refuses an unowned simulator.
+  New tests `tests/test_remote_session_route.py` (5; suite 675).  Live `20261226T211126`: routed
+  run/stop/reset committed with `gui_actions`; **new open observation G36** — an immediate `plc_state`
+  read after the RESET click failed `rc=0x01808201` (not investigated).  Docs
+  COMMANDS/RECIPES/MIGRATION/UNSUPPORTED/README/SKILL/STATUS updated; [P0d](experiments/P0d.md).
 - **Docs truth pass (P0a):** reconciled test-count snapshots (670 tests / 12 skipped current after P0b;
   663 before the host-hardening tests; 622 pre-review; 576 audit snapshot — STATUS §11); renamed the
   "independent" review/audit wording to separate-agent AI review (not an external human audit); added an

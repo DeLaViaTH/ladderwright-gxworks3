@@ -256,16 +256,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $W status $P --json
 ```
 
 `sim-test`/`read`/`write` start GX Simulator3 on a compiled project if it is
-not running and stop what they started.  **The one-shot CLI `remote
-run|stop|reset $P --sim` cannot own a simulator (G35, P0c finding):** it opens a
-fresh `Project`, which never acquires simulator ownership, so a running
-simulator is foreign (`SIMULATOR_FOREIGN`) and a stopped one is
-`SIMULATOR_NOT_RUNNING` before any click.  Use the in-process API below (or
-`sim-test`) for RUN/STOP/RESET clicks; the owned path still goes through the
-policy/ownership gate and writes a committed receipt with `gui_actions` (C5,
-no window-layout change).  Write
-devices the running program does not drive (e.g. `M10`, `D100`) — a RUN
-program can overwrite e.g. `M0` and you get `READBACK_MISMATCH` (PITFALLS §13).
+not running and stop what they started.  **RUN/STOP/RESET clicks go through a
+session daemon (G35 fix, P0d):** the daemon keeps the simulator-owning
+`Project` alive across CLI invocations:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File $W session start
+powershell -NoProfile -ExecutionPolicy Bypass -File $W session open --project $P
+powershell -NoProfile -ExecutionPolicy Bypass -File $W remote run $P --sim --json
+powershell -NoProfile -ExecutionPolicy Bypass -File $W remote stop $P --sim --json
+powershell -NoProfile -ExecutionPolicy Bypass -File $W remote reset $P --sim --json
+powershell -NoProfile -ExecutionPolicy Bypass -File $W session close --project $P
+powershell -NoProfile -ExecutionPolicy Bypass -File $W session stop
+```
+
+`remote run`/`reset` start an owned simulator through the session when none is
+running (`data.sim_started=true`); `remote stop` needs the session to own a
+running simulator.  The click still goes through the C5 policy/ownership gate
+and writes a committed receipt with `gui_actions` (`data.via="session"`); a
+foreign simulator (started elsewhere) is refused `SIMULATOR_FOREIGN` before any
+click.  **No daemon session:** the one-shot CLI opens a fresh `Project`, which
+never acquires simulator ownership, so it refuses `SIMULATOR_NOT_RUNNING` /
+`SIMULATOR_FOREIGN`; that path is not supported.  Write devices the running
+program does not drive (e.g. `M10`, `D100`) — a RUN program can overwrite e.g.
+`M0` and you get `READBACK_MISMATCH` (PITFALLS §13).  After a RESET click an
+immediate read through the same session failed `rc=0x01808201` (G36, P0d
+observation); settle/reconnect before reading.
 For explicit start/stop control use the API in a `GX3CTL_ENTRY` script:
 
 ```python

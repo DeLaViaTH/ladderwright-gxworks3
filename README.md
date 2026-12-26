@@ -170,7 +170,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 rebuild .\sampl
 # devices on the simulator (starts GX Simulator3 if needed)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 read  .\sample.gx3 M0 D100 X0
 powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 write .\sample.gx3 --set M0=1 --set D100=1234
+
+# RUN/STOP/RESET buttons need a session daemon (it owns the simulator;
+# remote run|reset auto-start it, remote stop needs it already running)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 session open --project .\sample.gx3
+powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 remote run  .\sample.gx3 --sim
 powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 remote stop .\sample.gx3 --sim
+powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 session close --project .\sample.gx3
+powershell -NoProfile -ExecutionPolicy Bypass -File .\gx3ctl.ps1 session stop
 ```
 
 Mutating commands follow preview → apply:

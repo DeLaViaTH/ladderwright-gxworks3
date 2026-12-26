@@ -68,7 +68,7 @@ the session daemon: `session start|open|list|close|stop`).
 | Caller (FBCALL/FUNCALL) | API only: `Project.edit_ladder(..., allow_fb_call=True)` or `add_st_pou_with_caller` in a `GX3CTL_ENTRY` script |
 | Comments | `comments export $P --out comments.json`, `comments apply $P --set "D100=text"` (two-step); diff via `comments diff --before a.xml --after b.xml` (or `diff-xml --area comments`) |
 | Publish / restore | `publish --from-run RUN --to original --apply`, `restore $P <backup> --apply` |
-| Simulator | `sim-test $P`, `write $P --set M10=1 --set D100=1234`, `read $P M10 D100`, `remote run|stop|reset --sim` |
+| Simulator | `sim-test $P`, `write $P --set M10=1 --set D100=1234`, `read $P M10 D100`; RUN/STOP/RESET: `session open --project $P` then `remote run|stop|reset $P --sim` (daemon owns the simulator) |
 | Diagnostics | `doctor --offline|doctor`, `selftest`, `caps --check`, `evidence run|verify|promote`, `session ...` |
 
 Details and caveats: [RECIPES.md](RECIPES.md).

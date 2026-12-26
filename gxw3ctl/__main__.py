@@ -299,6 +299,75 @@ _REMOTE_BUTTONS = {
 }
 
 
+def _session_remote(a, label, method):
+    """Route a simulator button click through a live session-daemon session.
+
+    A one-shot CLI invocation opens a fresh ``Project`` that cannot own an
+    already-running simulator (``_sim_owner`` is set only by ``sim_start()`` on
+    the same instance).  The session daemon keeps one ``Project`` alive, so it
+    can own the simulator across invocations.  This returns an envelope when a
+    live daemon has an open session for the project, or ``None`` when there is
+    no daemon/session (the direct path then refuses an unowned simulator as
+    before).
+
+    ``run``/``reset`` first ensure an owned simulator (start it when it is not
+    running) exactly like the CLI ``read``/``write`` helpers; a foreign
+    simulator makes ``sim_start`` refuse with ``SIMULATOR_FOREIGN``.  ``stop``
+    never starts a simulator: it needs the session to own a running one.
+    """
+    from . import session as session_mod
+    info = session_mod.read_daemon()
+    if not info:
+        return None
+    try:
+        rows = session_mod.request({"op": "list"}, info=info).get("sessions") or []
+    except Gx3Error:
+        return None
+    canonical = state.canonical_path(a.project)
+    matches = [row for row in rows
+               if row.get("canonical_path") == canonical and not row.get("closed")]
+    if not matches:
+        return None
+    writable = [row for row in matches if not row.get("readonly")]
+    sid = (writable or matches)[0]["session_id"]
+
+    def call(method_name, kwargs=None):
+        return session_mod.request(
+            {"op": "call", "session_id": sid, "method": method_name,
+             "kwargs": kwargs or {}}, info=info, full=True)
+
+    started = False
+    if a.action in ("run", "reset"):
+        if not call("is_simulating").get("data"):
+            call("sim_start")
+            started = True
+    kwargs = {}
+    if getattr(a, "run_dir", None):
+        kwargs["run_dir"] = a.run_dir
+    response = call(method, kwargs)
+    hwnd = response.get("data")
+    receipt_path = response.get("receipt")
+    receipt = {}
+    if receipt_path and os.path.isfile(receipt_path):
+        try:
+            receipt = state.read_json(receipt_path) or {}
+        except Exception:  # noqa: BLE001 - receipt is still reported by path
+            receipt = {}
+    result = {
+        "outcome": receipt.get("outcome"),
+        "run_id": receipt.get("run_id"),
+        "receipt": receipt_path,
+        "checks": receipt.get("checks") or [],
+        "steps": receipt.get("steps") or [],
+        "warnings": receipt.get("warnings") or [],
+    }
+    data = {"action": a.action, "label": label, "sim": True, "window": hwnd,
+            "op": method, "via": "session", "session_id": sid}
+    if started:
+        data["sim_started"] = True
+    return _from_result("remote", result, data=data)
+
+
 def cmd_remote(a):
     if a.slmp:
         # real PLC / SLMP is C4-off: refused before any host or simulator call
@@ -316,7 +385,11 @@ def cmd_remote(a):
         raise Gx3Error("INVALID_INPUT",
                        "remote --sim requires PROJECT: the button click goes through "
                        "the project session that owns the simulator")
-    # Route through the owned Project exactly like plc_run/plc_stop/plc_reset:
+    routed = _session_remote(a, label, method)
+    if routed is not None:
+        return routed
+    # No live daemon session: route through this invocation's own Project
+    # exactly like plc_run/plc_stop/plc_reset:
     # policy.guard() refuses a foreign / not-running simulator before any
     # BM_CLICK, and the committed path writes an audit row + receipt with the
     # gui_actions list. Never click the simulator window directly here.

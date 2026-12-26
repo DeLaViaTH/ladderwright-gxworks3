@@ -107,14 +107,24 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   (STOP first — `download` defaults `stop_sim=True`); `write_mode` 1/2/3
   returns `0x1001`.  RUN/STOP/RESET go through the target-bound
   `GX Simulator3` buttons (`plc_run`/`plc_stop`/`plc_reset`).
-- **The one-shot CLI `remote run|stop|reset PROJECT --sim` cannot own a
-  simulator (G35, P0c finding 2026-12-26).**  `remote` opens a fresh
-  `Project`; simulator ownership (`Project._sim_owner`) is set only by
-  `sim_start()` in the same instance, which a one-shot CLI does not call.
-  A simulator started by another invocation is refused `SIMULATOR_FOREIGN`
-  (or `SIMULATOR_NOT_RUNNING` when none is running) before any click; the
-  owned path is reachable from an in-process API script that calls
-  `sim_start()` first, and its committed receipt carries `gui_actions`.
+- **`remote run|stop|reset PROJECT --sim` with no live session-daemon session
+  still cannot own a simulator (G35 residual).**  The daemon route
+  (`session start` + `session open --project P`, then `remote ... --sim`)
+  keeps a simulator-owning `Project` alive and is the supported CLI path
+  (P0d live: `20261226T211126`).  Without a matching daemon session `remote`
+  opens a fresh `Project` whose `_sim_owner` is false, so a simulator started
+  elsewhere is refused `SIMULATOR_FOREIGN` (or `SIMULATOR_NOT_RUNNING` when
+  none is running) before any click; the in-process API path (call
+  `sim_start()` first) still works and its committed receipt carries
+  `gui_actions`.  `remote stop` never auto-starts a simulator.
+- **Post-RESET read through the same simulator session (G36, P0d observation
+  2026-12-26).**  After a committed `remote reset` / `plc_reset` click, an
+  immediate `plc_state`/`read_devices` through the same session failed on
+  FX5U/Simulator3 with `GxError: read_devices failed: rc=0x01808201
+  hr=0x00000001`; the daemon surfaced `OUTCOME_UNKNOWN` for that read and the
+  next `sim_stop` call settled the session.  Not investigated: whether the
+  simulator needs an online reconnect after RESET.  Do not assume reads
+  succeed immediately after RESET.
 - Hardware configuration is **read-only** (`hardware()`); OpenIF has no
   method to create/edit modules — use `export-plc-format` /
   `import-plc-format` (C2, `--apply`) + rebuild/save (README).

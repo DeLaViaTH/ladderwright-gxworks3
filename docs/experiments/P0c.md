@@ -129,7 +129,9 @@ true for the CLI today.
   `STATUS.md` §Known gaps and `UNSUPPORTED.md`; correct the "owned Project" wording
   in `RECIPES.md` / `COMMANDS.md` / `MIGRATION.md`.  Fix (e.g. route through the
   session daemon that owns the simulator, or drop the CLI command) requires a
-  separate decision.
+  separate decision.  **Follow-up (P0d):** G35 was fixed by routing `remote --sim`
+  through the session daemon that owns the simulator — see
+  [P0d](P0d.md) (live `20261226T211126`); this record stays as the finding.
 - Next live work (not done): daemon/lock/host-death fixes; a truly stuck host;
   visible-GUI coexistence.  Offline suite unchanged at 670 tests (12 skipped in
   CI without the sample archive; 11 skipped in the local run with

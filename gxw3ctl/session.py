@@ -928,7 +928,15 @@ class SessionDaemon:
             # worker may set the skip error (SESSION_ERROR) later than the
             # caller's wait expiry
             raise box.get("error")
-        return {"ok": True, "data": _jsonable(box.get("result"))}
+        out = {"ok": True, "data": _jsonable(box.get("result"))}
+        # Button clicks return the clicked button hwnd only; the committed
+        # receipt path is reported alongside so a routing client (CLI remote)
+        # can point at the receipt without inventing one.
+        if method in ("plc_run", "plc_stop", "plc_reset", "sim_start", "sim_stop"):
+            receipt = getattr(row.get("project"), "_last_receipt", None)
+            if receipt:
+                out["receipt"] = receipt
+        return out
 
     @staticmethod
     def _check_target(row, req, method, kwargs):
@@ -1090,7 +1098,12 @@ def _jsonable(value):
 # ---------------------------------------------------------------------------
 # Client
 # ---------------------------------------------------------------------------
-def request(payload, *, port=None, token=None, timeout=None, info=None):
+def request(payload, *, port=None, token=None, timeout=None, info=None, full=False):
+    """Send one request to the daemon.
+
+    Returns ``data`` by default.  ``full=True`` returns the whole response
+    envelope (including top-level ``receipt`` for simulator button calls).
+    """
     info = info or read_daemon()
     if port is None:
         if os.environ.get("GX3_SESSION_PORT"):
@@ -1168,7 +1181,7 @@ def request(payload, *, port=None, token=None, timeout=None, info=None):
         exc.receipt = err.get("receipt")
         exc.run_id = err.get("run_id")
         raise exc
-    return response.get("data")
+    return response if full else response.get("data")
 
 
 def start_daemon(host_exe=None, idle_timeout=IDLE_DEFAULT, wait=20.0):
@@ -1181,6 +1194,12 @@ def start_daemon(host_exe=None, idle_timeout=IDLE_DEFAULT, wait=20.0):
     cmd = [sys.executable, "-m", "gxw3ctl.session", "--serve",
            "--idle-timeout", str(idle_timeout)]
     env = dict(os.environ)
+    # The daemon owns its host for its whole lifetime: never reuse the
+    # wrapper's per-launch listening host (the wrapper shuts it down when the
+    # one-shot command exits, which would leave the daemon pointing at a dead
+    # host).  It spawns its own Host lazily on first open.
+    env.pop("GXW3HOST_PORT", None)
+    env.pop("GXW3HOST_TOKEN", None)
     env["PYTHONPATH"] = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + \
         (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     with open(log_path, "ab") as log:

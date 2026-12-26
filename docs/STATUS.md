@@ -287,23 +287,29 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       caller body; M3 limits (FUN EN/ENO, non-primitive returns, DINT/REAL
       pins, FB `VAR_IN_OUT`, global FB instances, other CPUs, positional/compact
       ST call forms; same-import ladder FBCALL/FUNCALL refused by default).
-      G35 one-shot CLI `remote <run|stop|reset> PROJECT --sim` cannot own a
-      simulator (fresh Project; `_sim_owner` only set by `sim_start()`), so it
-      refuses `SIMULATOR_NOT_RUNNING` / `SIMULATOR_FOREIGN`; the owned success
-      path needs an in-process API script (P0c, `docs/experiments/P0c.md`; fix
-      pending).  Live-unverified after the review fixes: daemon
-      whitelist/lock/host-death, socket timeout, post-save host-read failure.
-      Also open: a truly stuck host and high writer-contention / queue-fairness
-      live benchmark.
+      G35 is **resolved for the supported workflow (P0d)**: `remote --sim`
+      routes through a live session-daemon session that owns the simulator
+      (`run`/`reset` auto-start an owned simulator; `stop` needs one already
+      owned; live `20261226T211126`).  Without a matching daemon session the
+      one-shot CLI still owns no simulator and refuses before any click.
+      **New open observation G36 (P0d):** an immediate read
+      (`plc_state`/`read_devices`) after a committed RESET click failed
+      `rc=0x01808201 hr=0x00000001` and the daemon reported `OUTCOME_UNKNOWN`
+      for that read; reconnect semantics after RESET are not investigated.
+      Live-unverified after the review fixes: daemon whitelist/lock/host-death,
+      socket timeout, post-save host-read failure.  Also open: a truly stuck
+      host and high writer-contention / queue-fairness live benchmark.
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    → **Ran 670 tests, `OK` (skipped=12)** on Windows 11, measured 2026-12-26 after P0b (local run before this
-    commit; the CI run on the pushed commit is the latest green run).
+    → **Ran 675 tests, `OK`** on Windows 11, measured 2026-12-26 after P0d (local run before this
+    commit: 11 skipped because the sample archive exists on this machine; CI skips 12; the CI run on
+    the pushed commit is the latest green run).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after host hardening (P0b) | **670** (12 skipped) | current — +7 `test_host_hardening.py` |
+    | after remote routing fix (P0d) | **675** (11 skipped locally) | current — +5 `test_remote_session_route.py` |
+    | after host hardening (P0b) | **670** (12 skipped) | +7 `test_host_hardening.py` |
     | after the review regression tests (P0a) | 663 (12 skipped) | +41 review regression tests (`test_review_fixes_a/b/c.py`) |
     | pre-publication review time | 622 | before those 41 tests |
     | t29 final audit | 576 | historical audit snapshot |
@@ -323,14 +329,20 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     writes a committed receipt with `gui_actions`.  `status().mode` mapping is live-observed with the
     simulator; the `run_status` mapping is **not** observable live (FX5U `GetPlcRunStatus` returns
     `0x2C039001`, `run_status` stays null — offline fake-host mapping test only).  Still live-unverified:
-    daemon whitelist / lock leak / host death, socket timeout, post-save host-read failure, and the
-    `remote` routing.  **New open limitation (G35):** the one-shot CLI `remote <run|stop|reset> PROJECT
-    --sim` opens a fresh `Project` that never owns an already-running simulator (`_sim_owner` is set only
-    by `sim_start()` in the same instance), so it refuses `SIMULATOR_NOT_RUNNING` / `SIMULATOR_FOREIGN`
-    before any click; the "owned" success path is reachable only from an in-process API script (the
-    offline owned tests inject ownership by wrapping `open()` to call `sim_start()`).  A live check with
-    `gx3ctl.ps1 remote stop <copy> --sim` returned `SIMULATOR_NOT_RUNNING`, exit 2.  Docs
-    (RECIPES/COMMANDS/MIGRATION/UNSUPPORTED) corrected; no fix made yet.
+    daemon whitelist / lock leak / host death, socket timeout, post-save host-read failure.  **G35 fixed
+    (P0d, live `20261226T211126`):** `remote --sim` routes through a live session-daemon session that
+    owns the simulator (`data.via="session"`, `session_id`), the daemon `call` response reports the
+    committed receipt path, and `start_daemon` strips the wrapper's per-launch
+    `GXW3HOST_PORT`/`GXW3HOST_TOKEN` so the daemon owns its host (verified live with a poisoned env).
+    Live on FX5U/Simulator3: `remote run` auto-started an owned simulator and committed `gui_actions`
+    (RUN hwnd 8719580; `plc_state` mode run), `remote stop` committed (STOP hwnd 15404752; mode stop),
+    `remote reset` committed (RESET hwnd 12980106) but the immediate `plc_state` read failed
+    `rc=0x01808201 hr=0x00000001` → **new open observation G36**.  Cleanup left no daemon/lock/process;
+    copy + sample sha unchanged.  Offline `tests/test_remote_session_route.py` (5) covers routed
+    run/stop/reset receipts, stop-never-starts, foreign refusal through the daemon, and the env strip.
+    Without a matching daemon session the direct one-shot CLI still refuses an unowned simulator
+    (G35 residual).  Docs (RECIPES/COMMANDS/MIGRATION/UNSUPPORTED/README/SKILL) updated; see
+    [P0d](experiments/P0d.md).
     **Host hardening (P0b):** the default `host/Gxw3Host.cs` build compiles out the real-PLC-only operations
     (`online_close`, `logon`, `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
     `slmp_close`, returning `REAL_PLC_DISABLED`), and a listening host (`gx3ctl.ps1`) requires the per-launch
