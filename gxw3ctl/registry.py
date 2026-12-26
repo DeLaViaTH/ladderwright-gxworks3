@@ -59,15 +59,22 @@ def current_commit():
 
 
 def _commit_exists(sha):
-    """True/False when git is available; None when this is not a git checkout."""
+    """True/False when git can answer; None when history is unavailable (no git or shallow)."""
     if not os.path.isdir(os.path.join(ROOT, ".git")):
         return None
     try:
         out = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
                              capture_output=True, text=True, timeout=10, check=False)
+        if out.returncode == 0:
+            return True
+        shallow = subprocess.run(
+            ["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+            capture_output=True, text=True, timeout=10, check=False)
     except (OSError, subprocess.SubprocessError):
         return None
-    return out.returncode == 0
+    if (shallow.stdout or "").strip() == "true":
+        return None
+    return False
 
 
 def _is_write_cap(cap):

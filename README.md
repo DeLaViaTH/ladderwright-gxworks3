@@ -259,11 +259,11 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 
 ## Verify it yourself (offline, no GX Works3 needed)
 
-<!-- test-count: 738 -->
+<!-- test-count: 739 -->
 <!-- test-count note: checked against unittest discovery by tools/check_docs.py -->
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 738 tests local (11 skipped, 2026-12-27)
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 739 tests local (11 skipped, 2026-12-27)
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry/test-count drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -275,7 +275,7 @@ on `windows-latest` and `ubuntu-latest` with Python 3.12 and 3.13
 [latest runs on main](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/workflows/offline-ci.yml));
 the Ubuntu job is a skip-guard check (Windows-only tests are skipped; live GX use is Windows-only).
 The vendor sample project used by two sweep probes is not published, so those probes report `skipped`.
-The README `<!-- test-count: 738 -->` marker is checked against `unittest` discovery, so the headline count
+The README `<!-- test-count: 739 -->` marker is checked against `unittest` discovery, so the headline count
 cannot drift again without `tools/check_docs.py` failing.
 
 ## Repository layout
@@ -314,8 +314,8 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** **738 tests** local / 11 skipped (Python 3.13.7, 2026-12-27; the exact count is
-  guarded by the `<!-- test-count: 738 -->` marker in this README, checked by `tools/check_docs.py`). CI runs the
+- **Test count is a snapshot:** **739 tests** local / 11 skipped (Python 3.13.7, 2026-12-27; the exact count is
+  guarded by the `<!-- test-count: 739 -->` marker in this README, checked by `tools/check_docs.py`). CI runs the
   same suite on Windows and Ubuntu with Python 3.12 and 3.13; see the
   [offline-ci workflow](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/workflows/offline-ci.yml)
   for the run on the current commit. Historical counts in old docs (576–730) were written before later test

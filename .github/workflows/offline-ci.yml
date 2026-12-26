@@ -18,6 +18,8 @@ jobs:
     name: offline-${{ matrix.os }}-py${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # evidence commit_sha provenance checks need the history
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

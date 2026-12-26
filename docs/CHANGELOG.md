@@ -12,14 +12,16 @@ release and records the patch below.**
 ## 0.3.1 — post-publication fixes and trust/docs patch (2026-12-26 → 2026-12-27)
 
 - **Docs truth pass #2 (2026-12-27):** README, STATUS and CHANGELOG now agree on
-  the test count (**738** local, 11 skipped) and point at the current CI workflow;
+  the test count (**739** local, 11 skipped) and point at the current CI workflow;
   stale 693/711 counts and "Not covered: a sweep of every capability" removed.
   README now prominently records the closed t51 visible-GUI coexistence test and
   the t54 full 56-capability live sweep (52 passed, 4 unsupported on 1.130).
 - **Test-count guard:** `tools/check_docs.py` checks the README
   `<!-- test-count: N -->` marker against `unittest` discovery; a doc-only test
-  addition can no longer drift silently.  New `tests/test_trust_docs_p0.py` (8)
-  covers the guard, remote argv order and evidence commit binding.
+  addition can no longer drift silently.  New `tests/test_trust_docs_p0.py` (9)
+  covers the guard, remote argv order, evidence commit binding and shallow-clone
+  handling (a shallow clone cannot disprove an older `commit_sha`; CI uses
+  `fetch-depth: 0` so the full history is checked there).
 - **Python compatibility:** `.github/workflows/offline-ci.yml` now runs both
   Windows and Ubuntu with **Python 3.12 and 3.13**.  The CLI normalises
   `remote <action> --sim PROJECT` to the positional-first form before argparse,

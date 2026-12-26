@@ -4,7 +4,9 @@ import importlib.util
 import json
 import os
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 from gxw3ctl import registry
 from gxw3ctl.__main__ import _normalize_argv, build_parser
@@ -99,6 +101,13 @@ class TestCountGuardTest(unittest.TestCase):
                           docs.test_count_problem(tmp, "<!-- test-count: 2 -->"))
             self.assertIn("missing the <!-- test-count",
                           docs.test_count_problem(tmp, "no marker"))
+
+    def test_shallow_clone_missing_commit_is_unknown_not_false(self):
+        missing = types.SimpleNamespace(returncode=1, stdout="", stderr="")
+        shallow = types.SimpleNamespace(returncode=0, stdout="true\n", stderr="")
+        with mock.patch.object(registry.os.path, "isdir", return_value=True), \
+                mock.patch.object(registry.subprocess, "run", side_effect=[missing, shallow]):
+            self.assertIsNone(registry._commit_exists("a" * 40))
 
 
 if __name__ == "__main__":
