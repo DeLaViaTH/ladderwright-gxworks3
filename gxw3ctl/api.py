@@ -90,6 +90,14 @@ LANGUAGES = {
     "fld": 4,
 }
 ALREADY_SIMULATING = 0x1026
+# G36 (live, 2026-12-26): a simulator RESET click drops the Open Interface link
+# for about 0.5-1.5 s.  While it re-establishes is_online reports false and a
+# device read returns rc=0x01808201 (recorded in the error catalog).  A read is
+# idempotent, so read_devices may wait for the link to come back; the RESET
+# click itself also waits until is_online reports true before returning.
+RESET_LINK_DOWN_RC = 0x01808201
+LINK_RECOVERY_TIMEOUT = 5.0
+LINK_RECOVERY_POLL = 0.2
 
 
 class GxWorks3:
@@ -664,6 +672,24 @@ class Project:
         return data
 
     # --- simulated PLC RUN / STOP / RESET (FX5U) --------------------------
+    def _wait_online(self, timeout=LINK_RECOVERY_TIMEOUT):
+        """Poll ``is_online`` until the link is back (True) or timeout (False).
+
+        Used after a RESET click (G36): the link drops briefly while the
+        simulator restarts and comes back on its own.  A read-style wait; it
+        never raises (a probe error counts as "not online yet").
+        """
+        deadline = time.time() + max(0.0, float(timeout))
+        while True:
+            try:
+                if self._call("is_online").get("online"):
+                    return True
+            except (GxError, HostError):
+                pass
+            if time.time() >= deadline:
+                return False
+            time.sleep(LINK_RECOVERY_POLL)
+
     def _plc_button(self, label, op, timeout=10.0, settle=0.5, run_dir=None):
         pipe = commit.Pipeline(self, op, run_dir=run_dir)
         pipe.guard()
@@ -682,6 +708,11 @@ class Project:
                   gui_action=str(label).lower())
         pipe.add_check(receipts.make_check("gui_action", str(label).lower(),
                                            str(label).lower()))
+        if str(label).upper() == "RESET":
+            if not self._wait_online(LINK_RECOVERY_TIMEOUT):
+                pipe.warnings.append(
+                    "simulator link was not observed online within %.1fs after RESET"
+                    % LINK_RECOVERY_TIMEOUT)
         receipt = pipe.finish_receipt("committed", extra={
             "gui_actions": pipe.gui_actions})
         pipe.extra_receipt = None
@@ -710,7 +741,15 @@ class Project:
 
     # --- devices -----------------------------------------------------------
     def read_devices(self, devices):
-        """Read X/Y/M/B/L/SM bits and D/W/R/SD words from Simulator3 (or PLC)."""
+        """Read X/Y/M/B/L/SM bits and D/W/R/SD words from Simulator3 (or PLC).
+
+        A read whose link is momentarily down (G36: rc=0x01808201 right after
+        a RESET click) retries until the link comes back (bounded by
+        ``LINK_RECOVERY_TIMEOUT``) because a read is idempotent; any other
+        GxError is raised at once.  A session call that still fails surfaces
+        the mapped Gx code (see the error catalog) without marking the session
+        unknown -- reads never mutate the project.
+        """
         requested = list(devices)
         plan = []
         for device in requested:
@@ -719,7 +758,16 @@ class Project:
                 plan.append((parts[2], parts[3]))
             else:
                 plan.append((device, None))
-        raw = self._call("read_devices", devices=[address for address, _ in plan])["values"]
+        deadline = time.time() + LINK_RECOVERY_TIMEOUT
+        while True:
+            try:
+                raw = self._call("read_devices",
+                                 devices=[address for address, _ in plan])["values"]
+                break
+            except GxError as exc:
+                if exc.rc != RESET_LINK_DOWN_RC or time.time() >= deadline:
+                    raise
+                time.sleep(LINK_RECOVERY_POLL)
         values = []
         for value, (address, bit) in zip(raw, plan):
             values.append(((int(value) >> bit) & 1) if bit is not None else int(value))

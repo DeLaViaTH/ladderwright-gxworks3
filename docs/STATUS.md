@@ -292,10 +292,17 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       (`run`/`reset` auto-start an owned simulator; `stop` needs one already
       owned; live `20261226T211126`).  Without a matching daemon session the
       one-shot CLI still owns no simulator and refuses before any click.
-      **New open observation G36 (P0d):** an immediate read
-      (`plc_state`/`read_devices`) after a committed RESET click failed
-      `rc=0x01808201 hr=0x00000001` and the daemon reported `OUTCOME_UNKNOWN`
-      for that read; reconnect semantics after RESET are not investigated.
+      **G36 resolved (live `20261226T213835`):** the P0d post-RESET read failure
+      (`rc=0x01808201 hr=0x00000001`) is a brief Open Interface link drop
+      (~0.5–1.5 s, `is_online` false→true) while the simulator restarts; the
+      link returns by itself.  `plc_reset` now waits for `is_online`, and
+      `read_devices` retries only on that code (bounded, 5 s); a daemon session
+      treats a raw `GxError` from a read-only method as a mapped host error
+      (`GX_LINK_DOWN`) instead of `OUTCOME_UNKNOWN` and keeps the host/session
+      state.  Live: two `remote reset --sim` clicks, each followed by an
+      immediate `plc_state` through the same session (`mode:"stop"`,
+      `consistent:true`), session stays `open`, host pid unchanged.  Mutating
+      methods still yield `OUTCOME_UNKNOWN` on a raw `GxError`.
       Live-unverified after the review fixes: daemon whitelist/lock/host-death,
       socket timeout, post-save host-read failure.  Also open: a truly stuck
       host and high writer-contention / queue-fairness live benchmark.
@@ -344,12 +351,26 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     Live on FX5U/Simulator3: `remote run` auto-started an owned simulator and committed `gui_actions`
     (RUN hwnd 8719580; `plc_state` mode run), `remote stop` committed (STOP hwnd 15404752; mode stop),
     `remote reset` committed (RESET hwnd 12980106) but the immediate `plc_state` read failed
-    `rc=0x01808201 hr=0x00000001` → **new open observation G36**.  Cleanup left no daemon/lock/process;
+    `rc=0x01808201 hr=0x00000001` (observation **G36**, resolved below).  Cleanup left no daemon/lock/process;
     copy + sample sha unchanged.  Offline `tests/test_remote_session_route.py` (5) covers routed
     run/stop/reset receipts, stop-never-starts, foreign refusal through the daemon, and the env strip.
     Without a matching daemon session the direct one-shot CLI still refuses an unowned simulator
     (G35 residual).  Docs (RECIPES/COMMANDS/MIGRATION/UNSUPPORTED/README/SKILL) updated; see
     [P0d](experiments/P0d.md).
+    **G36 fixed (live `20261226T213835`):** probe `tools/live_g36_probe.py` (`20261226T213349`) showed a
+    RESET click drops the Open Interface link for ~0.5–1.5 s (`is_online` false; `ReadDeviceRandom`
+    rc `0x01808201`); the link returns by itself (no `online_open`; `online_close`/`logon` compiled
+    out).  `plc_reset` waits for `is_online` after the click (committed receipt unchanged; a warning if
+    the link never returns), `read_devices` retries only `0x01808201` up to 5 s, `GX_LINK_DOWN` is in
+    the error catalog, and a daemon session maps a raw `GxError` from a read-only method
+    (`READ_ONLY_METHODS`) to a structured error instead of `OUTCOME_UNKNOWN` (host/session kept;
+    mutating methods unchanged).  Live `tools/live_g36_verify.py`: routed `remote run` → `plc_state`
+    run; two `remote reset` clicks (RESET hwnd 17305086, window 17564608, pid 20636) each followed by
+    an immediate `plc_state` through session `s-9eac57e5901f` → `{sd203:2, sm403:0, sd0:0,
+    mode:"stop", consistent:true}`, `is_online` true; session stays `open`, daemon host pid 25640
+    unchanged, receipts `warnings: []`; cleanup `sim_stop`/close/stop, `daemon_after: null`,
+    `locks_after: []`, copy/sample sha unchanged.  Offline `tests/test_g36_reset_reconnect.py` (6).
+    See [G36](experiments/G36.md).
     **Host hardening (P0b):** the default `host/Gxw3Host.cs` build compiles out the real-PLC-only operations
     (`online_close`, `logon`, `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
     `slmp_close`, returning `REAL_PLC_DISABLED`), and a listening host (`gx3ctl.ps1`) requires the per-launch

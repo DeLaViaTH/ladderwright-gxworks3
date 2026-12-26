@@ -9,6 +9,22 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **G36 fixed — reads after a simulator RESET (link drop + session classification, 2026-12-26):** live
+  probe `tools/live_g36_probe.py` (`20261226T213349`) showed a RESET click drops the Open Interface link
+  for ~0.5–1.5 s (`is_online` false, `ReadDeviceRandom` rc `0x01808201`); the link returns by itself and
+  no `online_open` is needed (`online_close`/`logon` stay compiled out).  `plc_reset` now waits for
+  `is_online` after the click (the committed receipt is unchanged; a warning is recorded when the link
+  does not return in 5 s); `read_devices` retries only `rc=0x01808201` (0.2 s poll, 5 s window); the
+  error catalog maps `0x01808201` to `GX_LINK_DOWN`; a daemon session maps a raw `GxError` from a
+  read-only method (`READ_ONLY_METHODS`) to the structured host error and keeps the session `open` and
+  the host alive (mutating methods still yield `OUTCOME_UNKNOWN`).  New
+  `tests/test_g36_reset_reconnect.py` (6).  Suite 680 → **686** tests.  Live `20261226T213835`
+  (`tools/live_g36_verify.py`): routed `remote run` → `plc_state` run; two `remote reset --sim` clicks,
+  each followed by an immediate `plc_state` through the same session → `mode:"stop"`,
+  `consistent:true`, `is_online` true, session stays `open`, host pid unchanged, receipts
+  `warnings: []`, cleanup clean, copy/sample sha unchanged.  Offline-only parts: the read retry window
+  and the read-vs-mutating session classification (the live reset already waited for the link).  No
+  capability status change; [G36](experiments/G36.md).
 - **Platform guards, Ubuntu offline CI, host pin guard (2026-12-26):** `gxw3ctl/simui.py` binds Win32
   (`ctypes.WinDLL` / `WINFUNCTYPE` / `wintypes`) only when `os.name == "nt"`; on other platforms the
   module imports and the default backend raises `GUI_TARGET_MISMATCH` instead of an import-time
@@ -29,8 +45,8 @@ documentation changes alone.
   owns its host.  `run`/`reset` auto-start an owned simulator, `stop` never does; a foreign simulator
   is still refused.  Without a daemon session the one-shot CLI still refuses an unowned simulator.
   New tests `tests/test_remote_session_route.py` (5; suite 675).  Live `20261226T211126`: routed
-  run/stop/reset committed with `gui_actions`; **new open observation G36** — an immediate `plc_state`
-  read after the RESET click failed `rc=0x01808201` (not investigated).  Docs
+  run/stop/reset committed with `gui_actions`; **observation G36** — an immediate `plc_state` read
+  after the RESET click failed `rc=0x01808201` (resolved in the G36 entry above).  Docs
   COMMANDS/RECIPES/MIGRATION/UNSUPPORTED/README/SKILL/STATUS updated; [P0d](experiments/P0d.md).
 - **Docs truth pass (P0a):** reconciled test-count snapshots (670 tests / 12 skipped current after P0b;
   663 before the host-hardening tests; 622 pre-review; 576 audit snapshot — STATUS §11); renamed the

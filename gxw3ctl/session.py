@@ -28,8 +28,8 @@ import time
 import uuid
 
 from . import state
-from .errors import EXIT_FAILURE, EXIT_REFUSED, EXIT_TIMEOUT, Gx3Error
-from .host import HostError, HostUnreachable
+from .errors import EXIT_FAILURE, EXIT_REFUSED, EXIT_TIMEOUT, Gx3Error, error_for_gx
+from .host import GxError, HostError, HostUnreachable
 
 SCHEMA = "gx3.session/1"
 IDLE_DEFAULT = 900.0
@@ -68,6 +68,19 @@ DAEMON_METHODS = frozenset({
 })
 # methods whose ``path`` kwarg is a target, not a payload/read source
 TARGET_PATH_METHODS = frozenset({"save_as"})
+# Read-only Project methods (no file mutation): a raw GxError from one of them
+# is a plain host error, not an unknown outcome -- it must not mark the session
+# ``unknown`` or retire the host (G36: a RESET click drops the link for ~1 s, a
+# read in that window returns rc=0x01808201 while the project is untouched).
+READ_ONLY_METHODS = frozenset({
+    "comments", "download_files", "error_message", "export_object_xml",
+    "export_plc_format", "export_snapshot", "export_xml", "export_xml_text",
+    "flags", "global_labels", "hardware", "info", "is_compiled",
+    "is_modified", "is_online", "is_simulating", "monitor_read", "plc_files",
+    "plc_mode", "plc_run_status", "plc_state", "plc_type", "pous",
+    "read_devices", "read_ladder", "read_st", "read_typed", "sdts",
+    "sim_buttons", "status", "validate", "verify",
+})
 # ops that answer without the host lock so health stays visible during a hung op
 UNLOCKED_OPS = frozenset({"ping", "list", "shutdown"})
 REAL_TARGETS = frozenset({"real", "real_plc"})
@@ -889,14 +902,23 @@ class SessionDaemon:
                     box["error"] = self._unknown_outcome_error(
                         error, method, session_id, call_id)
                     retire_reason = "host unreachable during %s" % method
+                elif isinstance(error, GxError) and method in READ_ONLY_METHODS:
+                    # A structured COM failure during a read cannot have
+                    # changed the project (G36: post-RESET read link-down):
+                    # settle as an ordinary error, surface the mapped GX code,
+                    # keep the host and the session state.
+                    self._settle_after_completion(row, success=False)
+                    box["error"] = error_for_gx(method, error.rc, error.hr,
+                                                error.data)
                 elif isinstance(error, (ValueError, TypeError, Gx3Error)):
                     # Ordinary errors (bad input / validation / policy / token):
                     # the host is still alive, settle as before.
                     self._settle_after_completion(row, success=False)
                 else:
-                    # Unexpected host-method exception (including a raw GxError):
-                    # it may have happened after the mutation reached the host,
-                    # so surface OUTCOME_UNKNOWN instead of reopening the row.
+                    # Unexpected host-method exception from a mutating method
+                    # (including a raw GxError): it may have happened after the
+                    # mutation reached the host, so surface OUTCOME_UNKNOWN
+                    # instead of reopening the row.
                     row["state"] = "unknown"
                     box["error"] = self._unknown_outcome_error(
                         error, method, session_id, call_id)

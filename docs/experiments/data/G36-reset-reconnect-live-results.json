@@ -1,0 +1,261 @@
+{
+  "ts": "2026-12-26T21:38:35+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "sample": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 2168,
+      "port": 12802,
+      "log": "C:\\Users\\natch\\AppData\\Local\\gx3host\\sessions\\daemon.log"
+    },
+    "ping": {
+      "pong": true,
+      "pid": 2168,
+      "sessions": 0,
+      "host_pid": null,
+      "idle_timeout": 300.0,
+      "inflight": []
+    },
+    "open": {
+      "session_id": "s-9eac57e5901f",
+      "mode": "copy",
+      "state": "open",
+      "readonly": false,
+      "target": "project"
+    },
+    "remote_run": {
+      "exit": 0,
+      "envelope": {
+        "ok": true,
+        "command": "remote",
+        "error": null,
+        "data": {
+          "action": "run",
+          "label": "RUN",
+          "window": 13439108,
+          "op": "plc_run",
+          "via": "session",
+          "session_id": "s-9eac57e5901f",
+          "sim_started": true,
+          "outcome": "committed"
+        },
+        "receipt": {
+          "run_id": "20261226T143849Z-771a1d",
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g36_verify\\20261226T213835\\run\\receipt.json"
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action",
+            true
+          ]
+        ],
+        "steps": [
+          "preflight",
+          "gui_run"
+        ],
+        "warnings": []
+      }
+    },
+    "plc_state_after_run": {
+      "sd203": 0,
+      "sm403": 1,
+      "sd0": 0,
+      "mode": "run",
+      "run": true,
+      "stop": false,
+      "pause": false,
+      "consistent": true,
+      "error": false
+    },
+    "remote_reset_1": {
+      "exit": 0,
+      "envelope": {
+        "ok": true,
+        "command": "remote",
+        "error": null,
+        "data": {
+          "action": "reset",
+          "label": "RESET",
+          "window": 17305086,
+          "op": "plc_reset",
+          "via": "session",
+          "session_id": "s-9eac57e5901f",
+          "sim_started": null,
+          "outcome": "committed"
+        },
+        "receipt": {
+          "run_id": "20261226T143849Z-2b80c7",
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g36_verify\\20261226T213835\\reset1\\receipt.json"
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action",
+            true
+          ]
+        ],
+        "steps": [
+          "preflight",
+          "gui_reset"
+        ],
+        "warnings": []
+      },
+      "receipt_check": {
+        "outcome": "committed",
+        "op": "plc_reset",
+        "steps": [
+          "preflight",
+          "gui_reset"
+        ],
+        "warnings": [],
+        "gui_actions": [
+          {
+            "action": "reset",
+            "window": 17564608,
+            "button": 17305086,
+            "pid": 20636,
+            "title": "GX Simulator3"
+          }
+        ]
+      }
+    },
+    "plc_state_after_reset_1": {
+      "sd203": 2,
+      "sm403": 0,
+      "sd0": 0,
+      "mode": "stop",
+      "run": false,
+      "stop": true,
+      "pause": false,
+      "consistent": true,
+      "error": false
+    },
+    "plc_mode_after_reset_1": {
+      "mode": 0
+    },
+    "is_online_after_reset_1": {
+      "online": true,
+      "simulation": true,
+      "plc_type": "FX5U",
+      "session_status": 1
+    },
+    "remote_reset_2": {
+      "exit": 0,
+      "envelope": {
+        "ok": true,
+        "command": "remote",
+        "error": null,
+        "data": {
+          "action": "reset",
+          "label": "RESET",
+          "window": 17305086,
+          "op": "plc_reset",
+          "via": "session",
+          "session_id": "s-9eac57e5901f",
+          "sim_started": null,
+          "outcome": "committed"
+        },
+        "receipt": {
+          "run_id": "20261226T143852Z-555a93",
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g36_verify\\20261226T213835\\reset2\\receipt.json"
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action",
+            true
+          ]
+        ],
+        "steps": [
+          "preflight",
+          "gui_reset"
+        ],
+        "warnings": []
+      },
+      "receipt_check": {
+        "outcome": "committed",
+        "op": "plc_reset",
+        "steps": [
+          "preflight",
+          "gui_reset"
+        ],
+        "warnings": [],
+        "gui_actions": [
+          {
+            "action": "reset",
+            "window": 17564608,
+            "button": 17305086,
+            "pid": 20636,
+            "title": "GX Simulator3"
+          }
+        ]
+      }
+    },
+    "plc_state_after_reset_2": {
+      "sd203": 2,
+      "sm403": 0,
+      "sd0": 0,
+      "mode": "stop",
+      "run": false,
+      "stop": true,
+      "pause": false,
+      "consistent": true,
+      "error": false
+    },
+    "plc_mode_after_reset_2": {
+      "mode": 0
+    },
+    "is_online_after_reset_2": {
+      "online": true,
+      "simulation": true,
+      "plc_type": "FX5U",
+      "session_status": 1
+    },
+    "session_state_after": "open",
+    "daemon_after_resets": {
+      "pid": 2168,
+      "host_pid": 25640,
+      "sessions": [
+        {
+          "session_id": "s-9eac57e5901f",
+          "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g36_verify\\20261226T213835\\project.gx3",
+          "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_g36_verify\\20261226t213835\\project.gx3",
+          "state": "open",
+          "mode": "copy",
+          "readonly": false,
+          "started_at": "2026-12-26T21:38:42+07:00",
+          "host_pid": 25640
+        }
+      ]
+    },
+    "sim_stop": {},
+    "close": {
+      "closed": [
+        "s-9eac57e5901f"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 2168
+    },
+    "daemon_after": null,
+    "locks_after": []
+  },
+  "sample_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_untouched": true,
+  "sample_untouched": true
+}

@@ -279,9 +279,13 @@ click.  **No daemon session:** the one-shot CLI opens a fresh `Project`, which
 never acquires simulator ownership, so it refuses `SIMULATOR_NOT_RUNNING` /
 `SIMULATOR_FOREIGN`; that path is not supported.  Write devices the running
 program does not drive (e.g. `M10`, `D100`) — a RUN program can overwrite e.g.
-`M0` and you get `READBACK_MISMATCH` (PITFALLS §13).  After a RESET click an
-immediate read through the same session failed `rc=0x01808201` (G36, P0d
-observation); settle/reconnect before reading.
+`M0` and you get `READBACK_MISMATCH` (PITFALLS §13).  After a RESET click the
+Open Interface link drops briefly (G36): `plc_reset` waits for `is_online` to
+return, and `read_devices`/`plc_state` retry only `rc=0x01808201` for up to
+5 s; the link returns by itself — no reconnect call is needed.  A read error
+over the daemon is surfaced as the mapped code (`GX_LINK_DOWN`) without
+marking the session unknown; if it persists past the window, re-read the state
+instead of treating the read as an unknown outcome.
 For explicit start/stop control use the API in a `GX3CTL_ENTRY` script:
 
 ```python

@@ -435,3 +435,24 @@ Each item records the symptom, the evidence, and what the tool now does.
   offline only — [t43 RESULT](../../tests/work/t43-offline/RESULT.md) and the
   negative control (`old_behavior_control.py`: 9/9 new tests fail under the
   old semantics).
+
+## 26. A simulator RESET drops the Open Interface link for ~0.5–1.5 s — reads retry, writes don't loosen (G36)
+- **Rule:** after a committed RESET click (`plc_reset` / `remote reset --sim`)
+  `is_online` reports `online:false` and `ReadDeviceRandom` returns
+  `rc=0x01808201` (`hr=1`) for roughly 0.5–1.5 s on FX5U/Simulator3; the link
+  then returns **by itself** — no `online_open`, no host restart, no
+  `online_close`/`logon` (both compiled out).  `plc_reset` waits for
+  `is_online` after the click; `read_devices`/`plc_state` retry only
+  `0x01808201` (0.2 s poll, 5 s window).  A read that still fails surfaces the
+  mapped `GX_LINK_DOWN` and must not be read as "nothing happened".
+- **Session classification:** a raw `GxError` from a **read-only** method
+  (`session.READ_ONLY_METHODS`) is a plain mapped host error — the session
+  stays `open` and the host is not retired.  A raw `GxError` from a mutating or
+  connection method still yields `OUTCOME_UNKNOWN` + `state=unknown` and
+  retires the host.  Do not widen the read-only set to anything that can
+  change the project or the connection.
+- **Evidence:** live probe `20261226T213349` (`data/G36-probe-results.json`)
+  and live fix `20261226T213835` (`data/G36-reset-reconnect-live-results.json`,
+  [G36](../experiments/G36.md)); offline `tests/test_g36_reset_reconnect.py`
+  (6) — the retry window itself was not exercised live because the RESET wait
+  covered it.

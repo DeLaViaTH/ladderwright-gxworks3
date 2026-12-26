@@ -230,6 +230,12 @@ GX_CATALOG = {
                          "use the exported template structure"),
     ("import", 0x8200): ("GX_DEVICE_COMMENT_REJECTED", "device comment rejected (e.g. Z0)",
                          "validate unsupported devices before import"),
+    ("*", 0x01808201): ("GX_LINK_DOWN",
+                        "Open Interface link is down (live G36: observed right after "
+                        "a simulator RESET click; the link returns by itself)",
+                        "wait for is_online to report true (about 1 s) and retry the "
+                        "read; a read is idempotent and must not be treated as an "
+                        "unknown outcome"),
     ("*", 0x2C039001): ("GX_RUN_STATUS_UNAVAILABLE", "GetPlcRunStatus failed on FX5U simulator",
                         "read SD203/SM403 instead"),
     ("import", 0xA00E): ("GX_PRM_CPU_MISMATCH", "PRM belongs to a different CPU",

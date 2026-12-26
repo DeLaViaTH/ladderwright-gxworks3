@@ -120,14 +120,16 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   none is running) before any click; the in-process API path (call
   `sim_start()` first) still works and its committed receipt carries
   `gui_actions`.  `remote stop` never auto-starts a simulator.
-- **Post-RESET read through the same simulator session (G36, P0d observation
-  2026-12-26).**  After a committed `remote reset` / `plc_reset` click, an
-  immediate `plc_state`/`read_devices` through the same session failed on
-  FX5U/Simulator3 with `GxError: read_devices failed: rc=0x01808201
-  hr=0x00000001`; the daemon surfaced `OUTCOME_UNKNOWN` for that read and the
-  next `sim_stop` call settled the session.  Not investigated: whether the
-  simulator needs an online reconnect after RESET.  Do not assume reads
-  succeed immediately after RESET.
+- **Post-RESET read through the same simulator session (G36; resolved live
+  2026-12-26 `20261226T213835`).**  After a committed `remote reset` /
+  `plc_reset` click the Open Interface link drops for ~0.5–1.5 s (`is_online`
+  false, `read_devices` rc `0x01808201`); `plc_reset` waits for `is_online` and
+  `read_devices`/`plc_state` retry only that code (5 s window), after which
+  reads succeed on the same session/host.  Remaining boundary: the live RESET
+  already waited for the link, so the retry window itself is **offline-tested
+  only**; a link still down after 5 s fails with `GX_LINK_DOWN` and the session
+  stays open.  No online reconnect is required (`online_close`/`logon` are
+  compiled out and were not used).
 - Hardware configuration is **read-only** (`hardware()`); OpenIF has no
   method to create/edit modules — use `export-plc-format` /
   `import-plc-format` (C2, `--apply`) + rebuild/save (README).

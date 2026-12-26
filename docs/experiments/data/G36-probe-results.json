@@ -1,0 +1,642 @@
+{
+  "ts": "2026-12-26T21:33:49+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "script": "tools/live_g36_probe.py",
+  "sample": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "steps": {
+    "sim_start": true,
+    "sim_owner": true,
+    "windows": [
+      22153292
+    ],
+    "plc_run_hwnd": 17959696,
+    "plc_state_after_run": {
+      "sd203": 0,
+      "sm403": 1,
+      "sd0": 0,
+      "mode": "run",
+      "run": true,
+      "stop": false,
+      "pause": false,
+      "consistent": true,
+      "error": false
+    },
+    "plc_stop_hwnd": 19664350,
+    "plc_state_after_stop": {
+      "sd203": 2,
+      "sm403": 0,
+      "sd0": 0,
+      "mode": "stop",
+      "run": false,
+      "stop": true,
+      "pause": false,
+      "consistent": true,
+      "error": false
+    },
+    "plc_reset_hwnd": 19664832,
+    "online_open": {
+      "ok": true,
+      "rc": 0,
+      "hr": 0,
+      "data": {
+        "operation": 1
+      }
+    },
+    "online_close": {
+      "exception": "HostError: online_close: REAL_PLC_DISABLED: online_close is compiled out of this host build"
+    },
+    "online_open_after_close": {
+      "ok": true,
+      "rc": 757006359,
+      "hr": 1,
+      "data": {
+        "operation": 0
+      }
+    },
+    "online_open_op1": {
+      "ok": true,
+      "rc": 757006364,
+      "hr": 1,
+      "data": {
+        "operation": 1
+      }
+    },
+    "logon": {
+      "exception": "HostError: logon: REAL_PLC_DISABLED: logon is compiled out of this host build"
+    },
+    "sim_stop": {},
+    "project_close": false
+  },
+  "probes": {
+    "after_sim_start": {
+      "at": "2026-12-26T21:34:02+07:00",
+      "t_rel": 12.754,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_run": {
+      "at": "2026-12-26T21:34:03+07:00",
+      "t_rel": 0.503,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_stop": {
+      "at": "2026-12-26T21:34:04+07:00",
+      "t_rel": 1.31,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reset_immediate": {
+      "at": "2026-12-26T21:34:04+07:00",
+      "t_rel": 0.329,
+      "read_devices": {
+        "ok": true,
+        "rc": 25199105,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": false,
+          "simulation": true,
+          "plc_type": "",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 25199105,
+        "hr": 1,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reset_after_0.5s": {
+      "at": "2026-12-26T21:34:05+07:00",
+      "t_rel": 1.089,
+      "read_devices": {
+        "ok": true,
+        "rc": 25199105,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": false,
+          "simulation": true,
+          "plc_type": "",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reset_after_1.0s": {
+      "at": "2026-12-26T21:34:06+07:00",
+      "t_rel": 2.521,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reset_after_2.0s": {
+      "at": "2026-12-26T21:34:09+07:00",
+      "t_rel": 4.8,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reset_after_4.0s": {
+      "at": "2026-12-26T21:34:13+07:00",
+      "t_rel": 9.109,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_online_open": {
+      "at": "2026-12-26T21:34:14+07:00",
+      "t_rel": 0.178,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_close_open_op0": {
+      "at": "2026-12-26T21:34:14+07:00",
+      "t_rel": 0.5,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_open_op1": {
+      "at": "2026-12-26T21:34:14+07:00",
+      "t_rel": 0.967,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "after_logon": {
+      "at": "2026-12-26T21:34:15+07:00",
+      "t_rel": 1.31,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    },
+    "reconnect_after_2s": {
+      "at": "2026-12-26T21:34:17+07:00",
+      "t_rel": 2.001,
+      "read_devices": {
+        "ok": true,
+        "rc": 268435506,
+        "hr": 1,
+        "data": {
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "is_online": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "online": true,
+          "simulation": true,
+          "plc_type": "FX5U",
+          "session_status": 1
+        }
+      },
+      "sim_state": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "status": 1
+        }
+      },
+      "plc_mode": {
+        "ok": true,
+        "rc": 0,
+        "hr": 0,
+        "data": {
+          "mode": 0
+        }
+      }
+    }
+  },
+  "sample_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "host_pid": null,
+  "project_id": "d065000000000000420a5e010000000000000000000000000100000000000000",
+  "fresh_host": {
+    "error": "HostUnreachable: cannot connect to host port 4724: [WinError 10061] No connection could be made because the target machine actively refused it"
+  },
+  "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_untouched": true,
+  "sample_untouched": true
+}
