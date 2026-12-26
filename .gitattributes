@@ -1,0 +1,22 @@
+# Evidence receipts are sha256-checked on raw bytes: keep LF on every platform.
+* text=auto eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.cs text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.st text eol=lf
+*.csv text eol=lf
+
+# binary assets and UTF-16 fixtures: never convert
+*.gx3 binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.xml -text
