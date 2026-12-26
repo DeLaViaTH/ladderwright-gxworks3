@@ -99,9 +99,15 @@ Each item records the symptom, the evidence, and what the tool now does.
   guard (`tests/test_policy_simui.py`). Fallback UIA needs
   `--allow-gui-fallback`.
 
-## 12. Real PLC is hard-off
+## 12. Real PLC is hard-off in the control plane (not a host boundary)
 - `upload-project` from a real PLC, SLMP, and download/upload to a real PLC
   return `REAL_PLC_DISABLED`; `--allow-real-plc` is accepted but ignored.
+- **Scope:** this refusal lives in the Python control plane only.
+  `host/Gxw3Host.cs` still implements `online_open`, `set_run_status`,
+  `download`, `upload_project`, ... and its loopback listener accepts the first
+  local connection without a token.  A local process/agent can bypass
+  `gxw3ctl`; never treat `REAL_PLC_DISABLED` as a host/security boundary or
+  run on a machine connected to a real PLC.
 
 ## 13. A RUN program can overwrite a device you just wrote
 - **Symptom:** `write_devices(bits={"M0": 1}, words={"D100": 1234})` on the

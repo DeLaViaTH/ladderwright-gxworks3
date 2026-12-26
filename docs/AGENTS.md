@@ -51,8 +51,11 @@ As of 2026-12-26.  Short, enforceable rules; the details are in
 - **`GX3_ATTACH` is read-only inspection.**  Every C1/C2 mutation on an
   attached / `GX3_ATTACH` project is refused `ATTACH_NOT_ALLOWED` before the
   host.  Close the GUI project, work on a copy, publish with `--apply`.
-- **Real PLC / SLMP / C4 is hard-off** (`REAL_PLC_DISABLED`).  Do not try to
-  re-enable it with env/flags/artifacts; `--allow-real-plc` is ignored.
+- **Real PLC / SLMP / C4 is hard-off in the `gxw3ctl` control plane**
+  (`REAL_PLC_DISABLED`).  Do not try to re-enable it with env/flags/artifacts;
+  `--allow-real-plc` is ignored.  This is a Python-layer policy only: the C#
+  host still exposes raw online/transfer operations and its loopback endpoint
+  has no auth handshake.  Never run on a machine connected to a real PLC.
 - **Window-layout invariant (C-1):** never minimize, move, resize or
   reposition GX Works3 / GX Simulator3 windows; only target-bound button
   clicks (`simui` RUN/STOP/RESET); new GUI/UIA paths need

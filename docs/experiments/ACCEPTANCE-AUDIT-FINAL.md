@@ -1,11 +1,11 @@
 # Acceptance re-audit — final (round-5/6 tree)
 
 - **Audit date:** 2026-12-26 (checks run ~17:40–18:10 +07; tree snapshot pinned by hashes below)
-- **Auditor:** acceptance-auditor (team gxw3-upgrade-round4), task **t29** (final re-audit after t6 docs integration)
+- **Auditor:** acceptance-auditor — a separate **AI agent** role in team gxw3-upgrade-round4 (not an external human audit); task **t29** (final re-audit after t6 docs integration)
 - **Engine / version:** gxw3ctl **0.2.0** (Python 3.13.7); live evidence recorded against GX Works3 **1.130.0.1**, OpenIF 35, FX5U, hidden host; proposal **v2.1** (§5.2 cards, §6.1–6.2, Appendix E) and `UPGRADE-BACKLOG.md`
 - **Scope:** final read-only acceptance re-audit of `D:\work\gxw3-control` + `D:\work\research\gxw3-upgrade\UPGRADE-BACKLOG.md`: re-check of the round-5 audit snapshot (`docs/experiments/ACCEPTANCE-AUDIT-ROUND5.md`: G1–G34, 17 over-claim rows, D1–D3), the review findings (t12 F1–F7; t31 R1–R7), and the round-5/6 live evidence (t1/E2c, t2 doctor+sweep, t14 baseline, t28 contention, t16 scan re-verify, t27/t34 MCP timeout, t20 D1, t15/t17/t19, t24/t38/t42 session, t25/t40 authoring, t26 MCP, t18 U-18 docs, t6 docs integration).
 - **Read-only:** **no code or docs were changed by this task other than creating this one file.** Throwaway scripts were under `%TEMP%` only. No live GX Works3/SIM automation was started by me (I ran only offline checks; `doctor --offline` was run and verified to spawn no host). Repo file mtimes after 17:40 were empty (no repo mutation during the audit).
-- **Freshness:** findings as of the time above; the authoritative current status remains `docs/STATUS.md`. `ACCEPTANCE-AUDIT-ROUND5.md` is historical (217 tests / 116 receipts at that time); final numbers are **576 tests / 119 receipts** (below).
+- **Freshness:** historical snapshot. Findings are as of the time above; the authoritative current status remains `docs/STATUS.md`, and current test counts are in `docs/STATUS.md` §11 (663 tests / 12 skipped on Windows as of 2026-12-26, after the review regression tests). `ACCEPTANCE-AUDIT-ROUND5.md` is historical (217 tests / 116 receipts at that time); numbers in this audit are **576 tests / 119 receipts** (below).
 
 ## 0. Audited tree snapshot (sha256 of core modules)
 

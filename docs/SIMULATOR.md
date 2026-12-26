@@ -28,7 +28,8 @@ machine (hidden GX host, visible simulator window).  Evidence:
   refused before the host** (`DEVICE_NOT_ALLOWED`, exit 2, no receipt).
 - `write_devices` is allowed only on a simulator **owned by this invocation**;
   a foreign simulator is refused (`SIMULATOR_FOREIGN`), and a real PLC is
-  hard-off (`REAL_PLC_DISABLED`).  A second `sim_start` on the owned simulator
+  refused by the control plane (`REAL_PLC_DISABLED`; control-plane policy only,
+  not a host boundary — see README "Trust boundary").  A second `sim_start` on the owned simulator
   returns `already=true` with a committed receipt.
 
 ## State / diagnostics

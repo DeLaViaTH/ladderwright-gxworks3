@@ -37,8 +37,10 @@ Simulator3 for simulation).  Repo: `D:\work\gxw3-control`.
    `rejected` / `outcome_unknown` are not success; never auto-retry a
    mutating call after `outcome_unknown` or `HOST_TIMEOUT` (exit 124) — read
    the receipt, file sha and flags first.
-4. **Real PLC / SLMP / C4 is hard-off** (`REAL_PLC_DISABLED`); never move,
-   resize or reposition GX windows (target-bound `simui` buttons only).
+4. **Real PLC / SLMP / C4 is refused in the `gxw3ctl` control plane**
+   (`REAL_PLC_DISABLED`; host raw ops are not a security boundary — never run
+   on a machine connected to a real PLC); never move, resize or reposition GX
+   windows (target-bound `simui` buttons only).
 
 ## Call convention
 

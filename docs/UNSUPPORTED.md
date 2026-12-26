@@ -7,9 +7,22 @@ capability status is [CAPABILITIES.md](CAPABILITIES.md) /
 `registry/capabilities.json`.  `partial` / `unverified` registry rows are **not**
 support claims.
 
-## 1. Real PLC, SLMP and C4 — hard-off
+**Platform:** Windows x64 only (tested on Windows 11); Linux and macOS are unsupported.  **Tested
+environment:** GX Works3 1.130.0.1, FX5U, GX Simulator3 — other GX Works3 versions and CPU families are
+untested.  **Evidence freshness:** the live evidence predates the pre-publication review fixes; those fixes
+have offline regression tests only (STATUS §12).
 
-- **Real PLC is hard-disabled** (`C4`): `policy.assert_allowed` refuses every
+## 1. Real PLC, SLMP and C4 — refused by the control plane
+
+**Scope — Python control plane only, not a host security boundary.**  `REAL_PLC_DISABLED` is enforced by
+`gxw3ctl`.  `host/Gxw3Host.cs` is a raw local capability bridge that still implements the raw OpenIF
+online/transfer operations (`online_open`, `set_run_status`, `download`, `upload_project`, ...) and whose
+loopback TCP endpoint accepts the first local connection **without authentication or a handshake token**.  A
+process or agent that can execute code on the machine can bypass `gxw3ctl` (or call GX Works3 COM directly);
+receipts and flags are likewise forgeable by the same account.  **Do not run on a workstation connected to a
+real PLC.**  See README "Trust boundary".
+
+- **Real PLC is hard-disabled in the control plane** (`C4`): `policy.assert_allowed` refuses every
   C4 operation with `REAL_PLC_DISABLED` (exit 2) before any host call —
   `gxw3ctl/policy.py` (`assert_allowed`, C4 branch), catalog in
   `gxw3ctl/errors.py`.  C4 ops in `policy.POLICIES`: `upload_project`,
@@ -97,7 +110,8 @@ support claims.
 - Hardware configuration is **read-only** (`hardware()`); OpenIF has no
   method to create/edit modules — use `export-plc-format` /
   `import-plc-format` (C2, `--apply`) + rebuild/save (README).
-- `download` / `upload` target the simulator only; real PLC is hard-off.
+- `download` / `upload` target the simulator only; real-PLC operations are refused by the control plane
+  (control-plane policy only — see §1).
 
 ## 5. Authoring limits (live-observed on 1.130/FX5U)
 

@@ -32,7 +32,7 @@ for `ERROR:` strings.  Error objects carry `code`, `gx_code`, `stage`,
 | no backups | Rolling backup in `%LOCALAPPDATA%\gx3host\backups\<project-id>\` (10 kept), LKG in `last_known_good/` (5).  `recover PROJECT` opens the project and runs a **gated rebuild + before/after diff** (it is not a read-only report); backup/LKG files live in the state dir and are applied with `restore ... --apply` — see [RECOVERY.md](RECOVERY.md). |
 | `GX3_ATTACH=1` + mutate a GUI project | **Removed for mutation**: attach is read-only inspection; mutations are refused with `ATTACH_NOT_ALLOWED` before any host call.  Work on a copy and use `publish`. |
 | `attach-info` + add-st on a GUI project | Use `attach-info`/`export-xml` for inspection only.  To change the project, close it in GX Works3, copy it, edit the copy, `publish --from-run RUN --to ORIGINAL --apply`. |
-| `upload-project` / real PLC download / SLMP | `REAL_PLC_DISABLED` (hard-off). `upload` still works against the **simulator**. |
+| `upload-project` / real PLC download / SLMP | `REAL_PLC_DISABLED` (refused by the control plane; not a host boundary). `upload` still works against the **simulator**. |
 | `download(stop_sim=True)` clicks STOP | Kept; the STOP click is target-bound (visible pid/title/button check), recorded as `gui_action` in the receipt, and window layout is never changed; `--no-stop`/`stop_sim=False` does not click. |
 | `download --allow-real-plc` | Flag accepted but ignored; real PLC stays disabled. |
 | `comments` did not exist | `comments export|diff|apply`; apply merges the **full** existing list + changes − explicit `--remove`; Z/index devices are rejected before any host call; readback checks every entry. |

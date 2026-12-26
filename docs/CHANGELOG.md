@@ -11,13 +11,18 @@ documentation changes alone.
 
 - Repository renamed from `DeLaViaTH/ladderwright` to **`DeLaViaTH/ladderwright-gxworks3`** so the name says
   which IDE it targets (GX Works3); GitHub redirects the old URLs.
+- **Docs truth pass (2026-12-26, post-publication):** reconciled test-count snapshots (663 tests / 12
+  skipped current; 622 pre-review; 576 audit snapshot — STATUS §11); renamed the "independent"
+  review/audit wording to separate-agent AI review (not an external human audit); added an explicit
+  trust-boundary warning (real-PLC refusal is a Python control-plane policy, not a host security boundary);
+  stated Windows-only platform support and the remaining post-review live-verification gap (STATUS §12).
 - Renamed the public project to **Ladderwright** (repository `DeLaViaTH/ladderwright-gxworks3`); the CLI and package
   stay `gxw3ctl`.  The public tree excludes vendor sample projects, bundled Python / venv, third-party study
   checkouts (`refs/`), raw live-work dirs and the stale pre-upgrade `AGENT_PROMPT.md`.  Local Windows user
   paths in evidence were redacted (`C:\Users\user`); `registry/evidence/*.json` sha256 values were recomputed
   on the redacted receipt files.
 - License: MIT.  README rewritten (English + Thai summary) with an explicit AI-built disclosure.
-- **Pre-publication independent review fixes** (details and regression tests in
+- **Pre-publication adversarial agent-review fixes** (AI reviewers, not an external human audit; details and regression tests in
   [REVIEW-2026-12-26.md](REVIEW-2026-12-26.md)): `status` key mapping; daemon `call` method whitelist;
   `remote` policy/ownership/receipt routing (new contract `remote <action> PROJECT --sim`); run-dir
   immutability enforced before any mutation; per-project lock release for read-only opens; host made dead
@@ -365,6 +370,8 @@ documentation changes alone.
 - full offline suite `& '.venv\Scripts\python.exe' -m unittest discover -s
   tests -t .` → **`Ran 622 tests`, `OK` (exit 0)**, measured 2026-12-26
   ~18:07 +07:00 (576 at the t29 final audit; +9 t43, +29 t44, +1 t48, +7 t49).
+  Historical snapshot: the 41 review regression tests were added afterwards, making the current
+  Windows count **663 tests / 12 skipped**; see STATUS §11.
   Earlier counts (128 / 116 / 217 / 357 / 484 / 514 / 520 / 575 / 576 / 585 /
   614) are historical or intermediate; audit documents keep their snapshot
   counts with a note.

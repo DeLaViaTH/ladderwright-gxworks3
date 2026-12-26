@@ -17,7 +17,9 @@ The command-line tool and Python package are named `gxw3ctl` (the host process i
 
 > **Not affiliated with Mitsubishi Electric.** GX Works3, MELSEC, FX5U and GX Simulator3 are trademarks of
 > Mitsubishi Electric Corporation. This is an independent, unofficial tool. Real-PLC write / transfer paths are
-> **hard-disabled** (`REAL_PLC_DISABLED`); everything here is tested against the **simulator** only.
+> **refused by the `gxw3ctl` control plane** (`REAL_PLC_DISABLED`); everything here is tested against the
+> **simulator** only. That refusal is a tool-layer policy, **not a security boundary** — read
+> [Trust boundary](#trust-boundary).
 
 ---
 
@@ -38,12 +40,13 @@ exists under `registry/evidence/`** — no receipt, no verified claim.
 | planned | 0 | seed / stub only |
 
 Milestones (honest, as of 2026-12-26): **M0 partial** (offline gates pass; visible-GUI coexistence and two
-open decisions remain), **M1 pass 10/10** per the independent audit, **M2 partial**, **M3 conditional/blocked**
+open decisions remain), **M1 pass 10/10** per the separate-agent audit (t47 addendum; AI auditor, not an
+external human audit), **M2 partial**, **M3 conditional/blocked**
 (U-19 experiment pending, U-20 needs a bench PLC). The full gap list is in
 [docs/STATUS.md](docs/STATUS.md) §"Known gaps" and [docs/UNSUPPORTED.md](docs/UNSUPPORTED.md).
-An independent capability audit is recorded in
-[docs/experiments/ACCEPTANCE-AUDIT-FINAL.md](docs/experiments/ACCEPTANCE-AUDIT-FINAL.md) and its
-[addendum](docs/experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md).
+A separate-agent capability audit (an AI auditor role in the same working session, **not an external human
+audit**) is recorded in [docs/experiments/ACCEPTANCE-AUDIT-FINAL.md](docs/experiments/ACCEPTANCE-AUDIT-FINAL.md)
+and its [addendum](docs/experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md).
 
 What the live evidence covers (GX Works3 1.130.0.1 / FX5U / GX Simulator3, on the author's workstation):
 project open/save with cold-reopen verification, XML import / export, ST / FB / FUN authoring (including
@@ -70,8 +73,10 @@ Because "the agent changed my PLC project" has to be *checkable*. Ladderwright i
   `saved_unverified` are failures with their own receipts.
 - **Never auto-retry after `outcome_unknown` / `HOST_TIMEOUT`.** Inspect file sha, flags, receipt and backup first
   ([docs/RECOVERY.md](docs/RECOVERY.md)).
-- **Hard-off real PLC.** C4 operations (real-PLC transfer, upload from a real PLC, SLMP remote, device writes
-  while online on real hardware) raise `REAL_PLC_DISABLED`; `--allow-real-plc` is ignored by design.
+- **Real-PLC operations are refused by the control plane.** C4 operations (real-PLC transfer, upload from a
+  real PLC, SLMP remote, device writes while online on real hardware) raise `REAL_PLC_DISABLED` in the
+  CLI / MCP / Python API; `--allow-real-plc` is ignored by design. This is a tool-layer policy, not a host
+  security boundary — see [Trust boundary](#trust-boundary).
 - **Attached / visible GUI projects are read-only** (`GX3_ATTACH=1`). Mutations are refused `ATTACH_NOT_ALLOWED`
   before any host call. Edit a copy, then `publish --apply`.
 - **Hands off your window layout.** The tool never minimizes, moves, resizes or repositions GX Works3 /
@@ -79,6 +84,19 @@ Because "the agent changed my PLC project" has to be *checkable*. Ladderwright i
   simulator it owns; a foreign running simulator is refused `SIMULATOR_FOREIGN`.
 - **Evidence, not assertion.** Each operation writes a JSON receipt (checks, steps, before/after sha, flags,
   diff summary); receipts are immutable and `run_dir` cannot be reused once `receipt.json` exists.
+
+### Trust boundary
+
+`REAL_PLC_DISABLED`, attach read-only, preview→token→apply and receipts are enforced by the Python control
+plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security boundary**:
+
+- `host/Gxw3Host.cs` is a raw local capability bridge. It still implements the OpenIF calls for `online_open`,
+  `set_run_status`, `download`, `upload_project` and others, and its loopback TCP endpoint accepts the first
+  local connection **without authentication or a handshake token**.
+- Any process or agent that can execute code on the machine can bypass `gxw3ctl` — by talking to the host or
+  by calling GX Works3 COM directly. Receipts and flags can likewise be forged by the same account.
+- **Therefore: run this on a test machine or VM that is not connected to a real PLC.** Do not treat the guard
+  as protection against a hostile or unrestricted agent.
 
 ## How it works
 
@@ -115,12 +133,14 @@ Because "the agent changed my PLC project" has to be *checkable*. Ladderwright i
 
 ## Requirements
 
-- Windows 10/11 (x64), PowerShell 5+.
+- **Supported platform: Windows x64 only.** Tested on Windows 11 with PowerShell 5+; Linux and macOS are
+  **not supported** (the host is a Windows COM/.NET binary and the test suite is not platform-guarded).
 - **Python 3.12+**, standard library only — there are no third-party dependencies.
 - `.NET Framework 4` `csc.exe` (present on Windows) to build the host — no Visual Studio needed.
 - **GX Works3 1.130.0.1** with Open Interface (`GXW3Call.dll`) and GX Simulator3 installed for live use.
-  Offline tests, validators, registry/doc checks, the offline `.gx3` reader and the evidence sweep need **no GX
-  Works3 installation**.
+  Only **GX Works3 1.130.0.1 / FX5U / GX Simulator3** has been exercised; other GX Works3 versions and CPU
+  families are untested. Offline tests, validators, registry/doc checks, the offline `.gx3` reader and the
+  evidence sweep need **no GX Works3 installation**.
 
 ## Quick start
 
@@ -205,7 +225,7 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 663 unit tests, fake host
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows: 663 tests, 12 skipped (2026-12-26); latest green CI is authoritative
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -229,12 +249,27 @@ The vendor sample project used by two sweep probes is not published, so those pr
 | `docs/experiments/` | experiment records with raw results and receipts from live runs |
 | `examples/` | `demo.py`, ST example |
 
-## Independent review
+## Adversarial agent review (not an external human audit)
 
-Before publication the code went through an adversarial multi-agent review (correctness, lifecycle, contract,
-security lenses). Every confirmed major finding was fixed before this release — the details, the fixes and the
-regression tests are in [docs/REVIEW-2026-12-26.md](docs/REVIEW-2026-12-26.md). The review is a best-effort
-audit, not a proof of correctness: please open an issue for anything you find.
+Before publication the code went through an adversarial multi-agent review by **separate AI reviewer agents**
+(same DeepSeek Harness setup as the author; correctness, lifecycle, contract, security lenses). It was **not an
+external human audit** and is **not a proof of correctness**. 38 findings were reported, 6 duplicates merged,
+**11 confirmed major defects** were fixed before release; 20 lower-severity findings exceeded the report cap
+and were not verified. Details, fixes and regression tests are in
+[docs/REVIEW-2026-12-26.md](docs/REVIEW-2026-12-26.md). Please open an issue for anything you find. The audit
+snapshots in `docs/experiments/` were likewise produced by a separate AI auditor agent.
+
+**Known limitations of this release (2026-12-26):**
+
+- **Live evidence predates the review fixes.** The 11 fixes are covered by offline regression tests
+  (fake host / dummy socket); the live GX Works3 experiments and receipts were not re-run after them.
+- **One environment only:** Windows 11, GX Works3 1.130.0.1, FX5U, GX Simulator3. Other GX Works3 versions,
+  CPU families and real PLC hardware are untested. Linux is unsupported.
+- **The real-PLC refusal is a control-plane policy, not a host-level security boundary**
+  ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
+- **Test count is a snapshot:** 663 tests / 12 skipped on Windows (2026-12-26); older docs say 622 or 576
+  because they were written before later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
+- **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI
 
@@ -270,14 +305,20 @@ never let an unreviewed agent write to a production PLC.
 GX Simulator3 และอ่าน/เขียน device (M, X, Y, D, W, …) ผ่าน CLI, Python API และ MCP server
 
 ออกแบบมาให้เอเจนต์ใช้อย่างตรวจสอบได้: ทำงานบนสำเนา → preview → token → apply, backup, cold reopen, receipt,
-ไม่ retry เองหลัง `outcome_unknown`, โหมด PLC จริงปิดตาย (`REAL_PLC_DISABLED`), attach อ่านได้อย่างเดียว,
-และไม่ย้าย/ย่อ/จัดหน้าต่าง GX Works3 หรือ GX Simulator3
+ไม่ retry เองหลัง `outcome_unknown`, โหมด PLC จริงถูกปฏิเสธที่ชั้น control plane (`REAL_PLC_DISABLED` — เป็น
+นโยบายของเครื่องมือ **ไม่ใช่ security boundary ของ host**; host ยังมีคำสั่ง online/transfer ดิบและพอร์ต local
+ไม่ต้องยืนยันตัวตน — อย่าใช้บนเครื่องที่ต่อ PLC จริง), attach อ่านได้อย่างเดียว, และไม่ย้าย/ย่อ/จัดหน้าต่าง
+GX Works3 หรือ GX Simulator3
 
 - เริ่มใช้: clone → `python -m venv .venv` → `.\install.ps1` → `.\gx3ctl.ps1 <command>` (ดู [docs/COMMANDS.md](docs/COMMANDS.md))
 - ทดสอบออฟไลน์: `python -W ignore -m unittest discover -s tests -t .` (ไม่ต้องมี GX Works3)
 - สถานะจริง: [`registry/capabilities.json`](registry/capabilities.json) + `gxw3ctl caps --check` — **AI เป็นผู้สร้าง**
   (DeepSeek Harness) ภายใต้การกำกับและตัดสินใจของเจ้าของโปรเจกต์; ไม่มีส่วนเกี่ยวข้องกับ Mitsubishi Electric
 - สิทธิ์การใช้งาน: [MIT](LICENSE)
+- แพลตฟอร์ม: **Windows x64 เท่านั้น** (ทดสอบ Windows 11 + GX Works3 1.130.0.1 + FX5U + GX Simulator3); Linux
+  ไม่รองรับ; หลักฐาน live เป็นรอบก่อนแก้บั๊กจากการรีวิว (fixes ตรวจด้วย offline tests) — ดู
+  [docs/STATUS.md](docs/STATUS.md) §11–12
+- การรีวิว/audit ทำโดย AI reviewer agent (คนละ agent ในเซสชันเดียวกัน) **ไม่ใช่การตรวจโดยมนุษย์ภายนอก**
 
 รุ่นนี้เป็นงานวิจัย/วิศวกรรมต่อยอด ยังมีข้อจำกัดที่เปิดอยู่ตาม [docs/STATUS.md](docs/STATUS.md) และ
 [docs/UNSUPPORTED.md](docs/UNSUPPORTED.md) — โปรดอ่านก่อนนำไปใช้จริง

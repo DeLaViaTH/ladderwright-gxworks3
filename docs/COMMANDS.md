@@ -7,7 +7,8 @@ envelope (`ok`, `command`, `data`, `checks`, `steps`, `receipt`, `error`) and
 `--json` pretty-prints it; without `--json` the same object is printed compactly.
 `--run-dir DIR` selects the run directory (preview + apply must share it when a
 token is used).  Mutation safety classes (C1/C2/C3/C4/C5) are described in
-`docs/STATUS.md`; real-PLC commands are hard-off (`REAL_PLC_DISABLED`).
+`docs/STATUS.md`; real-PLC commands are refused by the control plane (`REAL_PLC_DISABLED`; control-plane
+policy only — see README "Trust boundary").
 Every command also accepts `--allow-gui-fallback` (C5 policy op `gui_fallback`;
 without it a *new* GUI/UIA path is refused `GUI_FALLBACK_REQUIRED`).  The flag is
 plumbing + guard only — no new UIA/GUI path exists in this repo, and the
@@ -68,7 +69,7 @@ established target-bound `simui` RUN/STOP/RESET clicks need no flag.
 - `delete-object` — delete a POU/object (C2, `--apply`).
 - `change-plc-type` — change the project PLC type (C2, `--apply`).
 
-## Simulator / transfer (simulator only; real PLC hard-off)
+## Simulator / transfer (simulator only; real-PLC refused by the control plane)
 
 - `sim-test` — start the simulator, read a few devices, stop.
 - `download-files` — list the download file set.

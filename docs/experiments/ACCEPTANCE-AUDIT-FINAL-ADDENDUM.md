@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Date / time | 2026-12-26, 18:07–18:25 +07:00 (Asia/Bangkok) |
-| Auditor | `acceptance-auditor` (read-only member; no code / no other doc edited) |
+| Auditor | `acceptance-auditor` — a separate **AI agent** role in the same working session (not an external human audit); read-only member; no code / no other doc edited |
 | Scope | Delta re-audit after t43 (G32), t44 (G29/G30/G31 tests), t45 (live G34/G22/G3), t46 (docs), t48 (`SESSION_ERROR` wire exit code), t49 (`TOKEN_REPLAYED` wording) |
 | Predecessor | [ACCEPTANCE-AUDIT-FINAL.md](ACCEPTANCE-AUDIT-FINAL.md) (t29, 576 tests / 119 receipts). This file supersedes only the delta items below; the t29 body stays historical. |
 | Only file written | this file (`docs/experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md`) |
