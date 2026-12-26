@@ -40,7 +40,10 @@ documentation changes alone.
     `20261226T224606` (24/24).
   * Docs: [experiments/M1M2-CLOSURE.md](experiments/M1M2-CLOSURE.md), STATUS/VERIFY/UNSUPPORTED/
     SIMULATOR/README updated; 15 new receipts (inventory 162); offline suite **711 tests OK**
-    (11 skipped locally).  No capability was promoted (registry 8/26/20/2 unchanged).
+    (11 skipped locally); CI run
+    [51972443374](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51972443374)
+    on `275f23d` green on windows-latest + ubuntu-latest.  No capability was promoted
+    (registry 8/26/20/2 unchanged).
   * Remaining: G25/U-12b sweep breadth, G26 human sign-off, M3/G27, orphan host not re-attached,
     host-only kill timing nuance (all disclosed).
 - **U-16/M2: truly stuck host timeout + FIFO queue fairness + 3-writer hammering, t52, 2026-12-26:**

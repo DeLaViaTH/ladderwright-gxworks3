@@ -8,6 +8,7 @@
 | Scripts | `tools/live_u15_reader.py`, `tools/live_session_lifecycle.py`, `tools/live_post_save_death.py`, `tools/live_token_retry.py`, `tools/live_g21_foreign_sim.py`, `tools/live_mcp_dsh_client.py` + `.mjs`; `tools/live_daemon_fairness.py` with `GX3_FAIR_READERS=24` |
 | Raw data | `data/U15-READER-live-results.json`, `data/SESSION-LIFECYCLE-live-results.json`, `data/POST-SAVE-DEATH-live-results.json`, `data/TOKEN-RETRY-live-results.json`, `data/FAIRNESS24-live-results.json`, `data/G21-FOREIGN-SIM-live-results.json`, `data/MCP-DSH-CLIENT-live-results.json` |
 | Offline suite | **711 tests OK (skipped=11)** on Windows 11 after these changes |
+| CI | [51972443374](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51972443374) on `275f23d` — success on windows-latest + ubuntu-latest |
 | Registry | unchanged **8 verified / 26 partial / 20 unverified / 2 blocked** (no promotion in this pass) |
 
 All runs used copies under `tests/work/...`; the vendor sample stayed

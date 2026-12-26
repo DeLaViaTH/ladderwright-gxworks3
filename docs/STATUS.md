@@ -379,8 +379,9 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
     -> **Ran 711 tests, `OK`** on Windows 11, measured 2026-12-26 after the t53
     M1-M2 closure tests (local run: 11 skipped because the sample archive exists
-    on this machine; the t53 commit CI is verified separately after push; the
-    t52 run
+    on this machine; the t53 commit CI
+    [51972443374](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51972443374)
+    on `275f23d` was green on both runners; the t52 run
     [51967676926](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51967676926)
     on `f138ae2` was green on both `windows-latest` and `ubuntu-latest`; the
     test files are platform-neutral -- live drivers lazy-import Win32 -- and exact
