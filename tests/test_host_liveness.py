@@ -17,7 +17,7 @@ import time
 import unittest
 
 from gxw3ctl.errors import EXIT_TIMEOUT, Gx3Error
-from gxw3ctl.host import Host, HostError
+from gxw3ctl.host import Host, HostError, _proc_stat_is_zombie
 
 
 class _HangingServer:
@@ -132,6 +132,28 @@ class HostLivenessTest(_Base):
         self.assertGreaterEqual(elapsed, 0.3)
         self.assertLess(elapsed, 4.0)
         self.assertTrue(host.is_dead)
+
+    def test_proc_stat_zombie_states_are_not_running(self):
+        self.assertTrue(_proc_stat_is_zombie(
+            "1234 (python3) Z 1 2 3 4 5 6 7 8 9 10 11 12 13 14 0 0 0"))
+        self.assertTrue(_proc_stat_is_zombie("1234 (weird)name) X 0 0"))
+        self.assertFalse(_proc_stat_is_zombie(
+            "1234 (python3) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 0 0 0"))
+        self.assertFalse(_proc_stat_is_zombie("not a proc stat line"))
+        self.assertFalse(_proc_stat_is_zombie(""))
+
+    def test_posix_zombie_and_live_pid_check(self):
+        from unittest import mock
+        import gxw3ctl.host as host_module
+        with mock.patch.object(host_module.os, "kill") as kill, \
+                mock.patch("builtins.open", mock.mock_open(
+                    read_data="1234 (python3) Z 1 2 3 4")):
+            self.assertFalse(host_module._posix_pid_running(1234))
+            kill.assert_called_once_with(1234, 0)
+        with mock.patch.object(host_module.os, "kill"), \
+                mock.patch("builtins.open", mock.mock_open(
+                    read_data="1234 (python3) S 1 2 3 4")):
+            self.assertTrue(host_module._posix_pid_running(1234))
 
     def test_endpoint_reports_pid_port_and_token(self):
         server = _HangingServer()

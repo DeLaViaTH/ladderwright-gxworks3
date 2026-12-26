@@ -9,6 +9,13 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **CI fix — POSIX zombie liveness (2026-12-27):** on `ubuntu-latest`,
+  `test_adopted_host_death_is_detected` timed out (10 s `HOST_TIMEOUT`) because
+  `os.kill(pid, 0)` still succeeds for an unreaped zombie; `_pid_running` now
+  reads `/proc/<pid>/stat` and treats state `Z`/`X` as not running, and
+  `session._pid_alive` delegates to the same check.  Windows behavior is
+  unchanged (`GetExitCodeProcess == STILL_ACTIVE`).  +2 tests (730 total);
+  offline suite **730 tests OK** (11 skipped locally); `check_docs.py` OK.
 - **M2 residual closure pass, t54, 2026-12-26:** host-only kill fast detection
   (`Host` transport select + process-liveness polling; live 0.078 s
   `OUTCOME_UNKNOWN`), reconnectable `--reaccept` host mode (host survives an

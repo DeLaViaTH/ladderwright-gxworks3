@@ -114,21 +114,8 @@ def _pid_alive(pid):
     if not pid:
         return False
     try:
-        if os.name == "nt":
-            import ctypes
-            kernel32 = ctypes.windll.kernel32
-            handle = kernel32.OpenProcess(0x1000, False, int(pid))
-            if not handle:
-                return False
-            try:
-                code = ctypes.c_ulong(0)
-                if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
-                    return False
-                return code.value == 259  # STILL_ACTIVE
-            finally:
-                kernel32.CloseHandle(handle)
-        os.kill(int(pid), 0)
-        return True
+        from .host import _pid_running
+        return _pid_running(pid)
     except (OSError, ValueError, TypeError):
         return False
     except Exception:  # noqa: BLE001

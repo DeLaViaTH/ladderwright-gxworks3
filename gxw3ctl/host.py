@@ -178,6 +178,36 @@ def _terminate_pid(pid, timeout=5.0):
         return False
 
 
+def _proc_stat_is_zombie(stat):
+    """True when the ``/proc/<pid>/stat`` state field says Z/X (not running)."""
+    if not stat:
+        return False
+    close = stat.rfind(")")
+    if close == -1 or close + 2 >= len(stat):
+        return False
+    return stat[close + 2] in ("Z", "X", "x")
+
+
+def _posix_pid_running(pid):
+    """True only for a live, non-zombie process on POSIX."""
+    try:
+        os.kill(int(pid), 0)
+    except PermissionError:
+        return True  # exists but is owned by another user
+    except OSError:
+        return False
+    # ``kill(pid, 0)`` still succeeds for a zombie that has not been reaped
+    # (the common case in tests and for exited daemon/host children).  Read
+    # the process state from /proc where available; Z/X means not running.
+    try:
+        with open("/proc/%d/stat" % int(pid), "r", encoding="ascii",
+                  errors="replace") as handle:
+            stat = handle.read(4096)
+    except OSError:
+        return True  # no procfs: best effort
+    return not _proc_stat_is_zombie(stat)
+
+
 def _pid_running(pid):
     """True only for a live process (GetExitCodeProcess == STILL_ACTIVE)."""
     if not pid:
@@ -196,8 +226,7 @@ def _pid_running(pid):
                 return code.value == 259
             finally:
                 kernel32.CloseHandle(handle)
-        os.kill(int(pid), 0)
-        return True
+        return _posix_pid_running(pid)
     except OSError:
         return False
     except Exception:  # noqa: BLE001

@@ -384,9 +384,15 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    -> **Ran 728 tests, `OK`** on Windows 11, measured 2026-12-26 after the t54
-    M2 residual closure tests (local run: 11 skipped because the sample archive
-    exists on this machine; the t53 commit CI
+    -> **Ran 730 tests, `OK`** on Windows 11, measured 2026-12-26 after the t54
+    M2 residual closure tests plus the POSIX zombie-liveness fix (+2 tests;
+    local run: 11 skipped because the sample archive exists on this machine).
+    The t54 commit's CI failed on `ubuntu-latest` at
+    `test_adopted_host_death_is_detected`: `os.kill(pid, 0)` reports an
+    unreaped zombie as alive, so the host timeout fired instead of the fast
+    "host exited" path; fixed by treating a `/proc/<pid>/stat` state of Z/X as
+    not running (and session `_pid_alive` now shares the same check). The t53
+    commit CI
     [51972443374](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51972443374)
     on `275f23d` was green on both runners; the t52 run
     [51967676926](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51967676926)
@@ -396,7 +402,8 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after M2 residuals (t54) | **728** (11 skipped locally) | current -- +5: `tests/test_m2_residuals.py` (4: verify temp report path, app-error catalog, sweep cap coverage contract ×2) + `test_host_hardening.py` reaccept disconnect guard (1) |
+    | after POSIX zombie-liveness fix | **730** (11 skipped locally) | current -- +2: `test_host_liveness.py` `/proc/<pid>/stat` zombie parsing + mocked POSIX liveness |
+    | after M2 residuals (t54) | 728 (11 skipped locally) | historical -- +5: `tests/test_m2_residuals.py` (4: verify temp report path, app-error catalog, sweep cap coverage contract ×2) + `test_host_hardening.py` reaccept disconnect guard (1) |
     | after M1-M2 closure (t53) | 711 (11 skipped locally) | historical -- +6: `test_preview_token_order.py` +3 (timestamp-stable payloads, write_ladder token, preview artifact), `test_sim_already.py` (2), `test_m1_m2.py` +1 (reader LabelData mapping) |
     | after U-16 stuck-host + FIFO fairness (t52) | 705 (11 skipped locally) | historical -- +12: `test_session_fair_queue.py` (6), `test_host_abort.py` (2), `test_daemon_fairness_tool.py` (4) |
     | after M0 closure (t51) | **693** (11 skipped locally; green CI 51964353413 both runners) | +7 `test_e0_decisions.py` |
