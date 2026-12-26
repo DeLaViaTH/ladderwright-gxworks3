@@ -252,17 +252,18 @@ mode; the **live re-verify of the fixed core** is t16 run `20261226T171420`
 powershell -NoProfile -ExecutionPolicy Bypass -File $W sim-test $P --json
 powershell -NoProfile -ExecutionPolicy Bypass -File $W write $P --set M10=1 --set D100=1234 --json
 powershell -NoProfile -ExecutionPolicy Bypass -File $W read $P M10 D100 --json
-powershell -NoProfile -ExecutionPolicy Bypass -File $W remote run $P --sim --json
-powershell -NoProfile -ExecutionPolicy Bypass -File $W remote stop $P --sim --json
 powershell -NoProfile -ExecutionPolicy Bypass -File $W status $P --json
 ```
 
 `sim-test`/`read`/`write` start GX Simulator3 on a compiled project if it is
-not running and stop what they started; `remote run|stop|reset $P --sim` opens
-`$P` as an owned Project and clicks the target-bound GX Simulator3 buttons
-through the same policy/ownership gate and committed receipt as
-`plc_run`/`plc_stop`/`plc_reset` (C5, no window-layout change; a foreign
-simulator is refused `SIMULATOR_FOREIGN` before any click).  Write
+not running and stop what they started.  **The one-shot CLI `remote
+run|stop|reset $P --sim` cannot own a simulator (G35, P0c finding):** it opens a
+fresh `Project`, which never acquires simulator ownership, so a running
+simulator is foreign (`SIMULATOR_FOREIGN`) and a stopped one is
+`SIMULATOR_NOT_RUNNING` before any click.  Use the in-process API below (or
+`sim-test`) for RUN/STOP/RESET clicks; the owned path still goes through the
+policy/ownership gate and writes a committed receipt with `gui_actions` (C5,
+no window-layout change).  Write
 devices the running program does not drive (e.g. `M10`, `D100`) — a RUN
 program can overwrite e.g. `M0` and you get `READBACK_MISMATCH` (PITFALLS §13).
 For explicit start/stop control use the API in a `GX3CTL_ENTRY` script:

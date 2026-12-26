@@ -24,6 +24,20 @@ documentation changes alone.
   `tests/test_host_hardening.py` (7); live tools strip `GXW3HOST_TOKEN` alongside the port.  Local host
   smoke: no-hello rejected (exit 3), hello accepted, the 8 C4-only ops returned `REAL_PLC_DISABLED`, shutdown
   exit 0.  No GX project session was run for this change.
+- **Post-fix live re-run (P0c):** [docs/experiments/P0c.md](experiments/P0c.md), live GX Works3 1.130.0.1 / FX5U,
+  samples `20261226T200824` (no simulator) and `20261226T201055` (GX Simulator3).  Verified live: `import_xml`
+  defaults commit only after save + cold reopen (11 checks, `saved_file_changed`, `cold_reopen`,
+  `offline_fingerprint`; new POU `FB_PostFix` present after a fresh reopen); the `rebuild` action commits only
+  after save + cold reopen (8 checks); a reused run dir is refused `RECEIPT_IMMUTABLE` before mutation with the
+  file unchanged; the owned simulator STOP still writes a committed receipt with `gui_actions`.  `status().mode`
+  mapping is live-observed with the simulator; `run_status` is not observable there (`GetPlcRunStatus` →
+  `0x2C039001`, `run_status` null; offline mapping tests only).  **New open limitation G35:** the one-shot CLI
+  `remote <run|stop|reset> PROJECT --sim` opens a fresh Project that never owns the simulator (`_sim_owner` is
+  set only by `sim_start()` in the same instance), so it refuses `SIMULATOR_NOT_RUNNING` / `SIMULATOR_FOREIGN`
+  and its "owned" success path is only reachable from an in-process API script; docs corrected.  New live
+  scripts `tools/live_postfix_rerun.py`, `tools/live_postfix_sim.py`; 5 receipts + 2 raw results added under
+  `docs/experiments/`; test count unchanged (670 / 12 skipped).  Daemon whitelist/lock/host-death, socket
+  timeout, post-save host-read failure and `remote` routing remain offline-only.
 
 ## 0.3.0 — first public release (Ladderwright) — 2026-12-26
 

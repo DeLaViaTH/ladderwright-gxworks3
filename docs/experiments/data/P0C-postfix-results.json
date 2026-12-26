@@ -1,0 +1,214 @@
+{
+  "ts": "2026-12-26T20:08:24+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, no simulator)",
+  "sample": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "sample_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "A_status_before": {
+    "status": {
+      "online": {
+        "online": false,
+        "simulation": false,
+        "plc_type": "",
+        "session_status": 0
+      },
+      "mode_rc": 25199627,
+      "mode": null,
+      "run_status_rc": 738430977,
+      "run_status": null
+    },
+    "raw": {
+      "plc_mode": {
+        "rc": 25199627,
+        "data": {
+          "mode": 0
+        }
+      },
+      "plc_run_status": {
+        "rc": 738430977,
+        "data": {
+          "status": 0
+        }
+      }
+    },
+    "run_status_matches_host_status": true,
+    "mode_matches_host_mode": true
+  },
+  "flags_before": {
+    "compiled": true,
+    "modified": false
+  },
+  "B_import_xml_defaults": {
+    "outcome": "committed",
+    "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix\\20261226T200824\\run_import\\receipt.json",
+    "receipt_exists": true,
+    "cold_reopen_ok": true,
+    "offline_verify_ok": true,
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "payload_validator_errors",
+        true
+      ],
+      [
+        "import_errors",
+        true
+      ],
+      [
+        "rebuild_errors",
+        true
+      ],
+      [
+        "rebuild_warnings",
+        true
+      ],
+      [
+        "check_warnings",
+        true
+      ],
+      [
+        "content_changed",
+        true
+      ],
+      [
+        "saved_file_exists",
+        true
+      ],
+      [
+        "saved_file_changed",
+        true
+      ],
+      [
+        "cold_reopen",
+        true
+      ],
+      [
+        "offline_fingerprint",
+        true
+      ]
+    ],
+    "steps": [
+      "preflight",
+      "import",
+      "rebuild",
+      "verify",
+      "save",
+      "cold_reopen"
+    ],
+    "receipt_outcome": "committed",
+    "diff_equal": false,
+    "file_changed": true,
+    "pous_after": [
+      "FB_PostFix",
+      "ProgPou"
+    ]
+  },
+  "C_rebuild_action": {
+    "outcome": "committed",
+    "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix\\20261226T200824\\run_rebuild\\receipt.json",
+    "receipt_exists": true,
+    "cold_reopen_ok": true,
+    "offline_verify_ok": true,
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "errors",
+        true
+      ],
+      [
+        "rebuild_errors",
+        true
+      ],
+      [
+        "rebuild_warnings",
+        true
+      ],
+      [
+        "check_warnings",
+        true
+      ],
+      [
+        "saved_file_exists",
+        true
+      ],
+      [
+        "cold_reopen",
+        true
+      ],
+      [
+        "offline_fingerprint",
+        true
+      ]
+    ],
+    "steps": [
+      "preflight",
+      "rebuild",
+      "save",
+      "cold_reopen"
+    ],
+    "receipt_outcome": "committed",
+    "diff_equal": true,
+    "file_changed": true
+  },
+  "D_reused_run_dir": {
+    "code": "RECEIPT_IMMUTABLE",
+    "exit_code": 1,
+    "file_unchanged": true,
+    "message": "RECEIPT_IMMUTABLE: refusing to overwrite D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix\\20261226T200824\\run_import\\receipt.json — start a new run_id",
+    "receipt": null
+  },
+  "flags_after": {
+    "compiled": true,
+    "modified": false
+  },
+  "A_status_after": {
+    "status": {
+      "online": {
+        "online": false,
+        "simulation": false,
+        "plc_type": "",
+        "session_status": 0
+      },
+      "mode_rc": 25199627,
+      "mode": null,
+      "run_status_rc": 738430977,
+      "run_status": null
+    },
+    "raw": {
+      "plc_mode": {
+        "rc": 25199627,
+        "data": {
+          "mode": 0
+        }
+      },
+      "plc_run_status": {
+        "rc": 738430977,
+        "data": {
+          "status": 0
+        }
+      }
+    },
+    "run_status_matches_host_status": true,
+    "mode_matches_host_mode": true
+  },
+  "E_cold_reopen": {
+    "pous": [
+      "FB_PostFix",
+      "ProgPou"
+    ],
+    "sha": "559ca9980508fd85ed7bc59853e111bdde0c6d51efb51bb8a4be206b5ba83fde",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    }
+  },
+  "copy_sha_after": "559ca9980508fd85ed7bc59853e111bdde0c6d51efb51bb8a4be206b5ba83fde",
+  "sample_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_untouched": true
+}

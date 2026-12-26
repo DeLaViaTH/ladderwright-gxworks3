@@ -1,0 +1,161 @@
+{
+  "ts": "2026-12-26T20:10:55+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "sample": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "sample_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "status_before_sim": {
+    "status": {
+      "online": {
+        "online": false,
+        "simulation": false,
+        "plc_type": "",
+        "session_status": 0
+      },
+      "mode_rc": 25199627,
+      "mode": null,
+      "run_status_rc": 738430977,
+      "run_status": null
+    },
+    "raw": {
+      "plc_mode": {
+        "rc": 25199627,
+        "data": {
+          "mode": 0
+        }
+      },
+      "plc_run_status": {
+        "rc": 738430977,
+        "data": {
+          "status": 0
+        }
+      }
+    },
+    "run_status_matches_host_status": true,
+    "mode_matches_host_mode": true
+  },
+  "sim_start": {
+    "ok": true,
+    "is_simulating": true,
+    "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix_sim\\20261226T201055\\sim_start\\receipt.json"
+  },
+  "status_with_sim": {
+    "status": {
+      "online": {
+        "online": true,
+        "simulation": true,
+        "plc_type": "FX5U",
+        "session_status": 1
+      },
+      "mode_rc": 0,
+      "mode": 0,
+      "run_status_rc": 738430977,
+      "run_status": null,
+      "sim_buttons": {
+        "STOP": true,
+        "RUN": true,
+        "RESET": true
+      }
+    },
+    "raw": {
+      "plc_mode": {
+        "rc": 0,
+        "data": {
+          "mode": 0
+        }
+      },
+      "plc_run_status": {
+        "rc": 738430977,
+        "data": {
+          "status": 0
+        }
+      }
+    },
+    "run_status_matches_host_status": true,
+    "mode_matches_host_mode": true
+  },
+  "buttons": {
+    "STOP": {
+      "hwnd": 4329740,
+      "enabled": true,
+      "visible": true
+    },
+    "RUN": {
+      "hwnd": 3084686,
+      "enabled": true,
+      "visible": true
+    },
+    "RESET": {
+      "hwnd": 11471122,
+      "enabled": true,
+      "visible": true
+    }
+  },
+  "plc_stop": {
+    "hwnd": 4329740,
+    "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix_sim\\20261226T201055\\plc_stop\\receipt.json",
+    "outcome": "committed",
+    "op": "plc_stop",
+    "gui_actions": [
+      {
+        "action": "stop",
+        "window": 8261522,
+        "button": 4329740,
+        "pid": 752,
+        "title": "GX Simulator3"
+      }
+    ],
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "gui_action",
+        true
+      ]
+    ]
+  },
+  "status_after_stop": {
+    "status": {
+      "online": {
+        "online": true,
+        "simulation": true,
+        "plc_type": "FX5U",
+        "session_status": 1
+      },
+      "mode_rc": 0,
+      "mode": 0,
+      "run_status_rc": 738430977,
+      "run_status": null,
+      "sim_buttons": {
+        "STOP": true,
+        "RUN": true,
+        "RESET": true
+      }
+    },
+    "raw": {
+      "plc_mode": {
+        "rc": 0,
+        "data": {
+          "mode": 0
+        }
+      },
+      "plc_run_status": {
+        "rc": 738430977,
+        "data": {
+          "status": 0
+        }
+      }
+    },
+    "run_status_matches_host_status": true,
+    "mode_matches_host_mode": true
+  },
+  "sim_stop": {
+    "ok": true,
+    "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_postfix_sim\\20261226T201055\\sim_stop\\receipt.json"
+  },
+  "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "sample_untouched": true
+}

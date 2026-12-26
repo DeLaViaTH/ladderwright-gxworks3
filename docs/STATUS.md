@@ -287,6 +287,12 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       caller body; M3 limits (FUN EN/ENO, non-primitive returns, DINT/REAL
       pins, FB `VAR_IN_OUT`, global FB instances, other CPUs, positional/compact
       ST call forms; same-import ladder FBCALL/FUNCALL refused by default).
+      G35 one-shot CLI `remote <run|stop|reset> PROJECT --sim` cannot own a
+      simulator (fresh Project; `_sim_owner` only set by `sim_start()`), so it
+      refuses `SIMULATOR_NOT_RUNNING` / `SIMULATOR_FOREIGN`; the owned success
+      path needs an in-process API script (P0c, `docs/experiments/P0c.md`; fix
+      pending).  Live-unverified after the review fixes: daemon
+      whitelist/lock/host-death, socket timeout, post-save host-read failure.
       Also open: a truly stuck host and high writer-contention / queue-fairness
       live benchmark.
 11. **Test count (authoritative source)**: the count printed by the latest green
@@ -307,9 +313,24 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     A non-Windows run is not a supported platform. An external Linux run (2026-12-26, not reproduced here)
     reported 663 tests with 27 skipped, 1 failure and 7 errors in the remote-command tests; the Linux
     environment is out of scope and the suite has no platform skip guards yet (P1 follow-up).
-12. **Post-review verification gap and host hardening (2026-12-26).** The 11 confirmed review fixes are
-    verified by offline regression tests only; live GX Works3 evidence in `docs/experiments/` predates them.
-    A post-fix live re-run is still required before treating `verified` as covering the fixed paths.
+12. **Post-review verification (P0c, 2026-12-26) and host hardening (P0b).** The 11 confirmed review fixes
+    have offline regression tests; a post-fix live re-run ([P0c](experiments/P0c.md), stamps
+    `20261226T200824` / `20261226T201055`, GX Works3 1.130.0.1 / FX5U, hidden host, GX Simulator3 for the
+    second segment) now covers the paths whose live behaviour changed: `import_xml` defaults commit only
+    after save + cold reopen (committed, 11 checks, `FB_PostFix` present after a fresh reopen), the
+    `rebuild` action commits only after save + cold reopen (8 checks), a reused run dir is refused
+    `RECEIPT_IMMUTABLE` before mutation with the file unchanged, and the owned simulator STOP click still
+    writes a committed receipt with `gui_actions`.  `status().mode` mapping is live-observed with the
+    simulator; the `run_status` mapping is **not** observable live (FX5U `GetPlcRunStatus` returns
+    `0x2C039001`, `run_status` stays null — offline fake-host mapping test only).  Still live-unverified:
+    daemon whitelist / lock leak / host death, socket timeout, post-save host-read failure, and the
+    `remote` routing.  **New open limitation (G35):** the one-shot CLI `remote <run|stop|reset> PROJECT
+    --sim` opens a fresh `Project` that never owns an already-running simulator (`_sim_owner` is set only
+    by `sim_start()` in the same instance), so it refuses `SIMULATOR_NOT_RUNNING` / `SIMULATOR_FOREIGN`
+    before any click; the "owned" success path is reachable only from an in-process API script (the
+    offline owned tests inject ownership by wrapping `open()` to call `sim_start()`).  A live check with
+    `gx3ctl.ps1 remote stop <copy> --sim` returned `SIMULATOR_NOT_RUNNING`, exit 2.  Docs
+    (RECIPES/COMMANDS/MIGRATION/UNSUPPORTED) corrected; no fix made yet.
     **Host hardening (P0b):** the default `host/Gxw3Host.cs` build compiles out the real-PLC-only operations
     (`online_close`, `logon`, `set_status_mode`, `set_run_status`, `upload_project`, `slmp`, `slmp_open`,
     `slmp_close`, returning `REAL_PLC_DISABLED`), and a listening host (`gx3ctl.ps1`) requires the per-launch

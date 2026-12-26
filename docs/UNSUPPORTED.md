@@ -106,8 +106,15 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   returns 0 but does not change RUN/STOP; download while RUN returns `0x1023`
   (STOP first — `download` defaults `stop_sim=True`); `write_mode` 1/2/3
   returns `0x1001`.  RUN/STOP/RESET go through the target-bound
-  `GX Simulator3` buttons (`remote run|stop|reset PROJECT --sim`,
-  `plc_run`/`plc_stop`/`plc_reset`).
+  `GX Simulator3` buttons (`plc_run`/`plc_stop`/`plc_reset`).
+- **The one-shot CLI `remote run|stop|reset PROJECT --sim` cannot own a
+  simulator (G35, P0c finding 2026-12-26).**  `remote` opens a fresh
+  `Project`; simulator ownership (`Project._sim_owner`) is set only by
+  `sim_start()` in the same instance, which a one-shot CLI does not call.
+  A simulator started by another invocation is refused `SIMULATOR_FOREIGN`
+  (or `SIMULATOR_NOT_RUNNING` when none is running) before any click; the
+  owned path is reachable from an in-process API script that calls
+  `sim_start()` first, and its committed receipt carries `gui_actions`.
 - Hardware configuration is **read-only** (`hardware()`); OpenIF has no
   method to create/edit modules — use `export-plc-format` /
   `import-plc-format` (C2, `--apply`) + rebuild/save (README).
