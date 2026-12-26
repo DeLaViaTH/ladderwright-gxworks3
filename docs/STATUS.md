@@ -357,10 +357,12 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
     → **Ran 705 tests, `OK`** on Windows 11, measured 2026-12-26 after the t52
     U-16/M2 tests (local run: 11 skipped because the sample archive exists on
-    this machine; the t52 test files are platform-neutral — `live_daemon_fairness`
-    lazy-imports Win32 — so CI skip counts should match the 693-test run:
-    12 on `windows-latest` and 28 on `ubuntu-latest`; the green CI run for the
-    t52 commit is recorded in the commit/verification notes).
+    this machine; the offline CI run
+    [51967676926](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51967676926)
+    on `f138ae2` completed successfully with both `windows-latest` and
+    `ubuntu-latest` jobs; the t52 test files are platform-neutral — the live
+    driver modules lazy-import Win32 — and exact per-runner skipped counts were
+    not extracted from the CI logs).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|

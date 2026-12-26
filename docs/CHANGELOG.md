@@ -33,7 +33,10 @@ documentation changes alone.
   locally).  First attempts `20261226T221509` (daemon.json read race → `read_daemon`
   retry) and `20261226T221737` (driver check read `cold_reopen.equal` instead of
   `diff:"equal"`) are kept as attempts, not evidence.  Caps unchanged; no capability
-  promoted.  Docs: STATUS / VERIFY / PITFALLS / RECOVERY / AGENTS / experiments/
+  promoted.  Offline CI
+  [51967676926](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51967676926)
+  on `f138ae2` succeeded on both `windows-latest` and `ubuntu-latest`.  Docs:
+  STATUS / VERIFY / PITFALLS / RECOVERY / AGENTS / experiments/
   U16-STUCK-FAIRNESS.md.
 - **M0 closure — E0d visible-GUI coexistence (G1) + E0b/E0d decision record (G2), t51, 2026-12-26:**
   new live script `tools/live_e0_visible_coexist.py` (`20261226T214941`).  A visible GX Works3 GUI
