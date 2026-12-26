@@ -309,15 +309,16 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    → **Ran 680 tests, `OK`** on Windows 11, measured 2026-12-26 after the platform guards (local run:
+    → **Ran 686 tests, `OK`** on Windows 11, measured 2026-12-26 after the G36 fix (local run:
     11 skipped because the sample archive exists on this machine; the green `offline-ci` run on
-    `640b7e1` [run 51960845913](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51960845913)
-    reports 680 tests / 12 skipped on `windows-latest` and 680 tests / 28 skipped / 0 failures on
-    `ubuntu-latest`).
+    `8e43acf` [run 51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053)
+    is green on both `windows-latest` and `ubuntu-latest`, with the same skip guards as the 680-test
+    run: 12 skipped on `windows-latest` and 28 skipped on `ubuntu-latest`).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | current — +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
+    | after G36 fix | **686** (11 skipped locally; 12 Windows CI / 28 ubuntu) | current — +6 `test_g36_reset_reconnect.py` |
+    | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
     | after remote routing fix (P0d) | 675 (11 skipped locally) | +5 `test_remote_session_route.py` |
     | after host hardening (P0b) | 670 (12 skipped) | +7 `test_host_hardening.py` |
     | after the review regression tests (P0a) | 663 (12 skipped) | +41 review regression tests (`test_review_fixes_a/b/c.py`) |
@@ -330,8 +331,8 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     suite now runs on `ubuntu-latest` in the `offline-ci` workflow as a skip-guard check:
     `gxw3ctl.simui` imports without Win32 (its default backend refuses with `GUI_TARGET_MISMATCH`;
     tests install a fake backend), the Windows-only doctor tests and the drive-letter `run_dir` test
-    are skipped with `@unittest.skipUnless(os.name == "nt", ...)`, and the rest passes (680 tests,
-    28 skipped, 0 failures on the green run above). An earlier external Linux run (663 tests, 27
+    are skipped with `@unittest.skipUnless(os.name == "nt", ...)`, and the rest passes (the skips are
+    unchanged by G36: 686 tests, 28 skipped on ubuntu in the green run above). An earlier external Linux run (663 tests, 27
     skipped, 1 failure, 7 errors) was the trigger for these guards.
 12. **Post-review verification (P0c, 2026-12-26) and host hardening (P0b).** The 11 confirmed review fixes
     have offline regression tests; a post-fix live re-run ([P0c](experiments/P0c.md), stamps

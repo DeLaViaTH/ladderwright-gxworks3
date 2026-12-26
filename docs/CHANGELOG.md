@@ -18,7 +18,9 @@ documentation changes alone.
   error catalog maps `0x01808201` to `GX_LINK_DOWN`; a daemon session maps a raw `GxError` from a
   read-only method (`READ_ONLY_METHODS`) to the structured host error and keeps the session `open` and
   the host alive (mutating methods still yield `OUTCOME_UNKNOWN`).  New
-  `tests/test_g36_reset_reconnect.py` (6).  Suite 680 → **686** tests.  Live `20261226T213835`
+  `tests/test_g36_reset_reconnect.py` (6).  Suite 680 → **686** tests; green offline CI
+  [run 51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053) on
+  `8e43acf` (both windows-latest and ubuntu-latest).  Live `20261226T213835`
   (`tools/live_g36_verify.py`): routed `remote run` → `plc_state` run; two `remote reset --sim` clicks,
   each followed by an immediate `plc_state` through the same session → `mode:"stop"`,
   `consistent:true`, `is_online` true, session stays `open`, host pid unchanged, receipts

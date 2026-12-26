@@ -241,7 +241,7 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows CI: 680 tests, 12 skipped (2026-12-26); latest green CI is authoritative
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows CI: 686 tests, 12 skipped (2026-12-26); latest green CI is authoritative
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -286,9 +286,11 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** 680 tests / 12 skipped on Windows (2026-12-26; +5 platform/host-pin tests;
-  Ubuntu CI: 680 / 28 skipped); older docs say 675, 670, 663, 622 or 576 because they were written before
-  later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
+- **Test count is a snapshot:** 686 tests / 12 skipped on Windows (2026-12-26; +6 G36 post-RESET
+  reconnect tests since the 680-test platform/host-pin pass; Ubuntu CI: 686 / 28 skipped, green run
+  [51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053)); older docs
+  say 680, 675, 670, 663, 622 or 576 because they were written before later test additions. See
+  [docs/STATUS.md](docs/STATUS.md) §11.
 - **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI
