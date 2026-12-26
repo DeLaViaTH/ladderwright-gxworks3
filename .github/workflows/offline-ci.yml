@@ -9,7 +9,11 @@ permissions:
 
 jobs:
   offline:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,17 +21,13 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests (fake host, offline)
-        shell: pwsh
         run: python -W ignore -m unittest discover -s tests -t .
 
       - name: Docs drift check
-        shell: pwsh
         run: python tools/check_docs.py
 
       - name: Capability registry + evidence check
-        shell: pwsh
         run: python -m gxw3ctl caps --check
 
       - name: Evidence sweep (seed-shuffled, leak-checked)
-        shell: pwsh
         run: python -W ignore tools/evidence_sweep.py

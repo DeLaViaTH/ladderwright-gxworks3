@@ -15,14 +15,34 @@ the click, and the chosen button label must exist, be visible and be enabled.
 from __future__ import annotations
 
 import ctypes
-import ctypes.wintypes as wt
+import os
 import time
 
 from .errors import EXIT_REFUSED, Gx3Error
 
-_user32 = ctypes.WinDLL("user32", use_last_error=True)
-_EnumWindowsProc = ctypes.WINFUNCTYPE(ctypes.c_bool, wt.HWND, wt.LPARAM)
-_EnumChildProc = ctypes.WINFUNCTYPE(ctypes.c_bool, wt.HWND, wt.LPARAM)
+# The Win32 API surface (``ctypes.WinDLL`` / ``WINFUNCTYPE`` / ``wintypes``) only
+# exists on Windows.  The module still imports on other platforms (the test
+# suite and the offline helpers import it everywhere); the Win32 backend then
+# refuses with a structured GUI_TARGET_MISMATCH error instead of an
+# AttributeError, and a fake backend can still be installed with ``set_backend``.
+_WIN32 = os.name == "nt"
+if _WIN32:
+    try:
+        import ctypes.wintypes as wt
+
+        _user32 = ctypes.WinDLL("user32", use_last_error=True)
+        _EnumWindowsProc = ctypes.WINFUNCTYPE(ctypes.c_bool, wt.HWND, wt.LPARAM)
+        _EnumChildProc = ctypes.WINFUNCTYPE(ctypes.c_bool, wt.HWND, wt.LPARAM)
+    except (ImportError, AttributeError, OSError):
+        wt = None
+        _user32 = None
+        _EnumWindowsProc = None
+        _EnumChildProc = None
+else:  # pragma: no cover - exercised on Windows with a blocked ctypes
+    wt = None
+    _user32 = None
+    _EnumWindowsProc = None
+    _EnumChildProc = None
 
 BM_CLICK = 0x00F5
 SIM_TITLE = "GX Simulator3"
@@ -36,28 +56,41 @@ class SimulatorWindowError(Gx3Error):
         super().__init__(code, message, stage="gui", exit_code=EXIT_REFUSED, **kw)
 
 
+def _require_win32():
+    if _user32 is None:
+        raise SimulatorWindowError(
+            "GUI_TARGET_MISMATCH",
+            "GX Simulator3 window control requires Windows (user32 is not "
+            "available on this platform)")
+    return _user32
+
+
 def _text(hwnd):
-    length = _user32.GetWindowTextLengthW(hwnd)
+    user32 = _require_win32()
+    length = user32.GetWindowTextLengthW(hwnd)
     buf = ctypes.create_unicode_buffer(length + 1)
-    _user32.GetWindowTextW(hwnd, buf, length + 1)
+    user32.GetWindowTextW(hwnd, buf, length + 1)
     return buf.value
 
 
 def _class(hwnd):
+    user32 = _require_win32()
     buf = ctypes.create_unicode_buffer(256)
-    _user32.GetClassNameW(hwnd, buf, 256)
+    user32.GetClassNameW(hwnd, buf, 256)
     return buf.value
 
 
 def _pid(hwnd):
+    user32 = _require_win32()
     pid = wt.DWORD(0)
-    _user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+    user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
     return int(pid.value)
 
 
 def _rect(hwnd):
+    user32 = _require_win32()
     rect = wt.RECT()
-    if not _user32.GetWindowRect(hwnd, ctypes.byref(rect)):
+    if not user32.GetWindowRect(hwnd, ctypes.byref(rect)):
         raise SimulatorWindowError("GUI_TARGET_MISMATCH", "GetWindowRect failed")
     return (int(rect.left), int(rect.top), int(rect.right), int(rect.bottom))
 
@@ -66,13 +99,14 @@ class _Win32Backend:
     name = "win32"
 
     def top_windows(self):
+        user32 = _require_win32()
         found = []
 
         def callback(hwnd, _lparam):
             found.append(int(hwnd))
             return True
 
-        _user32.EnumWindows(_EnumWindowsProc(callback), 0)
+        user32.EnumWindows(_EnumWindowsProc(callback), 0)
         return found
 
     def title(self, hwnd):
@@ -85,35 +119,37 @@ class _Win32Backend:
         return _pid(hwnd)
 
     def visible(self, hwnd):
-        return bool(_user32.IsWindowVisible(hwnd))
+        return bool(_require_win32().IsWindowVisible(hwnd))
 
     def is_window(self, hwnd):
-        return bool(_user32.IsWindow(hwnd))
+        return bool(_require_win32().IsWindow(hwnd))
 
     def rect(self, hwnd):
         return _rect(hwnd)
 
     def children(self, window):
+        user32 = _require_win32()
         rows = []
 
         def callback(hwnd, _lparam):
             rows.append(int(hwnd))
             return True
 
-        _user32.EnumChildWindows(window, _EnumChildProc(callback), 0)
+        user32.EnumChildWindows(window, _EnumChildProc(callback), 0)
         return rows
 
     def child_info(self, hwnd):
+        user32 = _require_win32()
         return {
             "hwnd": int(hwnd),
             "class": _class(hwnd),
             "text": _text(hwnd),
-            "enabled": bool(_user32.IsWindowEnabled(hwnd)),
-            "visible": bool(_user32.IsWindowVisible(hwnd)),
+            "enabled": bool(user32.IsWindowEnabled(hwnd)),
+            "visible": bool(user32.IsWindowVisible(hwnd)),
         }
 
     def post_click(self, hwnd):
-        return bool(_user32.PostMessageW(hwnd, BM_CLICK, 0, 0))
+        return bool(_require_win32().PostMessageW(hwnd, BM_CLICK, 0, 0))
 
 
 _backend = _Win32Backend()

@@ -7,6 +7,7 @@ here; ``bin/Gxw3Host.exe`` is rebuilt from the source by ``install.ps1``.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -151,6 +152,41 @@ class HostSourceHardeningTest(unittest.TestCase):
         self.assertIn("$env:GXW3HOST_TOKEN = $token", self.wrapper)
         self.assertIn('{"op":"hello","token":"\' + $token + \'"}', self.wrapper)
         self.assertIn('{"op":"shutdown"}', self.wrapper)
+
+
+class HostBinaryPinTest(unittest.TestCase):
+    """The committed host binary must match the pinned sha256.
+
+    ``registry/host.json`` is what ``doctor``/``commit`` check against; if the
+    binary is rebuilt (``install.ps1``) without re-pinning
+    (``gxw3ctl doctor --pin-host``) this guard fails.  Runs offline on every
+    platform because both files are tracked in the repository.
+    """
+
+    def test_committed_host_binary_matches_registry_pin(self):
+        with open(os.path.join(ROOT, "registry", "host.json"), encoding="utf-8") as fh:
+            pin = json.load(fh)
+        self.assertEqual(pin.get("schema"), "gxw3.hostpin/1")
+        self.assertEqual(pin.get("protocol"), 1)
+        self.assertEqual(pin.get("path"), "bin/Gxw3Host.exe")
+        exe = os.path.join(ROOT, *str(pin["path"]).split("/"))
+        self.assertTrue(os.path.isfile(exe), "pinned host binary is missing: %s" % exe)
+        digest = hashlib.sha256()
+        with open(exe, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                digest.update(chunk)
+        self.assertEqual(digest.hexdigest().lower(),
+                         str(pin.get("sha256", "")).lower(),
+                         "bin/Gxw3Host.exe does not match registry/host.json; "
+                         "rebuild/install the host or re-pin with doctor --pin-host")
+
+    def test_install_script_builds_the_pinned_binary_from_the_host_source(self):
+        with open(os.path.join(ROOT, "install.ps1"), encoding="utf-8") as fh:
+            script = fh.read()
+        self.assertIn("$csc", script)
+        self.assertIn("/platform:x86", script)
+        self.assertIn("host\\Gxw3Host.cs", script)
+        self.assertIn("bin\\Gxw3Host.exe", script)
 
 
 if __name__ == "__main__":
