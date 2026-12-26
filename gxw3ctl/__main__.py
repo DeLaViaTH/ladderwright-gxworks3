@@ -15,7 +15,7 @@ import time
 from . import (authoring, commit, doctor, fingerprint, gate, model, policy, receipts,
                registry, simui, state, transaction, validators, xmldiff)
 from .api import GxWorks3
-from .errors import (EXIT_FAILURE, EXIT_OK, EXIT_REFUSED, EXIT_VERIFY, Gx3Error,
+from .errors import (EXIT_FAILURE, EXIT_OK, EXIT_REFUSED, EXIT_VERIFY, VERSION, Gx3Error,
                      dumps, envelope, error_for_gx)
 from .host import GxError, HostError, HostUnreachable
 from .slmp import Slmp, SlmpError
@@ -95,7 +95,8 @@ def _gx(a, **kwargs):
 # ---------------------------------------------------------------------------
 def cmd_version(a):
     with _gx(a) as gx:
-        info = gx.info()
+        info = dict(gx.info())
+    info["version"] = VERSION
     return _ok("version", info)
 
 
@@ -1238,9 +1239,32 @@ def command_names():
     return []
 
 
+_REMOTE_ACTIONS = ("run", "stop", "pause", "reset")
+
+
+def _normalize_argv(argv):
+    """Accept both ``remote <action> --sim PROJECT`` and ``remote <action> PROJECT --sim``.
+
+    Older Python 3.12 patch releases mis-parse the option-before-positional form
+    of the ``nargs='?'`` remote project.  Normalising the argv before argparse
+    keeps the documented CLI order-independent without depending on that fix.
+    """
+    args = list(sys.argv[1:] if argv is None else argv)
+    for i, token in enumerate(args):
+        if token != "remote" or i + 3 >= len(args):
+            continue
+        if args[i + 1] not in _REMOTE_ACTIONS or args[i + 2] != "--sim":
+            continue
+        project = args[i + 3]
+        if project.startswith("-"):
+            continue
+        return args[:i + 2] + [project, "--sim"] + args[i + 4:]
+    return args
+
+
 def main(argv=None):
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_normalize_argv(argv))
     command = args.command
     try:
         env = args.func(args)

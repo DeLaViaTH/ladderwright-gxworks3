@@ -4,6 +4,8 @@ Checks, offline and deterministically:
 
 * README carries the status banner and a claims marker that exactly matches
   ``registry/capabilities.json`` (counts per status);
+* README's ``<!-- test-count: N -->`` marker equals the number of tests found
+  by ``unittest`` discovery (so the headline count cannot drift by hand);
 * every CLI command in ``gxw3ctl.__main__.command_names()`` is documented in
   ``docs/COMMANDS.md`` and nothing else is listed there;
 * required docs exist (the U-18 doc set: CAPABILITIES, UNSUPPORTED, RECIPES,
@@ -28,6 +30,7 @@ import importlib.util
 import os
 import re
 import sys
+import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -50,6 +53,7 @@ REQUIRED_DOCS = (
     "docs/AGENTS.md",
     "docs/SKILL.md",
     "docs/CHANGELOG.md",
+    "docs/QUICKSTART.md",
     "docs/experiments/E0.md",
     "docs/experiments/E1.md",
     "docs/experiments/E2.md",
@@ -64,6 +68,7 @@ CLAIMS_RE = re.compile(
     r"blocked=(\d+)\s+planned=(\d+)\s*-->")
 COMMAND_RE = re.compile(r"^-\s+`([a-z0-9][a-z0-9-]*)`", re.M)
 STALE_ATTACH_RE = re.compile(r"GX3_ATTACH=1`?\s*แล้วเรียกคำสั่ง")
+TEST_COUNT_RE = re.compile(r"<!--\s*test-count:\s*(\d+)\s*-->")
 # Invocations in docs/RECIPES.md: the wrapper variable $W, the wrapper script,
 # or the module form.  The captured token is the command name.
 RECIPES_INVOKE_RE = re.compile(
@@ -81,6 +86,26 @@ def claims_problem(text, summary):
             for k in ("verified", "partial", "unverified", "blocked", "planned")}
     if got != want:
         return "claims marker %s does not match registry summary %s" % (got, want)
+    return None
+
+
+def test_count_problem(root, readme_text):
+    """README's stated test count must equal unittest discovery."""
+    match = TEST_COUNT_RE.search(readme_text)
+    if not match:
+        return "README is missing the <!-- test-count: N --> marker"
+    tests_dir = os.path.join(root, "tests")
+    if not os.path.isdir(tests_dir):
+        return None
+    try:
+        suite = unittest.TestLoader().discover(tests_dir, top_level_dir=root)
+        actual = suite.countTestCases()
+    except Exception as exc:  # noqa: BLE001 - report as a doc-check problem
+        return "cannot count tests via unittest discovery: %s" % exc
+    stated = int(match.group(1))
+    if actual != stated:
+        return ("README test-count marker says %d but unittest discovery found %d"
+                % (stated, actual))
     return None
 
 
@@ -159,6 +184,9 @@ def check(root=None):
         problems.append("README does not point at `caps --check`")
     if STALE_ATTACH_RE.search(readme):
         problems.append("README still claims GX3_ATTACH can mutate a project")
+    problem = test_count_problem(root, readme)
+    if problem:
+        problems.append(problem)
     cap_path = os.path.join(root, "registry", "capabilities.json")
     if not os.path.isfile(cap_path):
         problems.append("registry/capabilities.json not found")

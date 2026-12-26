@@ -9,6 +9,9 @@ ladder logic with validators, run the GX Simulator3 simulator and read/write dev
 
 The command-line tool and Python package are named `gxw3ctl` (the host process is `Gxw3Host.exe`).
 
+Current release: **v0.3.1** (2026-12-27) — docs-truth, Python-compatibility and evidence-provenance patch.
+See [docs/CHANGELOG.md](docs/CHANGELOG.md) and the repository tags.
+
 > **How this was built — AI disclosure.** This project was designed, implemented, tested and documented by
 > an **AI coding agent** (DeepSeek Harness, model `deepseek-flash`) running on a real Windows workstation with
 > GX Works3 installed, under the requirements, direction and final sign-off of a human maintainer
@@ -58,9 +61,11 @@ post-save host-read failure, per-call timeouts and per-project locks, a truly st
 apply/replay), a foreign pre-existing simulator + already-start, token retry-to-APPLIED, and host-kill
 recovery (`OUTCOME_UNKNOWN`, no auto-retry). Visible-GUI coexistence (E0d) is live-verified: a visible GX
 Works3 GUI project A (`ui=0`) and a hidden-host copy B (`ui=2`) are separate GX processes with no
-window/foreground change and no attach (`data/E0-VISIBLE-COEXIST-live-results.json`). **Not covered:**
+window/foreground change and no attach (`data/E0-VISIBLE-COEXIST-live-results.json`). **t54 live capability sweep
+(2026-12-26):** all 56 registry capabilities covered on fresh copies — 52 passed, 4 unsupported on GX Works3
+1.130.0.1 (`object.rename`, `object.delete`, `object.comments_read`, `monitor.all_pou`); no promotion. **Not covered:**
 PRM-first / `PRM_CPU_MISMATCH`, a full DSH headless agent turn (the smoke uses the DSH-bundled client SDK),
-TH/EN human sign-off, a sweep of every capability, and anything against a real PLC. See
+human TH/EN sign-off, independent evidence review, and anything against a real PLC. See
 [docs/experiments/M1M2-CLOSURE.md](docs/experiments/M1M2-CLOSURE.md) for the t53 closure runs.
 
 ---
@@ -151,7 +156,10 @@ plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security
   **not supported** for actual use (the host is a Windows COM/.NET binary). The offline suite is also run
   on `ubuntu-latest` in CI as an import/skip-guard check — Windows-only tests are skipped there, nothing
   live is claimed for Linux.
-- **Python 3.12+**, standard library only — there are no third-party dependencies.
+- **Python 3.12+**, standard library only — there are no third-party dependencies. CI runs the offline suite on
+  Python 3.12 and 3.13 on Windows and Ubuntu; the local measurement was Python 3.13.7. The CLI accepts both
+  `remote <action> PROJECT --sim` and `remote <action> --sim PROJECT` (argument-order normalisation added in
+  0.3.1 for older Python 3.12 patch releases that mis-parse the second form).
 - `.NET Framework 4` `csc.exe` (present on Windows) to build the host — no Visual Studio needed.
 - **GX Works3 1.130.0.1** with Open Interface (`GXW3Call.dll`) and GX Simulator3 installed for live use.
   Only **GX Works3 1.130.0.1 / FX5U / GX Simulator3** has been exercised; other GX Works3 versions and CPU
@@ -159,6 +167,10 @@ plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security
   evidence sweep need **no GX Works3 installation**.
 
 ## Quick start
+
+**First 15 minutes, one complete example:** [docs/QUICKSTART.md](docs/QUICKSTART.md) — a start/stop
+self-hold program, simulator drive, expected readback and cleanup. The walkthrough uses `preview → token →
+apply → cold reopen → simulate`; the timer variant is marked as not yet live-verified in this release.
 
 ```powershell
 git clone https://github.com/DeLaViaTH/ladderwright-gxworks3.git
@@ -247,17 +259,24 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 
 ## Verify it yourself (offline, no GX Works3 needed)
 
+<!-- test-count: 738 -->
+<!-- test-count note: checked against unittest discovery by tools/check_docs.py -->
+
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 693 tests local (11 skipped, 2026-12-26); CI green run 51964353413 (latest green CI is authoritative)
-.\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 738 tests local (11 skipped, 2026-12-27)
+.\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry/test-count drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
 ```
 
 or `powershell -ExecutionPolicy Bypass -File tools\offline_ci.ps1`. GitHub Actions runs the same offline gate
-on `windows-latest` and `ubuntu-latest` ([`.github/workflows/offline-ci.yml`](.github/workflows/offline-ci.yml));
-the `ubuntu-latest` job is a skip-guard check only (Windows-only tests are skipped; live GX use is Windows-only).
+on `windows-latest` and `ubuntu-latest` with Python 3.12 and 3.13
+([`.github/workflows/offline-ci.yml`](.github/workflows/offline-ci.yml),
+[latest runs on main](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/workflows/offline-ci.yml));
+the Ubuntu job is a skip-guard check (Windows-only tests are skipped; live GX use is Windows-only).
 The vendor sample project used by two sweep probes is not published, so those probes report `skipped`.
+The README `<!-- test-count: 738 -->` marker is checked against `unittest` discovery, so the headline count
+cannot drift again without `tools/check_docs.py` failing.
 
 ## Repository layout
 
@@ -295,13 +314,21 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** 693 tests local / 11 skipped (2026-12-26; +7 `test_e0_decisions.py` since
-  the 686-test G36 pass); green CI
-  [51964353413](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51964353413) on `86530b1`
-  completed successfully on both `windows-latest` and `ubuntu-latest` (the 7 new tests are platform-neutral;
-  the 686-test CI before them was 12 skipped Windows / 28 skipped Ubuntu on `8e43acf` run 51962593053).
-  Older docs say 686, 680, 675, 670, 663, 622 or 576 because they were written before later test additions.
-  See [docs/STATUS.md](docs/STATUS.md) §11.
+- **Test count is a snapshot:** **738 tests** local / 11 skipped (Python 3.13.7, 2026-12-27; the exact count is
+  guarded by the `<!-- test-count: 738 -->` marker in this README, checked by `tools/check_docs.py`). CI runs the
+  same suite on Windows and Ubuntu with Python 3.12 and 3.13; see the
+  [offline-ci workflow](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/workflows/offline-ci.yml)
+  for the run on the current commit. Historical counts in old docs (576–730) were written before later test
+  additions. See [docs/STATUS.md](docs/STATUS.md) §11.
+- **Independent verification is still missing:** all 8 evidence files are `self-review`; 0.3.1 adds a
+  `commit_sha` provenance field (checked by `caps --check`) but does not make them independent or tamper-proof.
+  A human TH/EN sign-off and an external reviewer are still open.
+- **Real-PLC boundary is unchanged in 0.3.1:** `online_open` / `download` / `upload` stay callable for the
+  simulator path, and the host cannot tell simulator from real PLC. See [Trust boundary](#trust-boundary);
+  run only on an isolated test machine.
+- **Python compatibility:** CI covers 3.12 and 3.13. The 3.12.3 `remote --sim` ordering failure reported in
+  external review is worked around by CLI normalisation; if an older 3.12 patch exposes another argparse edge,
+  report it.
 - **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI

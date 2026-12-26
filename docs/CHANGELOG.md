@@ -1,13 +1,50 @@
 # CHANGELOG
 
-Unreleased changes on top of `gxw3ctl 0.2.0` (protocol 1), recorded
-2026-12-26.  This is a human summary of what the repo's own evidence supports;
-the authoritative status is [STATUS.md](STATUS.md) /
-[CAPABILITIES.md](CAPABILITIES.md), and the live proof is under
-[docs/experiments/](experiments/).  No new `verified` capability is claimed by
-documentation changes alone.
+Current release: **`gxw3ctl 0.3.1`** (protocol 1), 2026-12-27.  This is a human
+summary of what the repo's own evidence supports; the authoritative status is
+[STATUS.md](STATUS.md) / [CAPABILITIES.md](CAPABILITIES.md), and the live proof
+is under [docs/experiments/](experiments/).  No new `verified` capability is
+claimed by documentation changes alone.  The package/`errors.VERSION` constants
+were still `0.2.0` in the published tree while this changelog already described
+a 0.3.0 first public release; **0.3.1 corrects the version constants, tags the
+release and records the patch below.**
 
-## Unreleased — post-publication (2026-12-26)
+## 0.3.1 — post-publication fixes and trust/docs patch (2026-12-26 → 2026-12-27)
+
+- **Docs truth pass #2 (2026-12-27):** README, STATUS and CHANGELOG now agree on
+  the test count (**738** local, 11 skipped) and point at the current CI workflow;
+  stale 693/711 counts and "Not covered: a sweep of every capability" removed.
+  README now prominently records the closed t51 visible-GUI coexistence test and
+  the t54 full 56-capability live sweep (52 passed, 4 unsupported on 1.130).
+- **Test-count guard:** `tools/check_docs.py` checks the README
+  `<!-- test-count: N -->` marker against `unittest` discovery; a doc-only test
+  addition can no longer drift silently.  New `tests/test_trust_docs_p0.py` (8)
+  covers the guard, remote argv order and evidence commit binding.
+- **Python compatibility:** `.github/workflows/offline-ci.yml` now runs both
+  Windows and Ubuntu with **Python 3.12 and 3.13**.  The CLI normalises
+  `remote <action> --sim PROJECT` to the positional-first form before argparse,
+  so older Python 3.12 patch releases that mis-parse the option-first order (the
+  external reviewer's 3.12.3 failure) no longer break it; both orders are tested.
+- **Evidence provenance:** every `registry/evidence/*.json` now carries
+  `commit_sha`; new evidence written by `evidence run` records HEAD via
+  `registry.current_commit()`.  `caps --check` requires the field, validates the
+  SHA and (when the checkout is a git tree) checks that the commit exists in
+  history.  The existing 8 files are bound to `a2ad49c` (the commit that first
+  recorded them; the live runs predate this field), and still say `self-review`.
+  This is provenance, not independent verification.
+- **Release hygiene:** package version, `errors.VERSION` and the receipt tool
+  version are **0.3.1**; `gxw3ctl version` now includes the package `version`
+  alongside the OpenIF/host info; git tag `v0.3.1`; new one-page
+  [QUICKSTART.md](QUICKSTART.md) + `examples/quickstart_start_stop.py` (start/stop
+  self-hold plus a clearly-marked *paper* timer line; the combined program is not
+  live-verified in this docs-only patch and remains the first behaviour-benchmark task).
+- **Unsupported-on-1.130 notes:** `object.rename`, `object.delete`,
+  `object.comments_read` and `monitor.all_pou` keep status `unverified` but now carry
+  the t54 live-sweep result in their registry notes.
+- **Explicitly unchanged:** the real-PLC boundary (`online_open`/`download`/`upload`
+  still callable for the simulator path; host cannot prove simulator vs real PLC),
+  self-review evidence, single-environment live evidence (GX Works3 1.130.0.1 /
+  FX5U), and the lack of an independent external review.
 
 - **CI fix — POSIX zombie liveness (2026-12-27):** on `ubuntu-latest`,
   `test_adopted_host_death_is_detected` timed out (10 s `HOST_TIMEOUT`) because

@@ -593,7 +593,8 @@ class RegistryTest(Base):
         ev = {"cap_id": "x", "run_id": "r1", "engine": "1.130.0.1", "cpu": "FX5U",
               "target": "project_file", "date": "2026-12-26", "receipt_path": receipt,
               "receipt_sha256": "0" * 64, "artifact_sha256": "0" * 64,
-              "level": "L2", "reviewer": "t", "outcome": "committed"}
+              "level": "L2", "reviewer": "t", "outcome": "committed",
+              "commit_sha": None}
         problems = self._caps([self._cap()], {"x.json": ev})
         self.assertTrue(any("sha256 mismatch" in p for p in problems))
 

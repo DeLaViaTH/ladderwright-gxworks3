@@ -11,5 +11,7 @@
   "artifact_path": "docs/experiments/receipts/E4a-comments-20261226T152252.json",
   "level": "L4",
   "reviewer": "self-review: receipt+cold_reopen",
-  "outcome": "committed"
+  "outcome": "committed",
+  "commit_sha": "a2ad49c82caab64d678316b850c36260443cea76",
+  "commit_sha_note": "commit that first recorded this evidence in the public repo; the live run predates commit-bound provenance (added in 0.3.1)"
 }

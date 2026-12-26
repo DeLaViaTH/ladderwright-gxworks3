@@ -13,6 +13,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+import subprocess
 
 from . import state
 
@@ -43,6 +45,29 @@ def load_registry(path=None):
 
 def _sha256(path):
     return state.sha256_file(path)
+
+
+def current_commit():
+    """Return the checkout's HEAD commit, or None when this is not a git tree."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
+                             capture_output=True, text=True, timeout=10, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = (out.stdout or "").strip()
+    return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else None
+
+
+def _commit_exists(sha):
+    """True/False when git is available; None when this is not a git checkout."""
+    if not os.path.isdir(os.path.join(ROOT, ".git")):
+        return None
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
+                             capture_output=True, text=True, timeout=10, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.returncode == 0
 
 
 def _is_write_cap(cap):
@@ -121,6 +146,16 @@ def check_evidence_file(cap_id, evidence_file, cap=None, project_root=None):
                   "reviewer", "outcome"):
         if field not in ev or ev.get(field) in (None, ""):
             problems.append("%s: evidence missing %s" % (cap_id, field))
+    if "commit_sha" not in ev:
+        problems.append("%s: evidence missing commit_sha (null is allowed only for "
+                        "pre-git evidence)" % cap_id)
+    elif ev.get("commit_sha"):
+        sha = str(ev.get("commit_sha"))
+        if not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+            problems.append("%s: evidence commit_sha is not a git SHA: %r" % (cap_id, sha))
+        elif _commit_exists(sha) is False:
+            problems.append("%s: evidence commit_sha %s is not in this repository's history"
+                            % (cap_id, sha))
     if ev.get("cap_id") != cap_id:
         problems.append("%s: evidence cap_id is %r" % (cap_id, ev.get("cap_id")))
     receipt_path = ev.get("receipt_path")

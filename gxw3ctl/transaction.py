@@ -315,7 +315,7 @@ def evidence(args):
         else:
             source_meta = {
                 "schema": receipts.RECEIPT_SCHEMA, "run_id": run_id,
-                "ts": state.now_iso(), "tool": {"gxw3ctl": "0.2.0",
+                "ts": state.now_iso(), "tool": {"gxw3ctl": "0.3.1",
                                                 "hash_algo": "gxw3.file/1"},
                 "op": "evidence_run", "level": "C0",
                 "target": {"project_path": None, "canonical_path": None,
@@ -354,6 +354,7 @@ def evidence(args):
                 "level": args.level,
                 "reviewer": args.reviewer or "pending-review",
                 "outcome": source_meta.get("outcome"),
+                "commit_sha": registry.current_commit(),
             }
             out = os.path.join(ev_dir, cap_id + ".json")
             state.write_json(out, evidence)
