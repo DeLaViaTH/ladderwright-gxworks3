@@ -9,6 +9,18 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **Platform guards, Ubuntu offline CI, host pin guard (2026-12-26):** `gxw3ctl/simui.py` binds Win32
+  (`ctypes.WinDLL` / `WINFUNCTYPE` / `wintypes`) only when `os.name == "nt"`; on other platforms the
+  module imports and the default backend raises `GUI_TARGET_MISMATCH` instead of an import-time
+  `AttributeError`. The `offline-ci` workflow now runs the offline suite on both `windows-latest` and
+  `ubuntu-latest` (Windows-only tests — doctor local checks and the MCP drive-letter `run_dir`
+  pass-through — carry `@unittest.skipUnless(os.name == "nt", ...)`). New `tests/test_platform_guards.py`
+  (2) emulates a missing Win32 `ctypes`; `tests/test_host_hardening.py` gained 2 checks that the
+  committed `bin/Gxw3Host.exe` sha256 equals the `registry/host.json` pin and that `install.ps1` still
+  builds it from `host/Gxw3Host.cs`. Suite 675 → **680** tests. Green run
+  [`640b7e1` / 51960845913](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51960845913):
+  Windows 680 tests / 12 skipped, Ubuntu 680 / 28 skipped / 0 failures. Offline only; no live GX run, no
+  capability status change.
 - **`remote --sim` through the session daemon (P0d, G35 fix):** when a live session daemon has an open
   session for the project, the CLI routes RUN/STOP/RESET clicks through that session's
   simulator-owning `Project` (`data.via="session"`, `session_id`, `sim_started` for `run`/`reset`);

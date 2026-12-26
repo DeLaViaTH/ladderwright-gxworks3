@@ -141,7 +141,9 @@ plane (`gxw3ctl/`). They are **mistake guards and an audit trail, not a security
 ## Requirements
 
 - **Supported platform: Windows x64 only.** Tested on Windows 11 with PowerShell 5+; Linux and macOS are
-  **not supported** (the host is a Windows COM/.NET binary and the test suite is not platform-guarded).
+  **not supported** for actual use (the host is a Windows COM/.NET binary). The offline suite is also run
+  on `ubuntu-latest` in CI as an import/skip-guard check — Windows-only tests are skipped there, nothing
+  live is claimed for Linux.
 - **Python 3.12+**, standard library only — there are no third-party dependencies.
 - `.NET Framework 4` `csc.exe` (present on Windows) to build the host — no Visual Studio needed.
 - **GX Works3 1.130.0.1** with Open Interface (`GXW3Call.dll`) and GX Simulator3 installed for live use.
@@ -239,14 +241,15 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows: 670 tests, 12 skipped (2026-12-26); latest green CI is authoritative
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # Windows CI: 680 tests, 12 skipped (2026-12-26); latest green CI is authoritative
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
 ```
 
 or `powershell -ExecutionPolicy Bypass -File tools\offline_ci.ps1`. GitHub Actions runs the same offline gate
-on `windows-latest` ([`.github/workflows/offline-ci.yml`](.github/workflows/offline-ci.yml)).
+on `windows-latest` and `ubuntu-latest` ([`.github/workflows/offline-ci.yml`](.github/workflows/offline-ci.yml));
+the `ubuntu-latest` job is a skip-guard check only (Windows-only tests are skipped; live GX use is Windows-only).
 The vendor sample project used by two sweep probes is not published, so those probes report `skipped`.
 
 ## Repository layout
@@ -283,8 +286,9 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   out the C4-only ops and a listening host requires the launch-token hello: `online_open` / `download` /
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
-- **Test count is a snapshot:** 670 tests / 12 skipped on Windows (2026-12-26); older docs say 663, 622 or 576
-  because they were written before later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
+- **Test count is a snapshot:** 680 tests / 12 skipped on Windows (2026-12-26; +5 platform/host-pin tests;
+  Ubuntu CI: 680 / 28 skipped); older docs say 675, 670, 663, 622 or 576 because they were written before
+  later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
 - **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI
@@ -332,7 +336,8 @@ GX Works3 หรือ GX Simulator3
   (DeepSeek Harness) ภายใต้การกำกับและตัดสินใจของเจ้าของโปรเจกต์; ไม่มีส่วนเกี่ยวข้องกับ Mitsubishi Electric
 - สิทธิ์การใช้งาน: [MIT](LICENSE)
 - แพลตฟอร์ม: **Windows x64 เท่านั้น** (ทดสอบ Windows 11 + GX Works3 1.130.0.1 + FX5U + GX Simulator3); Linux
-  ไม่รองรับ; หลักฐาน live เป็นรอบก่อนแก้บั๊กจากการรีวิว (fixes ตรวจด้วย offline tests) — ดู
+  ไม่รองรับการใช้งานจริง แต่ CI รันชุดทดสอบ offline บน `ubuntu-latest` เป็น skip-guard check (เทสต์ที่ต้องใช้
+  Windows ถูก skip); หลักฐาน live เป็นรอบก่อนแก้บั๊กจากการรีวิว (fixes ตรวจด้วย offline tests) — ดู
   [docs/STATUS.md](docs/STATUS.md) §11–12
 - การรีวิว/audit ทำโดย AI reviewer agent (คนละ agent ในเซสชันเดียวกัน) **ไม่ใช่การตรวจโดยมนุษย์ภายนอก**
 

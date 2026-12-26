@@ -302,23 +302,30 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    → **Ran 675 tests, `OK`** on Windows 11, measured 2026-12-26 after P0d (local run before this
-    commit: 11 skipped because the sample archive exists on this machine; CI skips 12; the CI run on
-    the pushed commit is the latest green run).
+    → **Ran 680 tests, `OK`** on Windows 11, measured 2026-12-26 after the platform guards (local run:
+    11 skipped because the sample archive exists on this machine; the green `offline-ci` run on
+    `640b7e1` [run 51960845913](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51960845913)
+    reports 680 tests / 12 skipped on `windows-latest` and 680 tests / 28 skipped / 0 failures on
+    `ubuntu-latest`).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after remote routing fix (P0d) | **675** (11 skipped locally) | current — +5 `test_remote_session_route.py` |
-    | after host hardening (P0b) | **670** (12 skipped) | +7 `test_host_hardening.py` |
+    | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | current — +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
+    | after remote routing fix (P0d) | 675 (11 skipped locally) | +5 `test_remote_session_route.py` |
+    | after host hardening (P0b) | 670 (12 skipped) | +7 `test_host_hardening.py` |
     | after the review regression tests (P0a) | 663 (12 skipped) | +41 review regression tests (`test_review_fixes_a/b/c.py`) |
     | pre-publication review time | 622 | before those 41 tests |
     | t29 final audit | 576 | historical audit snapshot |
     | round-5 audit | 217 | historical |
     | round-4 | 128 | historical |
 
-    A non-Windows run is not a supported platform. An external Linux run (2026-12-26, not reproduced here)
-    reported 663 tests with 27 skipped, 1 failure and 7 errors in the remote-command tests; the Linux
-    environment is out of scope and the suite has no platform skip guards yet (P1 follow-up).
+    A non-Windows run is not a supported platform (live GX use stays Windows-only), but the offline
+    suite now runs on `ubuntu-latest` in the `offline-ci` workflow as a skip-guard check:
+    `gxw3ctl.simui` imports without Win32 (its default backend refuses with `GUI_TARGET_MISMATCH`;
+    tests install a fake backend), the Windows-only doctor tests and the drive-letter `run_dir` test
+    are skipped with `@unittest.skipUnless(os.name == "nt", ...)`, and the rest passes (680 tests,
+    28 skipped, 0 failures on the green run above). An earlier external Linux run (663 tests, 27
+    skipped, 1 failure, 7 errors) was the trigger for these guards.
 12. **Post-review verification (P0c, 2026-12-26) and host hardening (P0b).** The 11 confirmed review fixes
     have offline regression tests; a post-fix live re-run ([P0c](experiments/P0c.md), stamps
     `20261226T200824` / `20261226T201055`, GX Works3 1.130.0.1 / FX5U, hidden host, GX Simulator3 for the
@@ -351,3 +358,17 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     `REAL_PLC_DISABLED`, `shutdown` exit 0. **Still not a security boundary:** `online_open`, `download` and
     `upload` stay callable for the simulator path; the token is an accident guard (same-user code can read the
     launch args/env, launch its own host or call COM directly). Do not run on a machine connected to a real PLC.
+    **Platform guards (2026-12-26, offline):** `gxw3ctl/simui.py` only binds Win32 (`ctypes.WinDLL` /
+    `WINFUNCTYPE` / `wintypes`) when `os.name == "nt"`; on any other platform the module imports and the
+    default backend refuses with `GUI_TARGET_MISMATCH` instead of an import-time `AttributeError`, so
+    `api`/`__main__`/`doctor`/`tests/helpers.py` import everywhere and fake backends still work. The
+    `offline-ci` workflow now runs the offline suite on `ubuntu-latest` in addition to `windows-latest`
+    (both green on `640b7e1`, run `51960845913`: Windows 680 tests / 12 skipped, Ubuntu 680 / 28 skipped);
+    Windows-only tests carry `@unittest.skipUnless(os.name == "nt", ...)` (doctor local checks, and the
+    MCP drive-letter `run_dir` pass-through, which is absolute only on Windows). `tests/test_platform_guards.py`
+    (2) emulates a missing Win32 `ctypes` in a child interpreter. **Host pin guard:** `tests/test_host_hardening.py`
+    now checks the committed `bin/Gxw3Host.exe` sha256 against `registry/host.json` (`gxw3.hostpin/1`,
+    protocol 1, path `bin/Gxw3Host.exe`) and that `install.ps1` still builds that binary from
+    `host/Gxw3Host.cs`; a rebuilt host without `gxw3ctl doctor --pin-host` fails that offline test (it ran
+    green on both CI runners). No live GX run was needed or done for these changes; no capability status
+    changed.

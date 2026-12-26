@@ -7,7 +7,10 @@ capability status is [CAPABILITIES.md](CAPABILITIES.md) /
 `registry/capabilities.json`.  `partial` / `unverified` registry rows are **not**
 support claims.
 
-**Platform:** Windows x64 only (tested on Windows 11); Linux and macOS are unsupported.  **Tested
+**Platform:** Windows x64 only (tested on Windows 11); Linux and macOS are unsupported for live use.  The
+offline suite is imported/run on `ubuntu-latest` in CI as a skip-guard check only: `gxw3ctl.simui` imports
+without Win32 and its default backend refuses with `GUI_TARGET_MISMATCH`, Windows-only tests are skipped
+(STATUS §11).  **Tested
 environment:** GX Works3 1.130.0.1, FX5U, GX Simulator3 — other GX Works3 versions and CPU families are
 untested.  **Evidence freshness:** the live evidence predates the pre-publication review fixes; those fixes
 have offline regression tests only (STATUS §12).
