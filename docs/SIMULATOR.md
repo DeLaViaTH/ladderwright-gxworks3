@@ -65,6 +65,12 @@ consistent, error}` — live smoke in the t16 scan re-verify run
 
 ## Not covered
 
-`FUNCALL` (function, not FB), other simulator CPUs, a real pre-existing foreign
-simulator window live (only offline refusal tests), and host-side `0x1026`
-(wrapper took the idempotent `already=true` path).
+`FUNCALL` (function, not FB), other simulator CPUs, and multiple simultaneous
+simulator windows.  The foreign simulation case is covered live by t53
+(`20261226T225042`): an attached read-only host sees the running project as
+foreign, `write_devices` is refused `SIMULATOR_FOREIGN` before the host and
+`sim_start` is refused before the host (`READONLY_PROJECT`).  The owner second
+`sim_start` takes the idempotent `already=true` path; the raw host second
+`View.StartSimulator` returned **hr=1 rc=0x1015** on 1.130 (mapped and accepted
+as `GX_ALREADY_SIMULATING` alongside the older 0x1026 alias).  See
+[experiments/M1M2-CLOSURE.md](experiments/M1M2-CLOSURE.md).

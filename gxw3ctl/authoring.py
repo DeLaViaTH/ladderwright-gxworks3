@@ -39,6 +39,39 @@ _PRIMITIVES = {"BOOL", "INT", "DINT", "REAL", "WORD", "DWORD", "LWORD", "LINT",
 _POU_TYPES = {"program": ("program", None, None),
               "function_block": ("functionBlock", "functionBlock", "FBFILE"),
               "function": ("function", "function", "FUNFILE")}
+# Every GX export stamps a new fileHeader/@creationDateTime.  A generated
+# import payload is built from a fresh export on the apply call, so keeping
+# that volatile timestamp made the payload hash (and therefore every
+# preview -> token apply for add-st/add-ladder/write-ladder) differ when the
+# two calls crossed a second.  Normalize the generated header to the source
+# project's modificationDateTime (or a fixed value when there is none).
+_STABLE_HEADER_TIME = "2000-01-01T00:00:00+07:00"
+
+
+_FILEHEADER_CREATED_RE = re.compile(
+    r'(<fileHeader\b[^>]*\bcreationDateTime=")([^"]*)(")')
+_CONTENT_MODIFIED_RE = re.compile(
+    r'<contentHeader\b[^>]*\bmodificationDateTime="([^"]*)"')
+
+
+def normalize_export_header(text):
+    """Make a generated payload's volatile fileHeader timestamp deterministic."""
+    match = _CONTENT_MODIFIED_RE.search(text)
+    stable = match.group(1) if match else _STABLE_HEADER_TIME
+    return _FILEHEADER_CREATED_RE.sub(
+        lambda m: m.group(1) + stable + m.group(3), text, count=1)
+
+
+def stable_header_copy(header, content):
+    """Deep-copy a header with volatile creationDateTime normalized."""
+    import copy as _copy
+    if header is None:
+        return None
+    result = _copy.deepcopy(header)
+    stable = content.get("modificationDateTime") if content is not None else None
+    if result.tag.rsplit("}", 1)[-1] == "fileHeader":
+        result.set("creationDateTime", stable or _STABLE_HEADER_TIME)
+    return result
 
 
 def read_xml(path):
@@ -104,7 +137,7 @@ def set_st_code(text, pou, code):
         raise ValueError("POU %r has no ST body (is it a ladder POU?)" % (pou,))
     escaped = html.escape(code, quote=False)
     new_block = block[:sm.start(2)] + escaped + block[sm.end(2):]
-    return text[:m.start(3)] + new_block + text[m.end(3):]
+    return normalize_export_header(text[:m.start(3)] + new_block + text[m.end(3):])
 
 
 def get_ladder(text, pou):
@@ -332,7 +365,7 @@ def set_ladder(text, pou, instructions, program=None):
     if not bm:
         raise ValueError("POU %r has no bodyMLD (ladder) body" % (pou,))
     new_block = block[:bm.start(2)] + inner + block[bm.end(2):]
-    return text[:m.start(3)] + new_block + text[m.end(3):]
+    return normalize_export_header(text[:m.start(3)] + new_block + text[m.end(3):])
 
 
 # --------------------------------------------------------------------------
@@ -425,7 +458,7 @@ def _project_context(original_text):
     return {
         "root": root, "plc_name": plc_name, "existing": existing, "existing_all": existing_all,
         "known": known, "folders": folders, "folder_names": folder_names,
-        "file_header": _copy.deepcopy(header) if header is not None else None,
+        "file_header": stable_header_copy(header, content),
         "content_header": _copy.deepcopy(content) if content is not None else None,
     }
 
@@ -1002,11 +1035,12 @@ def build_pou_update_import(original_text, pou_name, instructions, local_labels=
     ET.register_namespace("", _PLCOPEN)
     ET.register_namespace("html", _XHTML)
     root = ET.Element(_q("project"))
+    content_header = original_root.find("{%s}contentHeader" % _PLCOPEN)
     for header_name in ("fileHeader", "contentHeader"):
         header = original_root.find("{%s}%s" % (_PLCOPEN, header_name))
         if header is None:
             raise ValueError("missing PLCopen " + header_name)
-        root.append(_copy.deepcopy(header))
+        root.append(stable_header_copy(header, content_header))
     types = _add(root, "types")
     _add(types, "dataTypes")
     _add(types, "pous").append(pou)

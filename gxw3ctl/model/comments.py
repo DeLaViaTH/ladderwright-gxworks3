@@ -13,6 +13,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from .. import gate
+from ..authoring import stable_header_copy
 from ..errors import EXIT_REFUSED, Gx3Error
 from ..validators import MIT_NS, PLCOPEN_NS
 
@@ -121,7 +122,7 @@ def comments_import_payload(text, comments):
     header = original.find("{%s}fileHeader" % PLCOPEN_NS)
     content = original.find("{%s}contentHeader" % PLCOPEN_NS)
     if header is not None:
-        root.append(header)
+        root.append(stable_header_copy(header, content))
     if content is not None:
         root.append(content)
     types = ET.SubElement(root, "{%s}types" % PLCOPEN_NS)

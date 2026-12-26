@@ -1,0 +1,65 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T154658Z-b17d19",
+  "ts": "2026-12-26T22:46:58+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\copy.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226t224606\\copy.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {},
+  "after": {},
+  "payload": {},
+  "checks": [
+    {
+      "name": "token_replayed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "token",
+      "level": "C1",
+      "decision": "rejected",
+      "rc": 0,
+      "ok": false,
+      "error": "TOKEN_REPLAYED"
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "rejected",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": "TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED token cannot be reused",
+  "duration_s": 0.392
+}

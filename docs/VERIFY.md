@@ -10,11 +10,11 @@ support for every capability: the authoritative status is
 [CAPABILITIES.md](CAPABILITIES.md) / `registry/capabilities.json`, checked by
 `gxw3ctl caps --check`.
 
-Receipt inventory at write time: **147** files under
+Receipt inventory at write time: **162** files under
 `docs/experiments/receipts/` — daemon 2 (contention pre-fix writers),
 E0 2 (incl. t45 logs save), E1 3, E2 11, E2b 7, E2c 61, E4a 3, E5 15, KILL 2,
 M1 4, MCP 1, P0C 5, FAIRNESS 4 (new U-16 writers), G36 4, P0D 4, recover 1,
-SESSION 2, SIM 7, SIMRECT 8, U12B 1.  (`E4b` produces
+SESSION 2, SIM 7, SIMRECT 8, U12B 1, U15 2, POSTSAVE 1, FAIRNESS24 4, TOKEN 3, G21 3, MCPDSH 2.  (`E4b` produces
 no receipt — it edits the archive offline; `doctor` is an envelope in
 `data/DOCTOR-live.json`, not a receipt.)  The 11 new copies are t45 evidence:
 `E0-logs-save-20261226T175038.json`, `SIMRECT-*-20261226T175434.json` (8),
@@ -23,7 +23,8 @@ no receipt — it edits the archive offline; `doctor` is an envelope in
 record (formerly mislabelled `M1-preview-…`, renamed without touching its
 contents); the preview record lives in `data/M1-acceptance-results.json`.
 Post-fix runs (t16/t28/t34) keep their receipts inside their
-`tests/work/.../<stamp>/` run dirs (t45's were copied, see rows below).
+`tests/work/.../<stamp>/` run dirs (t45/t53 copies are listed in the rows below).
+t53 added 15 receipts (U15 2, POSTSAVE 1, FAIRNESS24 4, TOKEN 3, G21 3, MCPDSH 2).
 
 ## 1. Live run history
 
@@ -65,6 +66,14 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
 | **U-16 truly stuck host (M2)** | 22:16:12 (`20261226T221612`) | 1.130.0.1 / FX5U (hidden host, daemon-owned) | sample copy `3b6698f5…b262`; script `tools/live_session_stuck_host.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY`; host suspended via `NtSuspendProcess` (NTSTATUS 0) | **ok=true, 24/24 checks**. Host pid 18344, GX child `GXW3.exe` 27744; `info` with 0.5 s per-call timeout → `HOST_TIMEOUT` exit 124 / `outcome_unknown` / `leave_state {modified:unknown, compiled:unknown}` / `call_id c-33bcab4666`, elapsed 0.639 s; while stuck `ping` 10/10 pong (max 30.4 ms) + `list` 2/2 (max 1.9 ms), inflight showed running then `timed_out: true`; session `unknown`, `host_pid null`, `recovered_after_timeout {method:info, error:HostError}`; old host + GX child gone, close released lock, fresh host pid 2932 reopened and `info` ok; `daemon_after null`, `locks_after []`, copy + sample sha unchanged. | [data/STUCK-HOST-live-results.json](experiments/data/STUCK-HOST-live-results.json) ← `tests/work/live_stuck_host/20261226T221612/results.json`; doc [experiments/U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md); failed first attempt `20261226T221509` (only `ping_while_stuck_answered` false: daemon.json read race, fixed by `read_daemon()` retry) kept as an attempt, not evidence |
 | **U-16 FIFO queue fairness + writer hammering (M2)** | 22:18:45 (`20261226T221845`) | 1.130.0.1 / FX5U (hidden host, daemon-owned) | sample copy `3b6698f5…b262`; script `tools/live_daemon_fairness.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY` | **ok=true, 21/21 checks**. Host pid 30524, GX child 13692. FIFO phase: one `save` writer committed (13.101 s, receipt run `20261226T151852Z-33378c`) + six `info` readers queued behind it (`queued_max 6`, phases `queued ×6 + running`), arrival = exec_order **1..7** (`fifo.ok`), all ok, row `open` after. Writer hammering: three `save` calls started one after another, arrival = exec_order **8, 9, 10**, durations **11.756 / 23.194 / 34.928 s**, all `committed` with distinct run_ids `20261226T151906Z-ebd7cc`, `20261226T151917Z-7ed69d`, `20261226T151929Z-128204`, cold reopen `ok/equal`; 580 pings all pong (max 139.5 ms), queue visible (1 running + 2 queued) then empty; host/GX gone, `daemon_after null`, `locks_after []`, source sha unchanged (copy sha `026fbbc7…821f3e`). | [data/FAIRNESS-live-results.json](experiments/data/FAIRNESS-live-results.json) ← `tests/work/live_daemon_fairness/20261226T221845/results.json`; receipts `receipts/FAIRNESS-fifo-writer-20261226T221845.json`, `FAIRNESS-writer0/1/2-20261226T221845.json`; doc [experiments/U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md); failed first attempt `20261226T221737` (only driver check `writers_cold_reopen_ok` false: read `equal` instead of `diff:"equal"`; receipts were valid) kept as an attempt, not evidence |
 
+| **U-15 reader LabelData + LDDB live (t53)** | 22:40:02 (`20261226T224002`) | 1.130.0.1 / FX5U (hidden host, ui=2) | sample copy `3b6698f5…b262`; script `tools/live_u15_reader.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY` | **ok=true, 26/26 checks.** Read-only sample: live `read_ladder` 62 rows = 23 rungs; reader `LadderBlocks` 23, `MIL` 23, data `V1:`. Then preview→token→apply added ST FB `FB_Lab` (`LampIn` BOOL VAR_INPUT, `LampOut` BOOL VAR_OUTPUT, `CounterVal` INT VAR): preview file unchanged, apply committed, cold reopen equal, export diff equal. Live export has the same names/classes/types; `LabelData.db` LabelType **5126** mapped column 1 class, 2 name, 3 data-type id (BOOL rows share 1; INT row 4); reader now returns `label_type_id`/`mapped`. Copy `3b6698f5…` → `37c411a9…`; sample unchanged. | [data/U15-READER-live-results.json](experiments/data/U15-READER-live-results.json) ← `tests/work/live_u15/20261226T224002/results.json`; `receipts/U15-add-st-20261226T224002.json`, `U15-preview-20261226T224002.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **U-16 daemon whitelist / lock leak / host-tree death (t53)** | 22:42:41 (`20261226T224241`) | 1.130.0.1 / FX5U (daemon-owned hidden host; visible owner ui=0 for attach) | sample copies `3b6698f5…b262`; script `tools/live_session_lifecycle.py` via `gx3ctl.ps1` | **ok=true, 29/29 checks.** Raw daemon `call method=close` → `INVALID_INPUT` exit 2, row open, lock kept, `info` ok, file unchanged. Host-tree death (host 9840 + GX 18940): `info` → `OUTCOME_UNKNOWN` exit 1, row `unknown`, host_pid null in row/ping, lock kept, children gone; close released lock; fresh open made a new host and `info` ok. `GX3_ATTACH=1` daemon + visible owner project: non-readonly open attached readonly with row `mode=readonly`, `readonly=true`, **`lock_acquired=true`**, lock file present, `info` ok; close **released** the lock. | [data/SESSION-LIFECYCLE-live-results.json](experiments/data/SESSION-LIFECYCLE-live-results.json); no receipts; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **U-16 post-save host-read death (t53)** | 22:44:00 (`20261226T224400`) | 1.130.0.1 / FX5U (hidden host; real GX save) | sample copy `3b6698f5…b262`; script `tools/live_post_save_death.py` via `gx3ctl.ps1` | **ok=true, 18/18 checks.** Real save response observed, then host 26724 + GX child 13688 killed; next export read failed. `OUTCOME_UNKNOWN` exit 1 stage `export_after` (not bare `HostError`), one save attempt, no retry, receipt `outcome_unknown` run `20261226T154406Z-41b020`; copy `3b6698f5…` → `3272fed0…`, fresh host reopened `ProgPou`/flags ok; pids gone, no daemon/locks, source unchanged. | [data/POST-SAVE-DEATH-live-results.json](experiments/data/POST-SAVE-DEATH-live-results.json); `receipts/POSTSAVE-death-20261226T224400.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **G32 token retry-to-APPLIED live (t53)** | 22:46:06 (`20261226T224606`) | 1.130.0.1 / FX5U (hidden host; real GX import) | sample copy `3b6698f5…b262`; script `tools/live_token_retry.py` via `gx3ctl.ps1` | **ok=true, 24/24 checks.** Preview fixed `apply_xml` payload; token apply + host kill during `import_xml` (host 30020 + GX 24532) → `OUTCOME_UNKNOWN` exit 1 stage `import`, `outcome_unknown_receipt.json` (no `receipt.json`), token consumed / not applied, file unchanged. Same token + payload on fresh host → `committed` run `20261226T154631Z-835b2f`, cold reopen equal, `FB_Retry` present, preview artifacts byte-identical, copy `feca0ec6…`. Replay after APPLIED → `TOKEN_REPLAYED` exit 2, file unchanged. | [data/TOKEN-RETRY-live-results.json](experiments/data/TOKEN-RETRY-live-results.json); `receipts/TOKEN-unknown-20261226T224606.json`, `TOKEN-retry-committed-20261226T224606.json`, `TOKEN-replay-refused-20261226T224606.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **G21 foreign simulator + already start (t53)** | 22:50:42 (`20261226T225042`) | 1.130.0.1 / FX5U / GX Simulator3 (visible owner ui=0; hidden attach ui=2) | sample copy `3b6698f5…b262`; script `tools/live_g21_foreign_sim.py` via `gx3ctl.ps1` | **ok=true, 17/17 checks.** Visible owner A (host 14856/GX 8828) started its simulator; owner second `sim_start` `already=true` with the requested run's receipt. B attached read-only to A's GUI project (host 22836, `attached=true`, `is_simulating=true`): `sim_start` refused `READONLY_PROJECT` exit 2 before host; `write_devices` refused **`SIMULATOR_FOREIGN`** exit 2 before host; A still simulating. Raw host second `sim_start` → **hr=1 rc=0x1015**, maps `GX_ALREADY_SIMULATING` (both 0x1015/0x1026 accepted; 0x1026 not reproduced live on 1.130). A `sim_stop` committed, window gone, sample unchanged. | [data/G21-FOREIGN-SIM-live-results.json](experiments/data/G21-FOREIGN-SIM-live-results.json); `receipts/G21-sim-start-20261226T225042.json`, `G21-sim-start-again-20261226T225042.json`, `G21-sim-stop-20261226T225042.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **G24 DSH-bundled MCP-client smoke (t53)** | 22:54:26 (`20261226T225426`) | 1.130.0.1 / FX5U (daemon-owned hidden host) | DSH Electron Node v24.18.1 / Electron 44.0.0, DSH `app.asar` `@modelcontextprotocol/client`; script `tools/live_mcp_dsh_client.py` + `.mjs` via `gx3ctl.ps1` | **ok=true, 23/23 checks.** 24 MCP tools; `ping`, `sessions_list`, `project_info`, `read_ladder` (62 rows) ok; `save` preview `preview_required` run `20261226T155435Z-331c39`; verify-only `verify_only=true` token unburned; apply `committed` run `20261226T155435Z-75db50` cold reopen equal; `project_info` after save ok; replay `isError TOKEN_REPLAYED`; token redacted in results. Session `s-89103196854a`, host 27188, daemon 4196; clean stop, source unchanged. | [data/MCP-DSH-CLIENT-live-results.json](experiments/data/MCP-DSH-CLIENT-live-results.json); `receipts/MCPDSH-save-final-20261226T225426.json`, `MCPDSH-save-preview-20261226T225426.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+| **U-16 24-reader fairness (t53)** | 22:53:00 (`20261226T225300`) | 1.130.0.1 / FX5U (daemon-owned hidden host) | sample copy; `tools/live_daemon_fairness.py` via `gx3ctl.ps1`, `GX3_FAIR_READERS=24`, `GX3_FAIR_WRITERS=3` | **ok=true, 21/21 checks.** One committed save + 24 queued `info`: `queued_max=24`; arrival = exec_order **1..25**; all ok; readers 13.4–15.6 s; row open. Three queued saves: exec_order **26,27,28**, all committed, distinct receipts, cold reopen ok/equal; 612 pings all pong (max 133.9 ms); clean stop. | [data/FAIRNESS24-live-results.json](experiments/data/FAIRNESS24-live-results.json); `receipts/FAIRNESS24-fifo-writer-20261226T225300.json`, `FAIRNESS24-writer0/1/2-20261226T225300.json`; doc [M1M2-CLOSURE](experiments/M1M2-CLOSURE.md) |
+
 ### 1.1 Baseline / incident runs (not evidence for a capability)
 
 - **Daemon contention pre-fix baseline** `20261226T164350` — see the table row;
@@ -98,20 +107,41 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
   host (defect D2, fixed in t21); the audit disclosure is in
   [ACCEPTANCE-AUDIT-ROUND5.md](experiments/ACCEPTANCE-AUDIT-ROUND5.md) §0.
 
+### 1.1b t53 failed/corrected attempts (not evidence)
+
+- **U-15** `20261226T223717`: token refused `TOKEN_INVALID` because the generated payload
+  carried a fresh GX `creationDateTime` (fixed by normalising generated headers).
+- **Token retry** `20261226T224443`: only `retry_preview_files_unchanged` false because the
+  successful apply rewrote preview `export_before.xml` with a new timestamp (fixed: token
+  applies preserve preview artifacts).
+- **Post-save** `20261226T224333`: only `no_retry_after` false (driver counted the pipeline's
+  post-failure `flags`/`close`); fixed the driver check.
+- **Lifecycle** `20261226T224111`: host-only kill left the inherited socket open until the 20 s
+  call timeout (`HOST_TIMEOUT` 124); `visible_cleanup` was a `_pid_alive` false positive on a
+  terminated PID.  Driver now kills the host tree and uses `GetExitCodeProcess == STILL_ACTIVE`;
+  the host-only nuance is disclosed in `M1M2-CLOSURE.md`.
+- **G21** `20261226T224722`: a second copy started a second simulator (simulators are per
+  project); the test now attaches B to A's own project.  Also found 0x1015 and stale
+  `_last_receipt`.
+- **MCP DSH** `20261226T225154`: harness used `os.path.isdir(app.asar)` (asar is a file to
+  Python; Electron Node views it as a directory) — fixed to `os.path.exists`.
+  `20261226T225200` passed but stored the live token; redacted and `20261226T225426` is evidence.
+
 ### 1.2 Live items still open
 
-- **Truly stuck host** — no timeout has been driven against a host that never
-  returns; all live timeouts were tiny timeouts on ops that completed late
-  (round 4 daemon run, t28 contention, t34 MCP run).
-- **High-contention queue fairness** — 2 concurrent writers serialised
-  (t28), 6 concurrent readers (round 4); no writer-hammering benchmark.
+- **Truly stuck host** — **closed** (t52, `20261226T221612`, 24/24; see
+  [U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md)).
+- **High-contention queue fairness** — **closed**: t52 FIFO + 3 writers
+  (`20261226T221845`, 21/21) and t53 24-reader benchmark (`20261226T225300`,
+  21/21; `data/FAIRNESS24-live-results.json`).
 - **Visible-GUI coexistence** — **closed** (E0d, live `20261226T214941`, G1)
   and the E0b/E0d decisions recorded in `registry/decisions.json` +
   `gxw3ctl/policy.py` (G2); see the E0d row above and
   `tests/test_e0_decisions.py` (7 tests).  The live kill mid-import/mid-save
   (G3) and the window-rect invariance measurement (G22) are covered by t45 rows
-  above; the foreign pre-existing simulator and host `0x1026` stay unexercised
-  (G21 residual).
+  above; G21 is closed (t53): foreign simulator refusal and already-start live
+  `20261226T225042`; raw second `StartSimulator` returned 0x1015 on 1.130
+  (0x1026 alias accepted/unit-tested).
 - **U-19 / M3 conditional** — `PRM_CPU_MISMATCH` actual CPU mismatch, non-empty
   existing caller body, EN/ENO or non-primitive FUN returns, DINT/REAL pins,
   FB `VAR_IN_OUT`, global FB instances, other CPUs, positional/compact ST call
@@ -143,10 +173,9 @@ file carries a `self-review` reviewer string.
 | `two_stage_fb` | L4 | `20261226T085957Z-34a928` | `receipts/E2b-call-20261226T155835.json` | 1.130.0.1 / FX5U / project_file | 2026-12-26T16:00:10+07:00 |
 
 Each evidence file records `reviewer` (self-review variants such as
-`self-review: receipt+cold_reopen` / `+sim`) and `outcome=committed`.  The
-E2c receipts, the session/MCP receipts, the contention run, the MCP-timeout
-run and the U-12b sweep receipt are **run evidence**, not promoted
-capabilities (no registry row was changed by them).
+`self-review: receipt+cold_reopen` / `+sim`) and `outcome=committed`.  The E2c receipts, the session/MCP receipts, the contention run, the MCP-timeout
+run, the U-12b sweep receipt and the t53 runs (U-15/U-16/G21/G24/G32) are
+**run evidence**, not promoted capabilities (no registry row was changed by them).
 
 ## 3. How to append a future run
 
@@ -156,7 +185,7 @@ capabilities (no registry row was changed by them).
 2. Copy the raw JSON to `docs/experiments/data/<NAME>-results.json` and every
    committed/refused receipt to `docs/experiments/receipts/<name>-<stamp>.json`
    (receipt names are copy-verbatim; do not edit a receipt).  The current
-   inventory is 130 receipts — recount if you add.
+   inventory is **162** receipts — recount if you add (t53 added 15).
 3. Add/update the experiment doc under `docs/experiments/` with the question,
    per-case table and limits.
 4. Add one row to the table in §1 with: date/time + stamp, engine/CPU, target

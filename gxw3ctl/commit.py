@@ -424,12 +424,28 @@ def _write_before_export(pipe, before_text):
     """Write export_before.xml once the call is cleared to proceed.
 
     A token-bearing call is an apply: the preview's export_before.xml is the
-    preview's artifact, so the apply's copy is written only after the token
-    binding is verified (R5); preview calls write it in the preflight itself.
+    preview's artifact and must stay byte-identical (R5).  A real GX export
+    embeds a fresh creationDateTime on every call, so rewriting the artifact on
+    the apply would silently change the preview's bytes even though the token
+    binding holds; the apply reuses the preview artifact instead.
     """
     if before_text is not None and "export_before" not in pipe.artifacts:
+        existing = os.path.join(pipe.run_dir, "export_before.xml")
+        if getattr(pipe, "apply_with_token", False) and os.path.isfile(existing):
+            pipe.artifacts["export_before"] = existing
+            return existing
         return pipe.save_export("export_before.xml", before_text)
     return pipe.artifacts.get("export_before")
+
+
+def _write_or_preserve_payload(pipe, payload_bytes, payload_kind):
+    """Write payload.xml/bin, preserving a token apply's preview artifact."""
+    name = "payload.xml" if payload_kind == "xml" else "payload.bin"
+    existing = os.path.join(pipe.run_dir, name)
+    if getattr(pipe, "apply_with_token", False) and os.path.isfile(existing):
+        pipe.artifacts["payload"] = existing
+        return existing
+    return pipe.write_payload(payload_bytes, kind=payload_kind, name=name)
 
 
 def _run_receipt_path(run_dir_path):
@@ -1161,11 +1177,9 @@ def run_xml_change(project, op, *, payload_bytes=None, payload_path=None,
     # 6) cleared to proceed: write the run-dir artifacts the preview also owns
     # (byte-identical by the token binding: payload hash and state hash match),
     # then consume the token and mutate
-    pipe.save_export("export_before.xml", before_text)
+    _write_before_export(pipe, before_text)
     if payload_bytes is not None:
-        pipe.write_payload(payload_bytes, kind=payload_kind,
-                           name="payload.xml" if payload_kind == "xml"
-                           else "payload.bin")
+        _write_or_preserve_payload(pipe, payload_bytes, payload_kind)
     if token is not None:
         state.consume_token(pipe.run_dir)
         pipe.extra_receipt["token"] = {"run_id": pipe.run_id,

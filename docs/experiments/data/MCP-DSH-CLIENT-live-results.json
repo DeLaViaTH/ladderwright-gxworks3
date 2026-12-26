@@ -1,0 +1,1784 @@
+{
+  "ts": "2026-12-26T22:54:26+07:00",
+  "script": "live_mcp_dsh_client.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U via DSH-bundled MCP client",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 4196,
+      "port": 13277,
+      "recovered": {
+        "stale_daemon": null,
+        "stale_locks": [],
+        "orphan_sessions": []
+      }
+    },
+    "open": {
+      "session_id": "s-89103196854a",
+      "host_pid": 27188,
+      "gx_children": [
+        3748
+      ],
+      "mode": "copy"
+    },
+    "node": {
+      "exit_code": 0,
+      "elapsed_s": 14.78,
+      "stdout": "{\"out\":\"D:\\\\Deepseek\\\\ladderwright\\\\tests\\\\work\\\\live_mcp_dsh_client\\\\20261226T225426\\\\node_result.json\",\"ok\":true,\"tool_count\":24}\n",
+      "stderr": "",
+      "out": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\node_result.json",
+      "out_exists": true
+    },
+    "mcp": {
+      "tool_count": 24,
+      "tools": [
+        "project_info",
+        "export_xml",
+        "read_ladder",
+        "read_st",
+        "apply_xml",
+        "write_st",
+        "write_ladder",
+        "add_st_pou",
+        "add_ladder_pou",
+        "apply_model",
+        "comments_apply",
+        "save",
+        "read_devices",
+        "write_devices",
+        "sim_start",
+        "sim_stop",
+        "plc_run",
+        "plc_stop",
+        "plc_reset",
+        "download",
+        "sessions_list",
+        "project_open",
+        "project_close",
+        "ping"
+      ],
+      "client": "DSH bundled @modelcontextprotocol/client (dsh-mcp-client dependency)",
+      "node": "v24.18.1",
+      "electron": "44.0.0"
+    },
+    "save": {
+      "preview": {
+        "outcome": "preview",
+        "preview_required": true,
+        "run_id": "20261226T155435Z-331c39",
+        "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\preview_receipt.json"
+      },
+      "preview_token_present": true,
+      "verify_only": {
+        "outcome": "preview",
+        "run_id": "20261226T155435Z-251930",
+        "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\verify_receipt.json",
+        "checks": [
+          {
+            "name": "preflight_ok",
+            "want": true,
+            "got": true,
+            "ok": true,
+            "gating": true
+          },
+          {
+            "name": "file_unchanged",
+            "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "ok": true,
+            "gating": true
+          },
+          {
+            "name": "flags_unchanged",
+            "want": {
+              "compiled": true,
+              "modified": false
+            },
+            "got": {
+              "compiled": true,
+              "modified": false
+            },
+            "ok": true,
+            "gating": true
+          }
+        ],
+        "steps": [
+          {
+            "name": "preflight",
+            "level": "C1",
+            "decision": "allowed",
+            "rc": 0,
+            "ok": true
+          },
+          {
+            "name": "dry_run",
+            "level": "C1",
+            "decision": "allowed",
+            "rc": 0,
+            "ok": true
+          }
+        ],
+        "warnings": [],
+        "preview": {
+          "run_id": "20261226T155435Z-251930",
+          "op": "save",
+          "target_canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+          "before_file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "payload_sha256": null,
+          "changes_summary": {},
+          "validations": {
+            "ok": true,
+            "counts": {
+              "error": 0,
+              "warning": 0,
+              "info": 0
+            }
+          },
+          "created_at": "2026-12-26T22:54:35+07:00",
+          "no_change": false,
+          "dry_run": true
+        },
+        "diff_summary": {},
+        "receipt_data": {
+          "schema": "gxw3.receipt/2",
+          "run_id": "20261226T155435Z-251930",
+          "ts": "2026-12-26T22:54:35+07:00",
+          "tool": {
+            "gxw3ctl": "0.2.0",
+            "hash_algo": "gxw3.file/1",
+            "protocol": 1,
+            "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+          },
+          "op": "save",
+          "level": "C1",
+          "target": {
+            "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+            "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+            "mode": "copy",
+            "kind": "project",
+            "target_kind": "project_file",
+            "attached": false,
+            "readonly": false
+          },
+          "before": {
+            "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "flags": {
+              "compiled": true,
+              "modified": false
+            },
+            "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+          },
+          "after": {},
+          "payload": {},
+          "checks": [
+            {
+              "name": "preflight_ok",
+              "want": true,
+              "got": true,
+              "ok": true,
+              "gating": true
+            },
+            {
+              "name": "file_unchanged",
+              "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "ok": true,
+              "gating": true
+            },
+            {
+              "name": "flags_unchanged",
+              "want": {
+                "compiled": true,
+                "modified": false
+              },
+              "got": {
+                "compiled": true,
+                "modified": false
+              },
+              "ok": true,
+              "gating": true
+            }
+          ],
+          "validations": {
+            "ok": true,
+            "counts": {
+              "error": 0,
+              "warning": 0,
+              "info": 0
+            }
+          },
+          "diff_summary": {},
+          "steps": [
+            {
+              "name": "preflight",
+              "level": "C1",
+              "decision": "allowed",
+              "rc": 0,
+              "ok": true
+            },
+            {
+              "name": "dry_run",
+              "level": "C1",
+              "decision": "allowed",
+              "rc": 0,
+              "ok": true
+            }
+          ],
+          "cold_reopen": null,
+          "offline_verify": null,
+          "backup": {
+            "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\rolling\\project.20261226T155435672849Z.3b6698f5.gx3",
+            "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "size": 506403,
+            "lkg": false,
+            "kind": "rolling"
+          },
+          "artifacts": {},
+          "approval": "not_applicable",
+          "outcome": "preview",
+          "leave_state": {
+            "modified": false,
+            "compiled": true
+          },
+          "recover_note": null,
+          "duration_s": 0.15,
+          "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\verify_receipt.json"
+        },
+        "token": null,
+        "verify_only": true,
+        "receipts": []
+      },
+      "token_after_verify": {
+        "consumed_at": null,
+        "applied_at": null
+      },
+      "apply": {
+        "outcome": "committed",
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\receipt.json",
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "33ad136545c0dfb259e23ee3b11529016bb644964d0cec64d4b1bdbebbe450db",
+          "diff": "equal",
+          "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        }
+      },
+      "token_after_apply": {
+        "consumed_at": 1798300476.0754745,
+        "applied_at": 1798300487.9299607
+      },
+      "replay": {
+        "ok": false,
+        "error": {
+          "code": "TOKEN_REPLAYED",
+          "message": "TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED token cannot be reused",
+          "details": {}
+        }
+      },
+      "final_receipt_copied": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\receipt-final.json",
+      "final_receipt_outcome": "committed",
+      "final_receipt_problems": [],
+      "final_receipt_cold_reopen": {
+        "ok": true,
+        "export_sha256": "33ad136545c0dfb259e23ee3b11529016bb644964d0cec64d4b1bdbebbe450db",
+        "diff": "equal",
+        "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        },
+        "errors": []
+      }
+    },
+    "reads": {
+      "ping": {
+        "pong": true,
+        "pid": 4196,
+        "sessions": 1,
+        "host_pid": 27188,
+        "idle_timeout": 300,
+        "inflight": []
+      },
+      "sessions": {
+        "sessions": [
+          {
+            "session_id": "s-89103196854a",
+            "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+            "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+            "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "mode": "copy",
+            "owner": {
+              "host_pid": 27188,
+              "daemon_pid": 4196,
+              "created_by": "gx3d"
+            },
+            "host_pid": 27188,
+            "target": "project",
+            "target_binding": {
+              "mode": "project",
+              "path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+              "real_plc": false
+            },
+            "started_at": "2026-12-26T22:54:33+07:00",
+            "state": "open",
+            "readonly": false,
+            "lock_acquired": true
+          }
+        ],
+        "host_pid": 27188
+      },
+      "project_info": {
+        "ok": true,
+        "data": {
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "pous": [
+            "ProgPou"
+          ],
+          "global_labels": [
+            "Global"
+          ],
+          "sdts": []
+        }
+      },
+      "read_ladder_keys": [
+        "value"
+      ],
+      "project_info_after": {
+        "ok": true,
+        "data": {
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "pous": [
+            "ProgPou"
+          ],
+          "global_labels": [
+            "Global"
+          ],
+          "sdts": []
+        }
+      }
+    },
+    "close_all": {
+      "closed": [
+        "s-89103196854a"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 4196
+    }
+  },
+  "checks": {
+    "node_exit0": true,
+    "node_ok": true,
+    "dsh_bundled_client": true,
+    "tool_count_24": true,
+    "tools_include_core": true,
+    "ping_ok": true,
+    "sessions_list_ok": true,
+    "project_info_ok": true,
+    "read_ladder_ok": true,
+    "preview_required": true,
+    "verify_only": true,
+    "token_unburned_after_verify": true,
+    "save_apply_committed": true,
+    "token_applied": true,
+    "receipt_valid": true,
+    "project_info_after_ok": true,
+    "replay_token_replayed": true,
+    "copy_changed": true,
+    "source_unchanged": true,
+    "daemon_stopped": true,
+    "no_locks_left": true,
+    "host_stopped": true,
+    "gx_stopped": true
+  },
+  "copy": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "node": {
+    "client": "DSH bundled @modelcontextprotocol/client (dsh-mcp-client dependency)",
+    "node": "v24.18.1",
+    "electron": "44.0.0",
+    "server": {
+      "command": "D:\\Deepseek\\gxw3-control\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "gxw3ctl",
+        "mcp"
+      ],
+      "cwd": "D:\\Deepseek\\ladderwright"
+    },
+    "calls": {
+      "ping": {
+        "isError": false,
+        "payload": {
+          "pong": true,
+          "pid": 4196,
+          "sessions": 1,
+          "host_pid": 27188,
+          "idle_timeout": 300,
+          "inflight": []
+        }
+      },
+      "sessions_list": {
+        "isError": false,
+        "payload": {
+          "sessions": [
+            {
+              "session_id": "s-89103196854a",
+              "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+              "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+              "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "mode": "copy",
+              "owner": {
+                "host_pid": 27188,
+                "daemon_pid": 4196,
+                "created_by": "gx3d"
+              },
+              "host_pid": 27188,
+              "target": "project",
+              "target_binding": {
+                "mode": "project",
+                "path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+                "real_plc": false
+              },
+              "started_at": "2026-12-26T22:54:33+07:00",
+              "state": "open",
+              "readonly": false,
+              "lock_acquired": true
+            }
+          ],
+          "host_pid": 27188
+        }
+      },
+      "project_info": {
+        "isError": false,
+        "payload": {
+          "ok": true,
+          "data": {
+            "plc_type": {
+              "name": "FX5U",
+              "series": 11,
+              "type": 528
+            },
+            "flags": {
+              "compiled": true,
+              "modified": false
+            },
+            "pous": [
+              "ProgPou"
+            ],
+            "global_labels": [
+              "Global"
+            ],
+            "sdts": []
+          }
+        }
+      },
+      "read_ladder": {
+        "isError": false,
+        "payload": {
+          "ok": true,
+          "data": {
+            "value": [
+              {
+                "step": 0,
+                "content": "LD X1"
+              },
+              {
+                "step": 2,
+                "content": "OUT Y3"
+              },
+              {
+                "step": 4,
+                "content": "LD M1"
+              },
+              {
+                "step": 6,
+                "content": "MPS"
+              },
+              {
+                "step": 7,
+                "content": "ANI T2"
+              },
+              {
+                "step": 9,
+                "content": "OUT Y5"
+              },
+              {
+                "step": 11,
+                "content": "MRD"
+              },
+              {
+                "step": 12,
+                "content": "LD T1"
+              },
+              {
+                "step": 14,
+                "content": "ANI T2"
+              },
+              {
+                "step": 16,
+                "content": "LD T13"
+              },
+              {
+                "step": 18,
+                "content": "ANI T14"
+              },
+              {
+                "step": 20,
+                "content": "ORB"
+              },
+              {
+                "step": 21,
+                "content": "ANB"
+              },
+              {
+                "step": 22,
+                "content": "OUT Y12"
+              },
+              {
+                "step": 24,
+                "content": "MPP"
+              },
+              {
+                "step": 25,
+                "content": "OUT T1 K20"
+              },
+              {
+                "step": 30,
+                "content": "LD T1"
+              },
+              {
+                "step": 32,
+                "content": "OUT T2 K20"
+              },
+              {
+                "step": 37,
+                "content": "LD T2"
+              },
+              {
+                "step": 39,
+                "content": "OUT T3 K10"
+              },
+              {
+                "step": 44,
+                "content": "LD T3"
+              },
+              {
+                "step": 46,
+                "content": "OUT T4 K50"
+              },
+              {
+                "step": 51,
+                "content": "LD T4"
+              },
+              {
+                "step": 53,
+                "content": "OUT T5 K20"
+              },
+              {
+                "step": 58,
+                "content": "LD T5"
+              },
+              {
+                "step": 60,
+                "content": "OUT T6 K70"
+              },
+              {
+                "step": 65,
+                "content": "LD T6"
+              },
+              {
+                "step": 67,
+                "content": "OUT T7 K30"
+              },
+              {
+                "step": 72,
+                "content": "LD T7"
+              },
+              {
+                "step": 74,
+                "content": "OUT T8 K20"
+              },
+              {
+                "step": 79,
+                "content": "LD T8"
+              },
+              {
+                "step": 81,
+                "content": "OUT T9 K15"
+              },
+              {
+                "step": 86,
+                "content": "LD T9"
+              },
+              {
+                "step": 88,
+                "content": "OUT T10 K25"
+              },
+              {
+                "step": 93,
+                "content": "LD T10"
+              },
+              {
+                "step": 95,
+                "content": "OUT T11 K10"
+              },
+              {
+                "step": 100,
+                "content": "LD T11"
+              },
+              {
+                "step": 102,
+                "content": "OUT T12 K20"
+              },
+              {
+                "step": 107,
+                "content": "LD T12"
+              },
+              {
+                "step": 109,
+                "content": "OUT T13 K40"
+              },
+              {
+                "step": 114,
+                "content": "LD T13"
+              },
+              {
+                "step": 116,
+                "content": "OUT T14 K10"
+              },
+              {
+                "step": 121,
+                "content": "LD T14"
+              },
+              {
+                "step": 123,
+                "content": "OUT T15 K10"
+              },
+              {
+                "step": 128,
+                "content": "LD T3"
+              },
+              {
+                "step": 130,
+                "content": "ANI T4"
+              },
+              {
+                "step": 132,
+                "content": "OUT Y6"
+              },
+              {
+                "step": 134,
+                "content": "LD T5"
+              },
+              {
+                "step": 136,
+                "content": "ANI T6"
+              },
+              {
+                "step": 138,
+                "content": "OUT Y4"
+              },
+              {
+                "step": 140,
+                "content": "LD T7"
+              },
+              {
+                "step": 142,
+                "content": "ANI T8"
+              },
+              {
+                "step": 144,
+                "content": "OUT Y2"
+              },
+              {
+                "step": 146,
+                "content": "LD T9"
+              },
+              {
+                "step": 148,
+                "content": "ANI T10"
+              },
+              {
+                "step": 150,
+                "content": "OUT Y1"
+              },
+              {
+                "step": 152,
+                "content": "LD T11"
+              },
+              {
+                "step": 154,
+                "content": "ANI T12"
+              },
+              {
+                "step": 156,
+                "content": "OUT Y0"
+              },
+              {
+                "step": 158,
+                "content": "LD T15"
+              },
+              {
+                "step": 160,
+                "content": "RST M1"
+              },
+              {
+                "step": 162,
+                "content": "END"
+              }
+            ]
+          }
+        }
+      },
+      "save_preview": {
+        "isError": false,
+        "payload": {
+          "ok": true,
+          "data": {
+            "outcome": "preview",
+            "run_id": "20261226T155435Z-331c39",
+            "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+            "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\preview_receipt.json",
+            "checks": [
+              {
+                "name": "preflight_ok",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "file_unchanged",
+                "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "flags_unchanged",
+                "want": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "got": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "ok": true,
+                "gating": true
+              }
+            ],
+            "steps": [
+              {
+                "name": "preflight",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              },
+              {
+                "name": "dry_run",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              }
+            ],
+            "warnings": [],
+            "preview": {
+              "run_id": "20261226T155435Z-331c39",
+              "op": "save",
+              "target_canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+              "before_file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "flags": {
+                "compiled": true,
+                "modified": false
+              },
+              "payload_sha256": null,
+              "changes_summary": {},
+              "validations": {
+                "ok": true,
+                "counts": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                }
+              },
+              "created_at": "2026-12-26T22:54:35+07:00",
+              "no_change": false,
+              "dry_run": true
+            },
+            "diff_summary": {},
+            "receipt_data": {
+              "schema": "gxw3.receipt/2",
+              "run_id": "20261226T155435Z-331c39",
+              "ts": "2026-12-26T22:54:35+07:00",
+              "tool": {
+                "gxw3ctl": "0.2.0",
+                "hash_algo": "gxw3.file/1",
+                "protocol": 1,
+                "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+              },
+              "op": "save",
+              "level": "C1",
+              "target": {
+                "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+                "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+                "mode": "copy",
+                "kind": "project",
+                "target_kind": "project_file",
+                "attached": false,
+                "readonly": false
+              },
+              "before": {
+                "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "flags": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+              },
+              "after": {},
+              "payload": {},
+              "checks": [
+                {
+                  "name": "preflight_ok",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "file_unchanged",
+                  "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                  "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "flags_unchanged",
+                  "want": {
+                    "compiled": true,
+                    "modified": false
+                  },
+                  "got": {
+                    "compiled": true,
+                    "modified": false
+                  },
+                  "ok": true,
+                  "gating": true
+                }
+              ],
+              "validations": {
+                "ok": true,
+                "counts": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                }
+              },
+              "diff_summary": {},
+              "steps": [
+                {
+                  "name": "preflight",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                },
+                {
+                  "name": "dry_run",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                }
+              ],
+              "cold_reopen": null,
+              "offline_verify": null,
+              "backup": {
+                "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\rolling\\project.20261226T155435375584Z.3b6698f5.gx3",
+                "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "size": 506403,
+                "lkg": false,
+                "kind": "rolling"
+              },
+              "artifacts": {
+                "export_before": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\export_before.xml"
+              },
+              "approval": "not_applicable",
+              "outcome": "preview",
+              "leave_state": {
+                "modified": false,
+                "compiled": true
+              },
+              "recover_note": null,
+              "duration_s": 0.22,
+              "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\preview_receipt.json"
+            },
+            "token": "<preview token>",
+            "receipts": [],
+            "preview_required": true,
+            "next": {
+              "tool": "save",
+              "token": "<preview token>",
+              "run_id": "20261226T155435Z-331c39",
+              "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+              "note": "repeat the same call with token and run_dir to apply; the token is single-use, state-bound and expires"
+            }
+          }
+        }
+      },
+      "save_verify_only": {
+        "isError": true,
+        "payload": {
+          "ok": false,
+          "data": {
+            "outcome": "preview",
+            "run_id": "20261226T155435Z-251930",
+            "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+            "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\verify_receipt.json",
+            "checks": [
+              {
+                "name": "preflight_ok",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "file_unchanged",
+                "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "flags_unchanged",
+                "want": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "got": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "ok": true,
+                "gating": true
+              }
+            ],
+            "steps": [
+              {
+                "name": "preflight",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              },
+              {
+                "name": "dry_run",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              }
+            ],
+            "warnings": [],
+            "preview": {
+              "run_id": "20261226T155435Z-251930",
+              "op": "save",
+              "target_canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+              "before_file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "flags": {
+                "compiled": true,
+                "modified": false
+              },
+              "payload_sha256": null,
+              "changes_summary": {},
+              "validations": {
+                "ok": true,
+                "counts": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                }
+              },
+              "created_at": "2026-12-26T22:54:35+07:00",
+              "no_change": false,
+              "dry_run": true
+            },
+            "diff_summary": {},
+            "receipt_data": {
+              "schema": "gxw3.receipt/2",
+              "run_id": "20261226T155435Z-251930",
+              "ts": "2026-12-26T22:54:35+07:00",
+              "tool": {
+                "gxw3ctl": "0.2.0",
+                "hash_algo": "gxw3.file/1",
+                "protocol": 1,
+                "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+              },
+              "op": "save",
+              "level": "C1",
+              "target": {
+                "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+                "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+                "mode": "copy",
+                "kind": "project",
+                "target_kind": "project_file",
+                "attached": false,
+                "readonly": false
+              },
+              "before": {
+                "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "flags": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+              },
+              "after": {},
+              "payload": {},
+              "checks": [
+                {
+                  "name": "preflight_ok",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "file_unchanged",
+                  "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                  "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "flags_unchanged",
+                  "want": {
+                    "compiled": true,
+                    "modified": false
+                  },
+                  "got": {
+                    "compiled": true,
+                    "modified": false
+                  },
+                  "ok": true,
+                  "gating": true
+                }
+              ],
+              "validations": {
+                "ok": true,
+                "counts": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                }
+              },
+              "diff_summary": {},
+              "steps": [
+                {
+                  "name": "preflight",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                },
+                {
+                  "name": "dry_run",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                }
+              ],
+              "cold_reopen": null,
+              "offline_verify": null,
+              "backup": {
+                "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\rolling\\project.20261226T155435672849Z.3b6698f5.gx3",
+                "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "size": 506403,
+                "lkg": false,
+                "kind": "rolling"
+              },
+              "artifacts": {},
+              "approval": "not_applicable",
+              "outcome": "preview",
+              "leave_state": {
+                "modified": false,
+                "compiled": true
+              },
+              "recover_note": null,
+              "duration_s": 0.15,
+              "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\verify_receipt.json"
+            },
+            "token": null,
+            "verify_only": true,
+            "receipts": []
+          },
+          "error": {
+            "code": "NOT_COMMITTED",
+            "message": "two-step apply did not commit (outcome='preview')"
+          }
+        }
+      },
+      "save_apply": {
+        "isError": false,
+        "payload": {
+          "ok": true,
+          "data": {
+            "outcome": "committed",
+            "run_id": "20261226T155435Z-75db50",
+            "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39",
+            "checks": [
+              {
+                "name": "preflight_ok",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "saved_file_exists",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "cold_reopen",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              },
+              {
+                "name": "offline_fingerprint",
+                "want": true,
+                "got": true,
+                "ok": true,
+                "gating": true
+              }
+            ],
+            "steps": [
+              {
+                "name": "preflight",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              },
+              {
+                "name": "save",
+                "level": "C1",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              },
+              {
+                "name": "cold_reopen",
+                "level": "C0",
+                "decision": "allowed",
+                "rc": 0,
+                "ok": true
+              }
+            ],
+            "warnings": [],
+            "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\receipt.json",
+            "diff_summary": {
+              "equal": true,
+              "added": [],
+              "removed": [],
+              "changed": [],
+              "areas": {
+                "pous": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "comments": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "labels": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "sdts": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "tasks": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "settings": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                }
+              },
+              "changed_areas": []
+            },
+            "save": {},
+            "cold_reopen": {
+              "ok": true,
+              "export_sha256": "33ad136545c0dfb259e23ee3b11529016bb644964d0cec64d4b1bdbebbe450db",
+              "diff": "equal",
+              "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+              "diff_summary": {
+                "equal": true,
+                "added": [],
+                "removed": [],
+                "changed": [],
+                "areas": {
+                  "pous": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "comments": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "labels": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "sdts": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "tasks": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "settings": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  }
+                },
+                "changed_areas": []
+              },
+              "errors": []
+            },
+            "offline_verify": {
+              "level": "zip_config_progress_stdb",
+              "ok": true,
+              "sha256": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+              "fingerprint": {
+                "ok": true,
+                "level": "zip_config_progress_stdb",
+                "sha256": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+                "unit": "FX5U",
+                "unit_id": "528",
+                "title": "Coffe",
+                "progress_errors": 0,
+                "progress_warnings": 0,
+                "stdb_count": 0
+              }
+            },
+            "backup": {
+              "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\rolling\\project.20261226T155435930066Z.3b6698f5.gx3",
+              "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "size": 506403,
+              "lkg": true,
+              "kind": "rolling",
+              "lkg_path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\last_known_good\\project.20261226T155447898269Z.223a1ce0.gx3"
+            },
+            "receipt_data": {
+              "schema": "gxw3.receipt/2",
+              "run_id": "20261226T155435Z-75db50",
+              "ts": "2026-12-26T22:54:47+07:00",
+              "tool": {
+                "gxw3ctl": "0.2.0",
+                "hash_algo": "gxw3.file/1",
+                "protocol": 1,
+                "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+              },
+              "op": "save",
+              "level": "C1",
+              "target": {
+                "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226T225426\\project.gx3",
+                "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_mcp_dsh_client\\20261226t225426\\project.gx3",
+                "mode": "copy",
+                "kind": "project",
+                "target_kind": "project_file",
+                "attached": false,
+                "readonly": false
+              },
+              "before": {
+                "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "flags": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+              },
+              "after": {
+                "file_sha256": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+                "flags": {
+                  "compiled": true,
+                  "modified": false
+                },
+                "state_hash": "15192513112ee3be99981fe296016d77e03cc56a4dbbc832a62e0179abb6c040"
+              },
+              "payload": {},
+              "checks": [
+                {
+                  "name": "preflight_ok",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "saved_file_exists",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "cold_reopen",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                },
+                {
+                  "name": "offline_fingerprint",
+                  "want": true,
+                  "got": true,
+                  "ok": true,
+                  "gating": true
+                }
+              ],
+              "validations": {
+                "ok": true,
+                "counts": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                }
+              },
+              "diff_summary": {
+                "equal": true,
+                "added": [],
+                "removed": [],
+                "changed": [],
+                "areas": {
+                  "pous": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "comments": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "labels": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "sdts": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "tasks": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  },
+                  "settings": {
+                    "added": 0,
+                    "removed": 0,
+                    "changed": 0
+                  }
+                },
+                "changed_areas": []
+              },
+              "steps": [
+                {
+                  "name": "preflight",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                },
+                {
+                  "name": "save",
+                  "level": "C1",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                },
+                {
+                  "name": "cold_reopen",
+                  "level": "C0",
+                  "decision": "allowed",
+                  "rc": 0,
+                  "ok": true
+                }
+              ],
+              "cold_reopen": {
+                "ok": true,
+                "export_sha256": "33ad136545c0dfb259e23ee3b11529016bb644964d0cec64d4b1bdbebbe450db",
+                "diff": "equal",
+                "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+                "diff_summary": {
+                  "equal": true,
+                  "added": [],
+                  "removed": [],
+                  "changed": [],
+                  "areas": {
+                    "pous": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    "comments": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    "labels": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    "sdts": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    "tasks": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    "settings": {
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    }
+                  },
+                  "changed_areas": []
+                },
+                "errors": []
+              },
+              "offline_verify": {
+                "level": "zip_config_progress_stdb",
+                "ok": true,
+                "sha256": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+                "fingerprint": {
+                  "ok": true,
+                  "level": "zip_config_progress_stdb",
+                  "sha256": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+                  "unit": "FX5U",
+                  "unit_id": "528",
+                  "title": "Coffe",
+                  "progress_errors": 0,
+                  "progress_warnings": 0,
+                  "stdb_count": 0
+                }
+              },
+              "backup": {
+                "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\rolling\\project.20261226T155435930066Z.3b6698f5.gx3",
+                "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+                "size": 506403,
+                "lkg": true,
+                "kind": "rolling",
+                "lkg_path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\dabc633dc818\\last_known_good\\project.20261226T155447898269Z.223a1ce0.gx3"
+              },
+              "artifacts": {
+                "export_before": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\export_before.xml",
+                "export_after": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\export_after.xml"
+              },
+              "approval": "not_applicable",
+              "outcome": "committed",
+              "leave_state": {
+                "modified": false,
+                "compiled": true
+              },
+              "recover_note": null,
+              "duration_s": 11.985,
+              "token": {
+                "run_id": "20261226T155435Z-75db50",
+                "consumed": true,
+                "tool_kind": "save"
+              },
+              "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+              "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39\\receipt.json"
+            },
+            "receipts": []
+          }
+        }
+      },
+      "project_info_after": {
+        "isError": false,
+        "payload": {
+          "ok": true,
+          "data": {
+            "plc_type": {
+              "name": "FX5U",
+              "series": 11,
+              "type": 528
+            },
+            "flags": {
+              "compiled": true,
+              "modified": false
+            },
+            "pous": [
+              "ProgPou"
+            ],
+            "global_labels": [
+              "Global"
+            ],
+            "sdts": []
+          }
+        }
+      },
+      "save_replay": {
+        "isError": true,
+        "payload": {
+          "ok": false,
+          "error": {
+            "code": "TOKEN_REPLAYED",
+            "message": "TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED token cannot be reused",
+            "details": {}
+          }
+        }
+      }
+    },
+    "tools": [
+      "project_info",
+      "export_xml",
+      "read_ladder",
+      "read_st",
+      "apply_xml",
+      "write_st",
+      "write_ladder",
+      "add_st_pou",
+      "add_ladder_pou",
+      "apply_model",
+      "comments_apply",
+      "save",
+      "read_devices",
+      "write_devices",
+      "sim_start",
+      "sim_stop",
+      "plc_run",
+      "plc_stop",
+      "plc_reset",
+      "download",
+      "sessions_list",
+      "project_open",
+      "project_close",
+      "ping"
+    ],
+    "tool_count": 24,
+    "preview": {
+      "token": true,
+      "run_id": "20261226T155435Z-331c39",
+      "run_dir": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T155435Z-331c39"
+    },
+    "token_after_verify": {
+      "consumed_at": null,
+      "applied_at": null
+    },
+    "token_after_apply": {
+      "consumed_at": 1798300476.0754745,
+      "applied_at": 1798300487.9299607
+    },
+    "ok": true
+  },
+  "daemon_after": null,
+  "locks_after": [],
+  "host_alive_after": false,
+  "gx_alive_after": [],
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_after": "223a1ce061e64e68fe72385748458cd7e9a9331a14cb0de4e6f628b5b21ed439",
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "copy_changed",
+      "daemon_stopped",
+      "dsh_bundled_client",
+      "gx_stopped",
+      "host_stopped",
+      "no_locks_left",
+      "node_exit0",
+      "node_ok",
+      "ping_ok",
+      "preview_required",
+      "project_info_after_ok",
+      "project_info_ok",
+      "read_ladder_ok",
+      "receipt_valid",
+      "replay_token_replayed",
+      "save_apply_committed",
+      "sessions_list_ok",
+      "source_unchanged",
+      "token_applied",
+      "token_unburned_after_verify",
+      "tool_count_24",
+      "tools_include_core",
+      "verify_only"
+    ]
+  },
+  "finished": "2026-12-26T22:54:52+07:00"
+}

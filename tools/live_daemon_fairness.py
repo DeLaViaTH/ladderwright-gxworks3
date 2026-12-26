@@ -47,8 +47,8 @@ RUN = time.strftime("%Y%m%dT%H%M%S")
 WORK = os.path.join(ROOT, "tests", "work", "live_daemon_fairness", RUN)
 RESULTS = os.path.join(WORK, "results.json")
 SAMPLE = os.path.join(ROOT, "tests", "archive", "sample_FX5U.gx3")
-FIFO_READERS = 6
-WRITER_CALLS = 3
+FIFO_READERS = int(os.environ.get("GX3_FAIR_READERS", "6"))
+WRITER_CALLS = int(os.environ.get("GX3_FAIR_WRITERS", "3"))
 
 _k32 = None
 

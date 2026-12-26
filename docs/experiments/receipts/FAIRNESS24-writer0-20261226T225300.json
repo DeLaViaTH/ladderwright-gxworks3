@@ -1,0 +1,222 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T155323Z-80aea5",
+  "ts": "2026-12-26T22:53:35+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+  },
+  "op": "save",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\project.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226t225300\\project.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "6d22def715a590cd40dd967da245b81d5797a2544c6765d52c6894718536a8ff",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "8c7f3f62e8a48fc412879db5eaccc562274f76c83b4a46d32bc3df73415ab83b"
+  },
+  "after": {
+    "file_sha256": "ab33f2090245b7ae2bd6d8a5255f517ed5592991bbe1e58468142cca3232758d",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "c9d878785d81eb965d6b315a1f47d5986347eab0274215223a8a1bf98ba70f2c"
+  },
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": []
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "3b588f851abde5d9e03731a564af5033f0f6fe89c3a43efd71e94b83b19f75bd",
+    "diff": "equal",
+    "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_progress_stdb",
+    "ok": true,
+    "sha256": "ab33f2090245b7ae2bd6d8a5255f517ed5592991bbe1e58468142cca3232758d",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_progress_stdb",
+      "sha256": "ab33f2090245b7ae2bd6d8a5255f517ed5592991bbe1e58468142cca3232758d",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "Coffe",
+      "progress_errors": 0,
+      "progress_warnings": 0,
+      "stdb_count": 0
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\6becd8eca599\\rolling\\project.20261226T155323482114Z.6d22def7.gx3",
+    "sha256": "6d22def715a590cd40dd967da245b81d5797a2544c6765d52c6894718536a8ff",
+    "size": 528754,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\6becd8eca599\\last_known_good\\project.20261226T155335203365Z.ab33f209.gx3"
+  },
+  "artifacts": {
+    "export_before": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_0\\export_before.xml",
+    "export_after": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_0\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 11.754,
+  "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c"
+}

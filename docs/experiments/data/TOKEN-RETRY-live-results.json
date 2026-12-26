@@ -1,0 +1,256 @@
+{
+  "ts": "2026-12-26T22:46:06+07:00",
+  "script": "live_token_retry.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, ui=2; real GX import)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "steps": {
+    "preview": {
+      "outcome": "preview",
+      "token_present": true,
+      "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\run_apply\\preview_receipt.json",
+      "sha_unchanged": true,
+      "preview_files": [
+        "export_before.xml",
+        "payload.xml",
+        "preview.json",
+        "preview_receipt.json"
+      ]
+    },
+    "failed_attempt": {
+      "error": {
+        "code": "OUTCOME_UNKNOWN",
+        "exit_code": 1,
+        "stage": "import",
+        "message": "OUTCOME_UNKNOWN: host failed during import: host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+        "details": {
+          "cause": "host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host"
+        },
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\run_apply\\outcome_unknown_receipt.json",
+        "type": "Gx3Error"
+      },
+      "kill": {
+        "host": 30020,
+        "children": [
+          24532
+        ],
+        "state": "2026-12-26T22:46:25+07:00"
+      },
+      "pids_gone": true,
+      "ops_seen": [
+        "open",
+        "flags",
+        "export_xml",
+        "import_xml",
+        "flags"
+      ],
+      "token": {
+        "consumed_at": 1798299984.9997215,
+        "applied_at": null
+      },
+      "receipt_json_exists": false,
+      "outcome_unknown_receipt_exists": true,
+      "outcome_unknown_receipt": {
+        "op": "apply_xml",
+        "outcome": "outcome_unknown",
+        "run_id": "20261226T154623Z-cc630e",
+        "recover_note": "OUTCOME_UNKNOWN: host failed during import: host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover"
+      },
+      "outcome_unknown_receipt_problems": [],
+      "file_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "retry_apply": {
+      "error": null,
+      "outcome": "committed",
+      "receipt": {
+        "op": "apply_xml",
+        "outcome": "committed",
+        "run_id": "20261226T154631Z-835b2f",
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "87f5b4f3fe423240f87f84be9f0d8a342773ee47a91d832aa3d0d7e0c054f586",
+          "diff": "equal",
+          "canonical_sha256": "c0abb910c818de24fd44fc2c3f7f44eebeb826a73d9edab87af7c217b4bf5677",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "after": {
+          "file_sha256": "feca0ec6917b8bb6bb6c523c03e2b72ebba8c52ab78ee6e3d757522d65401655",
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "state_hash": "45d3aa910449fa84bbfa5bd79b29b86f282c8733691ed31ea2fccb0267000354"
+        }
+      },
+      "cold_reopen": {
+        "ok": true,
+        "export_sha256": "87f5b4f3fe423240f87f84be9f0d8a342773ee47a91d832aa3d0d7e0c054f586",
+        "diff": "equal",
+        "canonical_sha256": "c0abb910c818de24fd44fc2c3f7f44eebeb826a73d9edab87af7c217b4bf5677",
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        },
+        "errors": []
+      },
+      "token": {
+        "consumed_at": 1798299984.9997215,
+        "applied_at": 1798300009.331235
+      },
+      "receipt_exists": true,
+      "receipt_problems": [],
+      "preview_files_unchanged": true,
+      "file_sha": "feca0ec6917b8bb6bb6c523c03e2b72ebba8c52ab78ee6e3d757522d65401655",
+      "pou_present": true
+    },
+    "replay": {
+      "error": {
+        "code": "TOKEN_REPLAYED",
+        "exit_code": 2,
+        "stage": "token",
+        "message": "TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED token cannot be reused",
+        "details": {},
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\run_apply\\refusal_receipt.json",
+        "type": "Gx3Error"
+      },
+      "file_unchanged": true
+    }
+  },
+  "checks": {
+    "preview_ok": true,
+    "preview_file_unchanged": true,
+    "fail_outcome_unknown": true,
+    "fail_exit1": true,
+    "fail_not_bare_host_error": true,
+    "fail_killed_during_import": true,
+    "fail_pids_gone": true,
+    "fail_token_consumed": true,
+    "fail_applied_at_null": true,
+    "fail_no_receipt_json": true,
+    "fail_side_receipt_valid": true,
+    "fail_file_unchanged": true,
+    "retry_committed": true,
+    "retry_cold_reopen_ok": true,
+    "retry_token_applied": true,
+    "retry_receipt_valid": true,
+    "retry_preview_files_unchanged": true,
+    "retry_file_changed": true,
+    "retry_pou_present": true,
+    "replay_token_replayed": true,
+    "replay_exit2": true,
+    "replay_file_unchanged": true,
+    "source_unchanged": true,
+    "no_locks_left": true
+  },
+  "copy": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\copy.gx3",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "run_dir": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\run_apply",
+  "payload": "D:\\Deepseek\\ladderwright\\tests\\work\\live_token_retry\\20261226T224606\\payload.xml",
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "locks_after": [],
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "fail_applied_at_null",
+      "fail_exit1",
+      "fail_file_unchanged",
+      "fail_killed_during_import",
+      "fail_no_receipt_json",
+      "fail_not_bare_host_error",
+      "fail_outcome_unknown",
+      "fail_pids_gone",
+      "fail_side_receipt_valid",
+      "fail_token_consumed",
+      "no_locks_left",
+      "preview_file_unchanged",
+      "preview_ok",
+      "replay_exit2",
+      "replay_file_unchanged",
+      "replay_token_replayed",
+      "retry_cold_reopen_ok",
+      "retry_committed",
+      "retry_file_changed",
+      "retry_pou_present",
+      "retry_preview_files_unchanged",
+      "retry_receipt_valid",
+      "retry_token_applied",
+      "source_unchanged"
+    ]
+  },
+  "finished": "2026-12-26T22:47:01+07:00"
+}

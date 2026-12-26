@@ -9,6 +9,40 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **M1–M2 closure pass, t53, 2026-12-26:** seven live runs closed the remaining M1/M2 live
+  gaps and exposed three real defects.
+  * **Generated payload determinism:** every real GX export stamps a new
+    `fileHeader/@creationDateTime`; `build_import`, `build_pou_update_import`, `set_st_code`,
+    `set_ladder` and `comments_import_payload` copied it, so an `add-st`/`add-ladder`/
+    `write-st`/`write-ladder`/`comments apply` preview→token apply rebuilt a different raw
+    payload when the calls crossed a second (`TOKEN_INVALID`).  `authoring.normalize_export_header`
+    / `stable_header_copy` now set the generated header time to the source project's
+    `modificationDateTime` (fixed fallback).  Pinned by
+    `tests/test_preview_token_order.py::GeneratedPayloadTokenTest` (3 tests).
+  * **Preview artifact immutability:** a token apply no longer rewrites the preview's
+    `export_before.xml`/`payload.xml` with a fresh export; `_write_before_export` and
+    `_write_or_preserve_payload` reuse the preview artifact (R5 holds with a real host).
+  * **Simulator already-start:** live 1.130 `View.StartSimulator` on an already-running project
+    returned hr=1 `rc=0x1015`; the catalog and `GxWorks3.sim_start` now accept/map both
+    0x1015 and the older 0x1026 to `GX_ALREADY_SIMULATING`.  The owner early-return path now
+    updates `_last_receipt` and the host branch records `already_simulating`; pinned by
+    `tests/test_sim_already.py` (2 tests).
+  * **U-15 reader:** `Gx3Reader.labels()` now exposes `label_type_id` and a `mapped`
+    class/name/data-type-id view; live `20261226T224002` (26/26) verified LDDB 23 blocks =
+    live `read_ladder` 23 rungs and LabelData LabelType 5126 column roles against the export;
+    `gx3ctl/gx3file.py` notes updated.
+  * **U-16 live:** whitelist/`lock_acquired` lock-leak/host-tree-death `20261226T224241`
+    (29/29); post-save host-read death `20261226T224400` (18/18); 24-reader + 3-writer
+    fairness `20261226T225300` (21/21; `queued_max=24`, `exec_order` 1..25, 612 pings).
+  * **G21/G24/G32 live:** foreign pre-existing simulator + already-start `20261226T225042`
+    (17/17); DSH-bundled `@modelcontextprotocol/client` smoke (real MCP stdio, 24 tools, save
+    preview/verify-only/apply/replay) `20261226T225426` (23/23); G32 retry-to-APPLIED live
+    `20261226T224606` (24/24).
+  * Docs: [experiments/M1M2-CLOSURE.md](experiments/M1M2-CLOSURE.md), STATUS/VERIFY/UNSUPPORTED/
+    SIMULATOR/README updated; 15 new receipts (inventory 162); offline suite **711 tests OK**
+    (11 skipped locally).  No capability was promoted (registry 8/26/20/2 unchanged).
+  * Remaining: G25/U-12b sweep breadth, G26 human sign-off, M3/G27, orphan host not re-attached,
+    host-only kill timing nuance (all disclosed).
 - **U-16/M2: truly stuck host timeout + FIFO queue fairness + 3-writer hammering, t52, 2026-12-26:**
   `gxw3ctl/session.py` now has a FIFO `_call_queue` (`_call_queue_cond`) so only the
   arrival-order head call takes the global host lock; success responses carry top-level

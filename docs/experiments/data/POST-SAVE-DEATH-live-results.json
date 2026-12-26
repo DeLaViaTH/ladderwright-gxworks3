@@ -1,0 +1,119 @@
+{
+  "ts": "2026-12-26T22:44:00+07:00",
+  "script": "live_post_save_death.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, ui=2; real GX save)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "steps": {
+    "save": {
+      "error": {
+        "code": "OUTCOME_UNKNOWN",
+        "exit_code": 1,
+        "stage": "export_after",
+        "message": "OUTCOME_UNKNOWN: host failed during export_after: host I/O error during export_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+        "details": {
+          "cause": "host I/O error during export_xml: [WinError 10054] An existing connection was forcibly closed by the remote host"
+        },
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_post_save_death\\20261226T224400\\run_save\\receipt.json"
+      },
+      "kill": {
+        "host": 26724,
+        "children": [
+          13688
+        ],
+        "at": "2026-12-26T22:44:08+07:00"
+      },
+      "ops_seen": [
+        "open",
+        "flags",
+        "export_xml",
+        "save",
+        "export_xml",
+        "flags",
+        "close"
+      ],
+      "ops_after_save": [
+        "export_xml",
+        "flags",
+        "close"
+      ],
+      "save_calls": 1,
+      "export_calls_after_save": 1,
+      "pids_gone": true,
+      "receipt_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_post_save_death\\20261226T224400\\run_save\\receipt.json",
+      "receipt": {
+        "op": "save",
+        "outcome": "outcome_unknown",
+        "run_id": "20261226T154406Z-41b020",
+        "recover_note": "OUTCOME_UNKNOWN: host failed during export_after: host I/O error during export_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+        "cold_reopen": null
+      },
+      "receipt_problems": [],
+      "copy_sha_after": "3272fed01e5be5eff1e32c0e5c1d2f886ff81a826f15c700a959de3d44f90e16"
+    },
+    "reopen": {
+      "pous": [
+        "ProgPou"
+      ],
+      "flags": {
+        "compiled": true,
+        "modified": false
+      }
+    }
+  },
+  "checks": {
+    "save_response_seen": true,
+    "host_killed_after_save": true,
+    "gx_child_killed_after_save": true,
+    "error_outcome_unknown": true,
+    "error_exit1": true,
+    "error_not_bare_host_error": true,
+    "save_calls_once": true,
+    "post_save_export_once": true,
+    "no_retry_after": true,
+    "receipt_outcome_unknown": true,
+    "receipt_valid": true,
+    "receipt_run_dir": true,
+    "file_changed_by_save": true,
+    "pids_gone": true,
+    "fresh_reopen_ok": true,
+    "source_unchanged": true,
+    "daemon_absent": true,
+    "no_locks_left": true
+  },
+  "copy": "D:\\Deepseek\\ladderwright\\tests\\work\\live_post_save_death\\20261226T224400\\copy.gx3",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "pids": {
+    "host": 26724,
+    "gx_children": [
+      13688
+    ]
+  },
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "locks_after": [],
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "daemon_absent",
+      "error_exit1",
+      "error_not_bare_host_error",
+      "error_outcome_unknown",
+      "file_changed_by_save",
+      "fresh_reopen_ok",
+      "gx_child_killed_after_save",
+      "host_killed_after_save",
+      "no_locks_left",
+      "no_retry_after",
+      "pids_gone",
+      "post_save_export_once",
+      "receipt_outcome_unknown",
+      "receipt_run_dir",
+      "receipt_valid",
+      "save_calls_once",
+      "save_response_seen",
+      "source_unchanged"
+    ]
+  },
+  "finished": "2026-12-26T22:44:19+07:00"
+}

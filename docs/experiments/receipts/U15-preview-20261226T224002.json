@@ -1,0 +1,126 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T154020Z-f08c4c",
+  "ts": "2026-12-26T22:40:20+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "bcc959d252f0419f751c75b348747bac6734b8832920888894bb80937d306956"
+  },
+  "op": "add_st_pou",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_u15\\20261226T224002\\labels.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_u15\\20261226t224002\\labels.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+  },
+  "after": {},
+  "payload": {
+    "kind": "xml",
+    "sha256": "551e79bae34e4ccce8808b7180cb12c693bde945c695b08667b44a26b655b105",
+    "bytes": 4648,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "dry_run_no_import",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "file_unchanged",
+      "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "flags_unchanged",
+      "want": {
+        "compiled": true,
+        "modified": false
+      },
+      "got": {
+        "compiled": true,
+        "modified": false
+      },
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "dry_run",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\eb7fddc02746\\rolling\\labels.20261226T154019034567Z.3b6698f5.gx3",
+    "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "size": 506403,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "export_before": "D:\\Deepseek\\ladderwright\\tests\\work\\live_u15\\20261226T224002\\run_add_labels\\export_before.xml",
+    "payload": "D:\\Deepseek\\ladderwright\\tests\\work\\live_u15\\20261226T224002\\run_add_labels\\payload.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "preview",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.099
+}

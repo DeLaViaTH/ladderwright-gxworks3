@@ -438,6 +438,29 @@ class OfflineReaderTest(unittest.TestCase):
         self.assertGreater(first, 1000)
         self.assertEqual(state.sha256_file(sample), before, "reader must not modify the archive")
 
+    def test_labeldata_mapped_columns_and_label_type(self):
+        path = os.path.join(self.dir, "labels.gx3")
+        _make_gx3(path, db_member="LabelData.db", db_tables=[
+            "CREATE TABLE LabelTbl (LabelID TEXT, LabelTypeID INTEGER)",
+            "CREATE TABLE RowTbl (LabelID TEXT, RowID INTEGER, RowNo NUMERIC, VarType NUMERIC)",
+            "CREATE TABLE ColumnDataTbl (LabelID TEXT, RowID INTEGER, ColumnID INTEGER, "
+            "ColumnStrValue TEXT, ColumnIntValue NUMERIC)",
+            "INSERT INTO LabelTbl VALUES ('L1', 5126)",
+            "INSERT INTO RowTbl VALUES ('L1', 1, 1, 1)",
+            "INSERT INTO ColumnDataTbl VALUES ('L1', 1, 1, 'VAR_INPUT', 0)",
+            "INSERT INTO ColumnDataTbl VALUES ('L1', 1, 2, 'LampIn', 0)",
+            "INSERT INTO ColumnDataTbl VALUES ('L1', 1, 3, '', 1)",
+        ])
+        with Gx3Reader(path) as reader:
+            data = reader.labels()
+        self.assertEqual(len(data["rows"]), 1)
+        row = data["rows"][0]
+        self.assertEqual(row["label_type_id"], 5126)
+        self.assertEqual(row["mapped"],
+                         {"class": "VAR_INPUT", "name": "LampIn",
+                          "data_type_id": 1})
+        self.assertEqual(row["values"]["2"], "LampIn")
+
 
 class SessionLockTest(unittest.TestCase):
     def setUp(self):

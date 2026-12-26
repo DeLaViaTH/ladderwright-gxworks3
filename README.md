@@ -52,12 +52,16 @@ and its [addendum](docs/experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md).
 What the live evidence covers (GX Works3 1.130.0.1 / FX5U / GX Simulator3, on the author's workstation):
 project open/save with cold-reopen verification, XML import / export, ST / FB / FUN authoring (including
 two-stage FB/FUN callers and MAIN-scan registration), device comments, simulator RUN/STOP/RESET and device
-I/O, session daemon with per-call timeouts and per-project locks, MCP stdio smoke tests, and host-kill
+I/O, the U-15 offline reader's LabelData/LDDB layout, session daemon whitelist / lock-leak / host-tree-death /
+post-save host-read failure, per-call timeouts and per-project locks, a truly stuck host, FIFO fairness with
+24 queued readers and writer hammering, MCP stdio with DSH's bundled MCP client SDK (preview/verify-only/
+apply/replay), a foreign pre-existing simulator + already-start, token retry-to-APPLIED, and host-kill
 recovery (`OUTCOME_UNKNOWN`, no auto-retry). Visible-GUI coexistence (E0d) is live-verified: a visible GX
 Works3 GUI project A (`ui=0`) and a hidden-host copy B (`ui=2`) are separate GX processes with no
-window/foreground change and no attach (`data/E0-VISIBLE-COEXIST-live-results.json`). **Not covered:** a
-foreign pre-existing simulator, PRM-first / `PRM_CPU_MISMATCH`, a DSH MCP-client smoke (the MCP smoke uses a
-direct JSON-RPC child), a truly stuck host / high-contention writer benchmark, and anything against a real PLC.
+window/foreground change and no attach (`data/E0-VISIBLE-COEXIST-live-results.json`). **Not covered:**
+PRM-first / `PRM_CPU_MISMATCH`, a full DSH headless agent turn (the smoke uses the DSH-bundled client SDK),
+TH/EN human sign-off, a sweep of every capability, and anything against a real PLC. See
+[docs/experiments/M1M2-CLOSURE.md](docs/experiments/M1M2-CLOSURE.md) for the t53 closure runs.
 
 ---
 

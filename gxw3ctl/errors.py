@@ -203,6 +203,11 @@ GX_CATALOG = {
     ("read", 0x1026): ("GX_ALREADY_SIMULATING", "simulator already running",
                        "poll is_simulating; reuse the owned simulator"),
     ("*", 0x1026): ("GX_ALREADY_SIMULATING", "already simulating", "poll is_simulating"),
+    # Live GX Works3 1.130 FX5U: a second View.StartSimulator on the same
+    # project returned hr=1 rc=0x1015.  Treat it as the already-running path
+    # alongside the older 0x1026 observation.
+    ("sim_start", 0x1015): ("GX_ALREADY_SIMULATING", "simulator already running",
+                            "poll is_simulating; reuse the owned simulator"),
     ("download", 0x1800): ("GX_MEMCARD_IN_LIST", "download list contains the MEMCARD entry",
                            "filter file_type 11 / drive 2 from the list"),
     ("export", 0x1901): ("GX_EXPORT_WARNING", "ExportProjectXml returned a code but the file may be valid",

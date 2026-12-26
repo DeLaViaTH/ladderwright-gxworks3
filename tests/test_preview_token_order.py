@@ -22,6 +22,7 @@ Run-dir record layout under test:
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import unittest
 from unittest import mock
@@ -728,6 +729,109 @@ class RefusedTokenApplyArtifactsTest(Base):
         self.assert_preview_files_unchanged(run, snapshot)
         self.assertEqual(fake.ops("save"), [])
         self.assertIsNone(self.token_record(run)["consumed_at"])
+
+
+class _ChangingTimestampHost(FakeHost):
+    """Every GX export carries a new creationDateTime, like the real host."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.export_count = 0
+
+    def check(self, op, allow=(), timeout=None, **fields):
+        if op == "export_xml":
+            self.export_count += 1
+            stamp = "2026-12-26T22:00:%02d+07:00" % (self.export_count % 60)
+            self.export_text = re.sub(
+                r'creationDateTime="[^"]*"',
+                'creationDateTime="%s"' % stamp, self.export_text)
+        return super().check(op, allow=allow, timeout=timeout, **fields)
+
+
+class GeneratedPayloadTokenTest(Base):
+    """Authoring payloads are rebuilt from a fresh export on the apply call.
+
+    The real GX export's ``creationDateTime`` changes between calls; a token
+    issued by the preview must bind the semantic XML content, not that
+    timestamp, or every generated add-st/add-ladder preview token is invalid.
+    """
+
+    def test_add_st_pou_token_survives_a_new_export_timestamp(self):
+        fake = _ChangingTimestampHost(self.text, self.path)
+        gx, project = self.open(fake)
+        run = os.path.join(self.dir, "run_generated_payload")
+        labels = [{"name": "LampIn", "data_type": "BOOL", "class": "VAR_INPUT"},
+                  {"name": "LampOut", "data_type": "BOOL", "class": "VAR_OUTPUT"}]
+        prev = project.add_st_pou(
+            "FB_Time", "LampOut := LampIn;", local_labels=labels,
+            dry_run=True, run_dir=run)
+        self.assertEqual(prev["outcome"], "preview")
+        self.assertTrue(prev["token"])
+        snapshot = self.snapshot_preview(run)
+        applied = project.add_st_pou(
+            "FB_Time", "LampOut := LampIn;", local_labels=labels,
+            run_dir=run, token=prev["token"])
+        self.assertEqual(applied["outcome"], "committed")
+        self.assert_preview_files_unchanged(run, snapshot)
+        self.assertGreaterEqual(fake.export_count, 3,
+                                "the payload was rebuilt from a newer export")
+        self.assertIsNotNone(self.token_record(run)["applied_at"])
+        self.assertTrue(os.path.isfile(os.path.join(run, "receipt.json")))
+        # the preview's raw payload sha stays the raw-file hash
+        preview = state.read_json(os.path.join(run, "preview.json"))
+        self.assertEqual(preview["payload_sha256"],
+                         state.sha256_bytes(self.read_bytes(run, "payload.xml")))
+
+    def test_write_ladder_token_survives_a_new_export_timestamp(self):
+        fake = _ChangingTimestampHost(self.text, self.path)
+        gx, project = self.open(fake)
+        run = os.path.join(self.dir, "run_generated_ladder")
+        lines = ["LD X0", "OUT M0"]
+        prev = project.write_ladder("ProgPou", lines, dry_run=True, run_dir=run)
+        self.assertEqual(prev["outcome"], "preview")
+        self.assertTrue(prev["token"])
+        snapshot = self.snapshot_preview(run)
+        applied = project.write_ladder("ProgPou", lines, run_dir=run,
+                                       token=prev["token"])
+        self.assertEqual(applied["outcome"], "committed")
+        self.assert_preview_files_unchanged(run, snapshot)
+        self.assertGreaterEqual(fake.export_count, 3)
+
+    def test_authoring_builders_ignore_export_timestamp(self):
+        from gxw3ctl import authoring
+        from gxw3ctl.model import comments as comment_model
+        text = self.text
+        other = re.sub(r'creationDateTime="[^"]*"',
+                       'creationDateTime="2030-01-01T00:00:00+07:00"',
+                       text, count=1)
+        self.assertNotEqual(text, other)
+        self.assertEqual(
+            authoring.set_ladder(text, "ProgPou", ["LD X0", "OUT M0"]),
+            authoring.set_ladder(other, "ProgPou", ["LD X0", "OUT M0"]))
+        self.assertEqual(
+            authoring.build_pou_update_import(
+                text, "ProgPou", ["LD X0", "OUT M0"]),
+            authoring.build_pou_update_import(
+                other, "ProgPou", ["LD X0", "OUT M0"]))
+        st_text = (
+            '<project xmlns="http://www.plcopen.org/xml/tc6_0201">'
+            '<fileHeader companyName="M" productName="GX Works3" '
+            'creationDateTime="2026-12-19T23:38:27+07:00" />'
+            '<contentHeader name="probe" '
+            'modificationDateTime="2026-12-19T23:38:23+07:00" />'
+            '<types><pous><pou name="FB_New" pouType="functionBlock"><body><ST>'
+            '<html xml:space="preserve" xmlns="http://www.w3.org/1999/xhtml">'
+            'X := 1;</html></ST></body></pou></pous></types></project>')
+        st_other = re.sub(r'creationDateTime="[^"]*"',
+                          'creationDateTime="2030-01-01T00:00:00+07:00"',
+                          st_text, count=1)
+        self.assertEqual(authoring.set_st_code(st_text, "FB_New", "LampOut := LampIn;"),
+                         authoring.set_st_code(st_other, "FB_New", "LampOut := LampIn;"))
+        self.assertEqual(
+            comment_model.comments_import_payload(
+                text, {"D100": {"7": "ready"}}),
+            comment_model.comments_import_payload(
+                other, {"D100": {"7": "ready"}}))
 
 
 if __name__ == "__main__":

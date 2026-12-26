@@ -1,0 +1,217 @@
+{
+  "ts": "2026-12-26T22:42:41+07:00",
+  "script": "live_session_lifecycle.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host ui=2; visible host ui=0 for attach)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 6116,
+      "port": 9041,
+      "recovered": {
+        "stale_daemon": null,
+        "stale_locks": [],
+        "orphan_sessions": []
+      }
+    },
+    "open": {
+      "session_id": "s-53bfacbfa355",
+      "host_pid": 9840,
+      "gx_children": [
+        18940
+      ],
+      "mode": "copy",
+      "lock_exists": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "whitelist": {
+      "refusal": {
+        "code": "INVALID_INPUT",
+        "exit_code": 2,
+        "stage": "input",
+        "message": "INVALID_INPUT: method not allowed: close — fix the arguments and retry",
+        "details": {}
+      },
+      "row": {
+        "session_id": "s-53bfacbfa355",
+        "state": "open",
+        "host_pid": 9840,
+        "readonly": false,
+        "lock_acquired": true
+      },
+      "lock_still_held": true,
+      "info_after_refusal_ok": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "host_death": {
+      "killed_host": true,
+      "killed_children": [
+        18940
+      ],
+      "host_gone": true,
+      "call": {
+        "code": "OUTCOME_UNKNOWN",
+        "exit_code": 1,
+        "stage": "host",
+        "message": "OUTCOME_UNKNOWN: host call info failed: HostError: host I/O error during plc_type: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+        "details": {
+          "outcome": "outcome_unknown",
+          "leave_state": {
+            "modified": "unknown",
+            "compiled": "unknown"
+          },
+          "method": "info",
+          "session_id": "s-53bfacbfa355",
+          "call_id": "c-ee0e17a3f4",
+          "session_state": "unknown",
+          "error_type": "HostError",
+          "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+        }
+      },
+      "row": {
+        "session_id": "s-53bfacbfa355",
+        "state": "unknown",
+        "host_pid": null,
+        "readonly": false,
+        "lock_acquired": true,
+        "_host_pid": null
+      },
+      "ping": {
+        "pong": true,
+        "host_pid": null,
+        "sessions": 1
+      },
+      "gx_children_gone": true,
+      "lock_still_held": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "fresh": {
+      "closed": [
+        "s-53bfacbfa355"
+      ],
+      "lock_after_close": false,
+      "fresh_session": "s-146e7f7a31b9",
+      "fresh_host_pid": 2372,
+      "fresh_host_distinct": true,
+      "info_ok": true
+    },
+    "stop_after_b": {
+      "stopped": true,
+      "pid": 6116
+    },
+    "visible": {
+      "host_pid": 14680,
+      "gx_children": [
+        26492
+      ],
+      "attached": false,
+      "readonly": true
+    },
+    "start_attach": {
+      "started": true,
+      "pid": 7308,
+      "port": 9155,
+      "recovered": {
+        "stale_daemon": null,
+        "stale_locks": [],
+        "orphan_sessions": []
+      }
+    },
+    "attach": {
+      "session_id": "s-7eaf1cd95357",
+      "row": {
+        "session_id": "s-7eaf1cd95357",
+        "state": "open",
+        "mode": "readonly",
+        "readonly": true,
+        "lock_acquired": true,
+        "host_pid": 2328,
+        "target": "project"
+      },
+      "lock_exists_during_open": true,
+      "info_ok": true,
+      "closed": [
+        "s-7eaf1cd95357"
+      ],
+      "lock_after_close": false
+    },
+    "stop_after_c": {
+      "stopped": true,
+      "pid": 7308
+    }
+  },
+  "checks": {
+    "whitelist_refused_invalid_input": true,
+    "whitelist_refused_exit2": true,
+    "whitelist_session_still_open": true,
+    "whitelist_lock_still_held": true,
+    "whitelist_info_still_works": true,
+    "whitelist_file_unchanged": true,
+    "host_death_killed": true,
+    "host_death_call_outcome_unknown": true,
+    "host_death_call_exit1": true,
+    "host_death_row_unknown": true,
+    "host_death_row_pid_cleared": true,
+    "host_death_ping_pid_cleared": true,
+    "host_death_lock_kept": true,
+    "host_death_gx_children_gone": true,
+    "host_death_file_unchanged": true,
+    "close_released_lock": true,
+    "fresh_host_created": true,
+    "fresh_info_ok": true,
+    "fresh_host_stopped_with_daemon": true,
+    "attach_open_returned_readonly": true,
+    "attach_open_recorded_lock": true,
+    "attach_idle_lock_file_exists": true,
+    "attach_row_mode_readonly": true,
+    "attach_info_ok": true,
+    "attach_close_released_lock": true,
+    "visible_cleanup": true,
+    "source_unchanged": true,
+    "daemon_stopped": true,
+    "no_locks_left": true
+  },
+  "copy_a": "D:\\Deepseek\\ladderwright\\tests\\work\\live_session_lifecycle\\20261226T224241\\copy_a.gx3",
+  "copy_attach": "D:\\Deepseek\\ladderwright\\tests\\work\\live_session_lifecycle\\20261226T224241\\copy_attach.gx3",
+  "daemon_after_b": null,
+  "daemon_after": null,
+  "locks_after": [],
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "attach_close_released_lock",
+      "attach_idle_lock_file_exists",
+      "attach_info_ok",
+      "attach_open_recorded_lock",
+      "attach_open_returned_readonly",
+      "attach_row_mode_readonly",
+      "close_released_lock",
+      "daemon_stopped",
+      "fresh_host_created",
+      "fresh_host_stopped_with_daemon",
+      "fresh_info_ok",
+      "host_death_call_exit1",
+      "host_death_call_outcome_unknown",
+      "host_death_file_unchanged",
+      "host_death_gx_children_gone",
+      "host_death_killed",
+      "host_death_lock_kept",
+      "host_death_ping_pid_cleared",
+      "host_death_row_pid_cleared",
+      "host_death_row_unknown",
+      "no_locks_left",
+      "source_unchanged",
+      "visible_cleanup",
+      "whitelist_file_unchanged",
+      "whitelist_info_still_works",
+      "whitelist_lock_still_held",
+      "whitelist_refused_exit2",
+      "whitelist_refused_invalid_input",
+      "whitelist_session_still_open"
+    ]
+  },
+  "finished": "2026-12-26T22:43:11+07:00"
+}

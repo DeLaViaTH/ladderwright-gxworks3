@@ -1,0 +1,151 @@
+{
+  "ts": "2026-12-26T22:50:42+07:00",
+  "script": "live_g21_foreign_sim.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3 (visible owner ui=0; hidden attach ui=2)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "steps": {
+    "a_open": {
+      "host_pid": 14856,
+      "gx_children": [
+        8828
+      ],
+      "readonly": false,
+      "attached": false,
+      "sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "a_start": {
+      "ok": true,
+      "simulating": true,
+      "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g21_foreign_sim\\20261226T225042\\run_a_start\\receipt.json",
+      "windows": [
+        {
+          "hwnd": 16779622,
+          "title": "GX Simulator3",
+          "class": "WindowsForms10.Window.208.app.0.34f5582_r7_ad1",
+          "pid": 26724,
+          "rect": [
+            1149,
+            1176,
+            1419,
+            1435
+          ]
+        }
+      ]
+    },
+    "a_second_start": {
+      "ok": true,
+      "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g21_foreign_sim\\20261226T225042\\run_a_start2\\receipt.json",
+      "receipt_in_requested_run": true,
+      "receipt_already": true,
+      "step_already": true
+    },
+    "b_attach": {
+      "host_pid": 22836,
+      "gx_children": [],
+      "attached": true,
+      "readonly": true,
+      "is_simulating": true
+    },
+    "b_sim_start": {
+      "error": {
+        "code": "READONLY_PROJECT",
+        "exit_code": 2,
+        "stage": "policy",
+        "message": "READONLY_PROJECT: sim_start refused: project was opened read-only — open a writable copy",
+        "details": {
+          "op": "sim_start"
+        }
+      },
+      "host_ops_added": [
+        "sim_state",
+        "sim_state"
+      ],
+      "sim_start_sent_to_host": false
+    },
+    "b_write": {
+      "error": {
+        "code": "SIMULATOR_FOREIGN",
+        "exit_code": 2,
+        "stage": "policy",
+        "message": "SIMULATOR_FOREIGN: device write is allowed only on a simulator owned by this invocation — stop the existing simulation; run against a project started here",
+        "details": {
+          "sim_state": "foreign"
+        }
+      },
+      "host_ops_added": [
+        "sim_state"
+      ],
+      "write_devices_sent_to_host": false
+    },
+    "host_already_start": {
+      "raw": {
+        "ok": true,
+        "rc": 4117,
+        "hr": 1,
+        "rc_hex": "0x00001015",
+        "data": {
+          "session_status": 1,
+          "session_checked": true
+        }
+      },
+      "mapped_code": "GX_ALREADY_SIMULATING",
+      "accepted_codes": [
+        4117,
+        4134
+      ],
+      "note": "live 1.130 returns 0x1015; 0x1026 is the older alias"
+    },
+    "a_stop": {
+      "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_g21_foreign_sim\\20261226T225042\\run_a_stop\\receipt.json",
+      "receipt_outcome": "committed",
+      "simulating": false,
+      "windows_after": []
+    }
+  },
+  "checks": {
+    "a_sim_started": true,
+    "a_sim_windows_seen": true,
+    "a_second_start_already": true,
+    "a_second_receipt_current": true,
+    "b_attached_readonly": true,
+    "b_sees_foreign_simulation": true,
+    "b_sim_start_refused": true,
+    "b_sim_start_refused_before_host": true,
+    "foreign_write_refused": true,
+    "foreign_write_refused_before_host": true,
+    "a_still_simulating": true,
+    "host_second_start_rc_is_already": true,
+    "host_second_start_maps_already": true,
+    "a_sim_stopped": true,
+    "no_simulator_windows_after_stop": true,
+    "source_unchanged": true,
+    "no_simulator_windows_left": true
+  },
+  "windows_after": [],
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "a_second_receipt_current",
+      "a_second_start_already",
+      "a_sim_started",
+      "a_sim_stopped",
+      "a_sim_windows_seen",
+      "a_still_simulating",
+      "b_attached_readonly",
+      "b_sees_foreign_simulation",
+      "b_sim_start_refused",
+      "b_sim_start_refused_before_host",
+      "foreign_write_refused",
+      "foreign_write_refused_before_host",
+      "host_second_start_maps_already",
+      "host_second_start_rc_is_already",
+      "no_simulator_windows_after_stop",
+      "no_simulator_windows_left",
+      "source_unchanged"
+    ]
+  },
+  "finished": "2026-12-26T22:51:00+07:00"
+}

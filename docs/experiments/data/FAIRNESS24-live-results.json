@@ -1,0 +1,823 @@
+{
+  "ts": "2026-12-26T22:53:00+07:00",
+  "script": "live_daemon_fairness.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, ui=2)",
+  "args": {
+    "fifo_readers": 24,
+    "writer_calls": 3
+  },
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 26332,
+      "port": 11660
+    },
+    "open": {
+      "session_id": "s-8c4ef5cc3976",
+      "mode": "copy",
+      "state": "open",
+      "host_pid": 8204,
+      "target": "project"
+    },
+    "phase_fifo": {
+      "writer": {
+        "ok": true,
+        "call_id": "c-c72851d360",
+        "exec_order": 1,
+        "elapsed_s": 13.367,
+        "outcome": "committed",
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\fifo_writer\\receipt.json",
+        "error": null
+      },
+      "reader_keys": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c24",
+        "c25"
+      ],
+      "arrival_call_ids": [
+        "c-c72851d360",
+        "c-02cddfc2a2",
+        "c-1b730774a5",
+        "c-411dec3259",
+        "c-e4138439b9",
+        "c-8ec4bd9a62",
+        "c-daf8dbec00",
+        "c-a808b9c237",
+        "c-d9959c45fe",
+        "c-c50147de0a",
+        "c-ccd6672e1e",
+        "c-35373a1e01",
+        "c-d41004828a",
+        "c-9f56317cb9",
+        "c-590cf31575",
+        "c-ce66d25989",
+        "c-18e7a81e5a",
+        "c-f606878895",
+        "c-a87c84fc65",
+        "c-fba8b3cc67",
+        "c-6a23ba68cb",
+        "c-81da592a7c",
+        "c-1325e0a0ca",
+        "c-97a1574eea",
+        "c-993c23c489"
+      ],
+      "queued_max": 24,
+      "phases_when_all_started": [
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "queued",
+        "running"
+      ],
+      "queued_prefix_snapshots": [
+        {
+          "reader": 0,
+          "phases": [
+            "queued",
+            "running"
+          ],
+          "total": 2
+        },
+        {
+          "reader": 1,
+          "phases": [
+            "queued",
+            "queued",
+            "running"
+          ],
+          "total": 3
+        },
+        {
+          "reader": 2,
+          "phases": [
+            "queued",
+            "queued",
+            "queued",
+            "running"
+          ],
+          "total": 4
+        }
+      ],
+      "results": [
+        {
+          "ok": true,
+          "call_id": "c-02cddfc2a2",
+          "exec_order": 2,
+          "elapsed_s": 13.412,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-1b730774a5",
+          "exec_order": 3,
+          "elapsed_s": 13.436,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-411dec3259",
+          "exec_order": 4,
+          "elapsed_s": 13.483,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-e4138439b9",
+          "exec_order": 5,
+          "elapsed_s": 13.53,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-8ec4bd9a62",
+          "exec_order": 6,
+          "elapsed_s": 13.557,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-daf8dbec00",
+          "exec_order": 7,
+          "elapsed_s": 13.601,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-a808b9c237",
+          "exec_order": 8,
+          "elapsed_s": 13.643,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-d9959c45fe",
+          "exec_order": 9,
+          "elapsed_s": 13.695,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-c50147de0a",
+          "exec_order": 10,
+          "elapsed_s": 13.737,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-ccd6672e1e",
+          "exec_order": 11,
+          "elapsed_s": 13.766,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-35373a1e01",
+          "exec_order": 12,
+          "elapsed_s": 13.802,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-d41004828a",
+          "exec_order": 13,
+          "elapsed_s": 13.816,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-9f56317cb9",
+          "exec_order": 14,
+          "elapsed_s": 13.867,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-590cf31575",
+          "exec_order": 15,
+          "elapsed_s": 13.911,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-ce66d25989",
+          "exec_order": 16,
+          "elapsed_s": 13.961,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-18e7a81e5a",
+          "exec_order": 17,
+          "elapsed_s": 13.981,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-f606878895",
+          "exec_order": 18,
+          "elapsed_s": 14.03,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-a87c84fc65",
+          "exec_order": 19,
+          "elapsed_s": 14.076,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-fba8b3cc67",
+          "exec_order": 20,
+          "elapsed_s": 14.132,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-6a23ba68cb",
+          "exec_order": 21,
+          "elapsed_s": 14.904,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-81da592a7c",
+          "exec_order": 22,
+          "elapsed_s": 15.377,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-1325e0a0ca",
+          "exec_order": 23,
+          "elapsed_s": 15.428,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-97a1574eea",
+          "exec_order": 24,
+          "elapsed_s": 15.51,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-993c23c489",
+          "exec_order": 25,
+          "elapsed_s": 15.55,
+          "outcome": null,
+          "receipt": null,
+          "error": null
+        }
+      ],
+      "fifo": {
+        "ok": true,
+        "problems": [],
+        "arrival": [
+          "c-c72851d360",
+          "c-02cddfc2a2",
+          "c-1b730774a5",
+          "c-411dec3259",
+          "c-e4138439b9",
+          "c-8ec4bd9a62",
+          "c-daf8dbec00",
+          "c-a808b9c237",
+          "c-d9959c45fe",
+          "c-c50147de0a",
+          "c-ccd6672e1e",
+          "c-35373a1e01",
+          "c-d41004828a",
+          "c-9f56317cb9",
+          "c-590cf31575",
+          "c-ce66d25989",
+          "c-18e7a81e5a",
+          "c-f606878895",
+          "c-a87c84fc65",
+          "c-fba8b3cc67",
+          "c-6a23ba68cb",
+          "c-81da592a7c",
+          "c-1325e0a0ca",
+          "c-97a1574eea",
+          "c-993c23c489"
+        ],
+        "exec_orders": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "strictly_increasing": true
+      },
+      "all_ok": true,
+      "all_completed": true,
+      "reader_elapsed_s": [
+        13.412,
+        13.436,
+        13.483,
+        13.53,
+        13.557,
+        13.601,
+        13.643,
+        13.695,
+        13.737,
+        13.766,
+        13.802,
+        13.816,
+        13.867,
+        13.911,
+        13.961,
+        13.981,
+        14.03,
+        14.076,
+        14.132,
+        14.904,
+        15.377,
+        15.428,
+        15.51,
+        15.55
+      ],
+      "row_state_after": "open"
+    },
+    "phase_writers": {
+      "writer_keys": [
+        "c26",
+        "c27",
+        "c28"
+      ],
+      "arrival_call_ids": [
+        "c-caeadb28be",
+        "c-57fd89758b",
+        "c-d3f7ed9ba2"
+      ],
+      "snapshots_when_started": [
+        {
+          "writer": 0,
+          "total": 1,
+          "phases": [
+            "queued"
+          ],
+          "queued": 1
+        },
+        {
+          "writer": 1,
+          "total": 2,
+          "phases": [
+            "queued",
+            "running"
+          ],
+          "queued": 1
+        },
+        {
+          "writer": 2,
+          "total": 3,
+          "phases": [
+            "queued",
+            "queued",
+            "running"
+          ],
+          "queued": 2
+        }
+      ],
+      "results": [
+        {
+          "ok": true,
+          "call_id": "c-caeadb28be",
+          "exec_order": 26,
+          "elapsed_s": 11.876,
+          "outcome": "committed",
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_0\\receipt.json",
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-57fd89758b",
+          "exec_order": 27,
+          "elapsed_s": 24.136,
+          "outcome": "committed",
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_1\\receipt.json",
+          "error": null
+        },
+        {
+          "ok": true,
+          "call_id": "c-d3f7ed9ba2",
+          "exec_order": 28,
+          "elapsed_s": 35.81,
+          "outcome": "committed",
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_2\\receipt.json",
+          "error": null
+        }
+      ],
+      "fifo": {
+        "ok": true,
+        "problems": [],
+        "arrival": [
+          "c-caeadb28be",
+          "c-57fd89758b",
+          "c-d3f7ed9ba2"
+        ],
+        "exec_orders": [
+          26,
+          27,
+          28
+        ],
+        "strictly_increasing": true
+      },
+      "receipts": [
+        {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_0\\receipt.json",
+          "run_id": "20261226T155323Z-80aea5",
+          "op": "save",
+          "outcome": "committed",
+          "cold_reopen": {
+            "ok": true,
+            "export_sha256": "3b588f851abde5d9e03731a564af5033f0f6fe89c3a43efd71e94b83b19f75bd",
+            "diff": "equal",
+            "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+            "diff_summary": {
+              "equal": true,
+              "added": [],
+              "removed": [],
+              "changed": [],
+              "areas": {
+                "pous": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "comments": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "labels": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "sdts": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "tasks": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "settings": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                }
+              },
+              "changed_areas": []
+            },
+            "errors": []
+          }
+        },
+        {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_1\\receipt.json",
+          "run_id": "20261226T155335Z-733774",
+          "op": "save",
+          "outcome": "committed",
+          "cold_reopen": {
+            "ok": true,
+            "export_sha256": "c6c3a31b760fe335968840acdd023c12366be6822904b485b21c7328bba4e514",
+            "diff": "equal",
+            "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+            "diff_summary": {
+              "equal": true,
+              "added": [],
+              "removed": [],
+              "changed": [],
+              "areas": {
+                "pous": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "comments": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "labels": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "sdts": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "tasks": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "settings": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                }
+              },
+              "changed_areas": []
+            },
+            "errors": []
+          }
+        },
+        {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\writer_2\\receipt.json",
+          "run_id": "20261226T155347Z-849964",
+          "op": "save",
+          "outcome": "committed",
+          "cold_reopen": {
+            "ok": true,
+            "export_sha256": "7cd0bd07293fd27810523d7efdef52bd1d6c4ec9398ac609f898f8600595da30",
+            "diff": "equal",
+            "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+            "diff_summary": {
+              "equal": true,
+              "added": [],
+              "removed": [],
+              "changed": [],
+              "areas": {
+                "pous": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "comments": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "labels": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "sdts": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "tasks": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                },
+                "settings": {
+                  "added": 0,
+                  "removed": 0,
+                  "changed": 0
+                }
+              },
+              "changed_areas": []
+            },
+            "errors": []
+          }
+        }
+      ],
+      "all_ok": true,
+      "all_committed": true,
+      "distinct_receipts": true,
+      "cold_reopen_ok": true,
+      "ping_count": 612,
+      "ping_all_pong": true,
+      "ping_max_ms": 133.9,
+      "saw_queue_ge2": true,
+      "saw_run_plus_queue": true,
+      "samples": [
+        {
+          "ms": 19.8,
+          "pong": true,
+          "total": 3,
+          "running": 1,
+          "queued": 2
+        },
+        {
+          "ms": 1.1,
+          "pong": true,
+          "total": 3,
+          "running": 1,
+          "queued": 2
+        },
+        {
+          "ms": 1.0,
+          "pong": true,
+          "total": 3,
+          "running": 1,
+          "queued": 2
+        },
+        {
+          "ms": 1.0,
+          "pong": true,
+          "total": 3,
+          "running": 1,
+          "queued": 2
+        },
+        {
+          "ms": 0.9,
+          "pong": true,
+          "total": 1,
+          "running": 1,
+          "queued": 0
+        },
+        {
+          "ms": 26.0,
+          "pong": true,
+          "total": 0,
+          "running": 0,
+          "queued": 0
+        }
+      ],
+      "row_state_after": "open"
+    },
+    "close_all": {
+      "closed": [
+        "s-8c4ef5cc3976"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 26332
+    }
+  },
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "copy_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_daemon_fairness\\20261226T225300\\project.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "daemon_before": null,
+  "pids": {
+    "host_pid": 8204,
+    "gx_children": [
+      1788
+    ]
+  },
+  "daemon_after": null,
+  "locks_after": [],
+  "host_running_after": false,
+  "gx_running_after": [],
+  "copy_sha_after": "83bc1a2e9808d9f2a96223ade808e0db445930ec72426f566ac8655d685a5633",
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "checks": {
+    "daemon_started": true,
+    "open_ok": true,
+    "fifo_all_ok": true,
+    "fifo_all_completed": true,
+    "fifo_order": true,
+    "fifo_queue_visible": true,
+    "fifo_reader_all_ok": true,
+    "fifo_row_open_after": true,
+    "writers_all_ok": true,
+    "writers_all_committed": true,
+    "writers_order": true,
+    "writers_distinct_receipts": true,
+    "writers_cold_reopen_ok": true,
+    "writers_queue_visible": true,
+    "writers_ping_answered": true,
+    "writers_row_open_after": true,
+    "source_unchanged": true,
+    "daemon_stopped": true,
+    "no_locks_left": true,
+    "host_gone": true,
+    "gx_children_gone": true
+  },
+  "verdict": {
+    "ok": true,
+    "passed": [
+      "daemon_started",
+      "daemon_stopped",
+      "fifo_all_completed",
+      "fifo_all_ok",
+      "fifo_order",
+      "fifo_queue_visible",
+      "fifo_reader_all_ok",
+      "fifo_row_open_after",
+      "gx_children_gone",
+      "host_gone",
+      "no_locks_left",
+      "open_ok",
+      "source_unchanged",
+      "writers_all_committed",
+      "writers_all_ok",
+      "writers_cold_reopen_ok",
+      "writers_distinct_receipts",
+      "writers_order",
+      "writers_ping_answered",
+      "writers_queue_visible",
+      "writers_row_open_after"
+    ],
+    "failed": []
+  }
+}

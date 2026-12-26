@@ -90,6 +90,10 @@ LANGUAGES = {
     "fld": 4,
 }
 ALREADY_SIMULATING = 0x1026
+# Live 1.130 FX5U: a second View.StartSimulator on the same project returned
+# hr=1, rc=0x1015 ("already" path); the catalog keeps 0x1026 for the older
+# observed code, and both mean the simulator is already running.
+ALREADY_SIMULATING_CODES = frozenset({0x1026, 0x1015})
 # G36 (live, 2026-12-26): a simulator RESET click drops the Open Interface link
 # for about 0.5-1.5 s.  While it re-establishes is_online reports false and a
 # device read returns rc=0x01808201 (recorded in the error catalog).  A read is
@@ -629,11 +633,12 @@ class Project:
             pipe.add_check(receipts.make_check("simulation_started", True, True))
             pipe.step("sim_start", ok=True, already=True)
             receipt = pipe.finish_receipt("committed", extra={"already_simulating": True})
+            self._last_receipt = receipt["path"]
             return True
         resp = self.host.call("sim_start", id=self.id)
         hr = int(resp.get("hr", 0))
         rc = int(resp.get("rc", 0))
-        if hr < 0 or (rc != 0 and rc != ALREADY_SIMULATING):
+        if hr < 0 or (rc != 0 and rc not in ALREADY_SIMULATING_CODES):
             mapped = error_for_gx("sim_start", rc, hr, resp.get("data"))
             receipt = pipe.finish_receipt("rejected", recover_note=str(mapped))
             mapped.receipt = pipe._receipt_path
@@ -653,7 +658,8 @@ class Project:
             mapped.receipt = pipe._receipt_path
             raise mapped
         self._record_windows()
-        receipt = pipe.finish_receipt("committed")
+        extra = {"already_simulating": True} if rc in ALREADY_SIMULATING_CODES else None
+        receipt = pipe.finish_receipt("committed", extra=extra)
         pipe.extra_receipt = None
         self._last_receipt = receipt["path"]
         return True

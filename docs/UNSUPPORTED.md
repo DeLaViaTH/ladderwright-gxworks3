@@ -95,9 +95,15 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   `gxw3ctl/errors.py`).  A stale pre-existing simulation must be stopped;
   start simulation from the same invocation that writes.  Offline tests cover
   the foreign/unstarted refusal for `write_devices` and the PLC button path
-  (`tests/test_acceptance_gaps.py`); a live foreign pre-existing simulator was
-  **not** exercised, and the host `0x1026` (`already_simulating`) path is
-  untested.  `Project.stimulate()` / `Project.plc_state()` are the U-14 helper
+  (`tests/test_acceptance_gaps.py`).  **t53 live `20261226T225042`:** a
+  foreign pre-existing simulator (B attached read-only to A's visible owner
+  project) is refused `SIMULATOR_FOREIGN` before the host for `write_devices`
+  and `sim_start` is refused before the host (`READONLY_PROJECT`); the owner
+  second `sim_start` is `already=true`.  The raw host second
+  `View.StartSimulator` returned **hr=1 rc=0x1015** on 1.130 and maps to
+  `GX_ALREADY_SIMULATING` (both 0x1015/0x1026 accepted; 0x1026 not reproduced
+  live, unit-tested; `tests/test_sim_already.py`).
+  `Project.stimulate()` / `Project.plc_state()` are the U-14 helper
   API (t23; live smoke in the scan re-verify run `20261226T171420`).  Window
   rect: the earlier SIM live run recorded a few-px shift between steps (each
   click's own rect check passed); the t45 re-measurement (`20261226T175332` /
@@ -222,8 +228,12 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   `rejected_receipt(_N).json` / `outcome_unknown_receipt(_N).json` /
   `saved_unverified_receipt(_N).json` / `no_op_receipt(_N).json` instead of
   `receipt.json`; `outcome_unknown` stays one attempt / no auto-retry.
-  Tested offline only (`tests/test_token_retry_until_applied.py`); no live
-  retry-to-APPLIED run exists.
+  Tested offline (`tests/test_token_retry_until_applied.py`) and **live**
+  (`20261226T224606`, 24/24): host death during `import_xml` wrote
+  `outcome_unknown_receipt.json` with the token consumed/not applied and the
+  file unchanged; the same token + payload on a fresh host committed (cold
+  reopen equal), and replay after APPLIED returned `TOKEN_REPLAYED` exit 2.
+  See [experiments/M1M2-CLOSURE.md](experiments/M1M2-CLOSURE.md).
 - **Device-comment failure codes**: `COMMENT_ENTRY_LOST` is in the error
   catalog only — commit maps comment check failures to
   `COMMENT_COUNT_UNCHANGED`; the abort-before-save and the receipt's

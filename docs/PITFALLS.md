@@ -512,3 +512,59 @@ Each item records the symptom, the evidence, and what the tool now does.
   FIFO fairness + 3-writer `20261226T221845` (21/21 checks); tests
   `test_session_fair_queue.py` (6), `test_host_abort.py` (2),
   `test_daemon_fairness_tool.py` (4).
+
+## 29. Live GX exports are timestamped; token artifacts and host-death tests (M1/M2, t53)
+- **A generated payload rebuilt from a fresh export is different bytes every
+  second.**  Every real GX export carries a new `fileHeader/@creationDateTime`.
+  `build_import` / `build_pou_update_import` / `set_st_code` / `set_ladder` /
+  `comments_import_payload` copied it, so an `add-st` / `add-ladder` /
+  `write-st` / `write-ladder` / `comments apply` preview→token apply rebuilt a
+  different raw payload when preview and apply crossed a second and was refused
+  `TOKEN_INVALID` (`20261226T223717`).  `authoring.normalize_export_header` /
+  `stable_header_copy` set the generated payload's header time to the source
+  project's `modificationDateTime` (fixed fallback); the token still binds the
+  raw payload hash.  Tests: `GeneratedPayloadTokenTest` (3;
+  `test_preview_token_order.py`).
+- **A token apply must reuse the preview's artifacts, not rewrite them with a
+  fresh export.**  Even with a stable payload, the apply's `before_text` export
+  differs only in `creationDateTime`; writing it over `export_before.xml`
+  broke R5's byte-identical preview artifact requirement
+  (`20261226T224443`).  `_write_before_export` and `_write_or_preserve_payload`
+  keep an existing preview artifact on a token-bearing apply (after the token
+  binding is validated).
+- **Host-only kill may not wake the daemon immediately.**  The hidden GX child
+  can inherit the host's socket; killing only `Gxw3Host.exe` left the daemon's
+  connection open, so the next call became `HOST_TIMEOUT` 124 after the 20 s
+  timeout instead of an immediate `OUTCOME_UNKNOWN`
+  (`20261226T224111`, 23/24 checks).  Killing the host **tree** (host + recorded
+  GX child) gives `OUTCOME_UNKNOWN` exit 1 immediately; either case is outcome
+  unknown and must not auto-retry.  The live host-death evidence kills the tree
+  and discloses the host-only timing nuance.
+- **Simulator already-start is `0x1015` on 1.130, not only `0x1026`.**  The
+  second `View.StartSimulator` on a running project returned `hr=1 rc=0x1015`
+  (`20261226T225042`); `ALREADY_SIMULATING_CODES = {0x1026, 0x1015}` and both
+  map to `GX_ALREADY_SIMULATING`.  A foreign simulator is not a second start:
+  on a **different** copy GX starts a second simulator successfully; the
+  foreign case needs the same project (e.g. B attaches read-only to A's visible
+  owner project), where `write_devices` is refused `SIMULATOR_FOREIGN`.
+  Owner early-return now updates `_last_receipt`; pinned by
+  `tests/test_sim_already.py` (2).
+- **Reader mapping and LDDB count.**  `LabelData.db` (LabelType 5126) column 1
+  is the class string, 2 the name, 3 the data-type id (observed BOOL=1,
+  INT=4) on 1.130; `LadderBlocks` row count equals live `read_ladder` rungs
+  (23 on the sample) and `MIL` count.  The V1 DSL remains an opaque readback
+  oracle.  Live `20261226T224002` (26/26; [M1M2-CLOSURE](../experiments/M1M2-CLOSURE.md)).
+- **DSH's MCP client SDK lives inside `app.asar`.**  The DSH-bundled
+  `@modelcontextprotocol/client` is importable by running the DeepSeek Harness
+  executable with `ELECTRON_RUN_AS_NODE=1` and `pathToFileURL` into
+  `resources/app.asar/dsh/node_modules/@modelcontextprotocol/client/dist/`.
+  Python's `os.path.isdir(app.asar)` is false (asar is a file to Python but a
+  directory to Electron Node) — use `os.path.exists`.  `save` verify-only
+  through MCP intentionally returns `isError`/`NOT_COMMITTED` with
+  `data.verify_only=true` (existing test contract); the token stays unburned.
+- **Evidence:** live U-15 `20261226T224002` (26/26); lifecycle
+  `20261226T224241` (29/29); post-save `20261226T224400` (18/18); token retry
+  `20261226T224606` (24/24); G21 `20261226T225042` (17/17); MCP DSH
+  `20261226T225426` (23/23); fairness 24 `20261226T225300` (21/21); all in
+  [M1M2-CLOSURE](../experiments/M1M2-CLOSURE.md).  Offline suite 711 tests OK
+  (11 skipped locally).

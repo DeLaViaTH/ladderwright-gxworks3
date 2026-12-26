@@ -7,13 +7,17 @@ reads them read-only; it never writes to the `.gx3` and never needs GX Works3.
 * ``config()`` — !!Config.xml (unit/unit id/title)
 * ``progress()`` — ConvertData/Progress.txt errors/warnings/stages
 * ``device_comments()`` — ``*_DC.db`` DEVICE_DATA + COMMENT_DATA
-* ``labels()`` — ``LabelData.db`` generic RowTbl/ColumnDataTbl rows
+* ``labels()`` — ``LabelData.db`` RowTbl/ColumnDataTbl rows (with a ``mapped``
+  class/name/data-type-id view when columns 1/2/3 are present)
 * ``programs()`` — ``*_LDDB.db`` LadderBlocks (``V1:`` DSL) + ``*_MilDB.db``
 
 The `*_DC.db` device-comment layout was verified read-only by E4b on 1.130
-FX5U (update/insert/delete rows are reflected in GX's export); the other SQLite
-layouts remain unverified schema ideas; unknown
-schemas raise ``GX3_SCHEMA_UNSUPPORTED`` instead of guessing.
+FX5U (update/insert/delete rows are reflected in GX's export).  U-15 run
+``live_u15_reader`` verified the ``LabelData`` column roles on 1.130 for ST
+local labels (column 1 class string, 2 name, 3 data-type id) and the LDDB
+layout (blocks = live ``read_ladder`` rungs); the V1 DSL itself is still an
+opaque readback oracle.  Unknown schemas raise ``GX3_SCHEMA_UNSUPPORTED``
+instead of guessing.
 """
 from __future__ import annotations
 
@@ -187,7 +191,10 @@ class Gx3Reader:
                 raise Gx3Error("GX3_SCHEMA_UNSUPPORTED",
                                "LabelData.db has an unknown layout",
                                stage="offline", exit_code=EXIT_REFUSED)
-            rows = con.execute("select LabelID, RowID, RowNo, VarType from RowTbl").fetchall()
+            rows = con.execute(
+                "select r.LabelID, r.RowID, r.RowNo, r.VarType, l.LabelTypeID "
+                "from RowTbl r left join LabelTbl l on l.LabelID = r.LabelID "
+                "order by r.LabelID, r.RowID").fetchall()
             columns = con.execute(
                 "select LabelID, RowID, ColumnID, ColumnStrValue, ColumnIntValue "
                 "from ColumnDataTbl").fetchall()
@@ -198,12 +205,20 @@ class Gx3Reader:
             values.setdefault((label_id, row_id), {})[str(column_id)] = (
                 text_value if text_value not in (None, "") else int_value)
         result = []
-        for label_id, row_id, row_no, var_type in rows:
+        for label_id, row_id, row_no, var_type, label_type in rows:
+            row_values = values.get((label_id, row_id), {})
+            mapped = None
+            if all(str(col) in row_values for col in (1, 2, 3)):
+                mapped = {"class": row_values.get("1"),
+                          "name": row_values.get("2"),
+                          "data_type_id": row_values.get("3")}
             result.append({"label_id": label_id, "row_id": row_id, "row_no": row_no,
-                           "var_type": var_type,
-                           "values": values.get((label_id, row_id), {})})
+                           "var_type": var_type, "label_type_id": label_type,
+                           "mapped": mapped, "values": row_values})
         return {"member": member, "rows": result,
-                "note": "generic column dump; column-name mapping is E4b/1.130-unverified"}
+                "note": "1.130 FX5U: column 1 class, 2 name, 3 data-type id "
+                        "(verified for ST-local labels, LabelType 5126); other label "
+                        "types keep the raw column dump"}
 
     def programs(self):
         member = self._member(suffix="_LDDB.db")
@@ -235,7 +250,8 @@ class Gx3Reader:
             "blocks": [{"id": r[0], "pos": r[1], "blocktype": r[2], "data": r[3],
                         "rowsize": r[4], "translated": r[5]} for r in blocks],
             "mil": [{"id": r[0], "pos": r[1], "data": r[2]} for r in mil],
-            "note": "V1: DSL is a readback oracle; never used for authoring",
+            "note": "1.130 FX5U: LadderBlocks row count matches live read_ladder "
+                    "rungs; V1: DSL is an opaque readback oracle, never used for authoring",
         }
 
     def summary(self):
