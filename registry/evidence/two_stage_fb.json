@@ -1,0 +1,15 @@
+{
+  "cap_id": "two_stage_fb",
+  "run_id": "20261226T085957Z-34a928",
+  "engine": "1.130.0.1",
+  "cpu": "FX5U",
+  "target": "project_file",
+  "date": "2026-12-26T16:00:10+07:00",
+  "receipt_path": "docs/experiments/receipts/E2b-call-20261226T155835.json",
+  "receipt_sha256": "e7cb95d891f12681fdb6af9ea9fca737ddffcc2cd410a82a0cf8f6fd7c7b4fae",
+  "artifact_sha256": "e7cb95d891f12681fdb6af9ea9fca737ddffcc2cd410a82a0cf8f6fd7c7b4fae",
+  "artifact_path": "docs/experiments/receipts/E2b-call-20261226T155835.json",
+  "level": "L4",
+  "reviewer": "self-review: receipt+cold_reopen+sim (E2b FUN two-stage: F_Add declaration -> FUNCALL caller, D0=7 in Simulator3)",
+  "outcome": "committed"
+}

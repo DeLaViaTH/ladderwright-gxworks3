@@ -1,0 +1,160 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T082448Z-1a3242",
+  "ts": "2026-12-26T15:24:49+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "rebuild",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356",
+    "flags": {
+      "compiled": false,
+      "modified": true
+    },
+    "state_hash": "9c274d4171c1eae29093553b8c0dc8e72983ca6431c4f13c224f28ba12e44aa9"
+  },
+  "after": {
+    "file_sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356",
+    "flags": {
+      "compiled": true,
+      "modified": true
+    },
+    "state_hash": "e0fd8385a4b994fe2b54223421f8e024b093bf5cfc628554c6ffeeccf0fb309b"
+  },
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": []
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\847b349eccee\\rolling\\e4a_comments.20261226T082448248572Z.a520c081.gx3",
+    "sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356",
+    "size": 520164,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "export_before": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T082448Z-1a3242\\export_before.xml",
+    "export_after": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T082448Z-1a3242\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 1.019
+}

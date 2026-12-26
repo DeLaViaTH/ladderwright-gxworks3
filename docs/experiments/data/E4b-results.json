@@ -1,0 +1,165 @@
+{
+  "ts": "2026-12-26T15:35:00+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "source": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+  "cases": {
+    "A_update": {
+      "member": "5dbf54f1a6ce68b0_DC.db",
+      "db_rows_updated": 1,
+      "row_before": [
+        1,
+        "E4A TEST COMMENT"
+      ],
+      "before_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "offline_after_edit": {
+        "D100": "E4B ROW EDIT",
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "after_open_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4B ROW EDIT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "copy_sha": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+      "worked_sha": "f8036c44b5c4e692cf99df34839dd0431b68903f7f5ee6dffae9dcedfefc0c42"
+    },
+    "B_insert": {
+      "member": "5dbf54f1a6ce68b0_DC.db",
+      "new_device_seq": 2921,
+      "comment_seqs": [
+        2920,
+        2921
+      ],
+      "sm0_device_seq": 1,
+      "before_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "offline_after_edit": {
+        "D100": "E4A TEST COMMENT",
+        "SM0": "E4B ADD SM0",
+        "D101": "E4B ADD D101",
+        "count": 2921
+      },
+      "after_open_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": {
+          "7": "E4B ADD SM0"
+        },
+        "D101": {
+          "7": "E4B ADD D101"
+        },
+        "count": 2921
+      },
+      "copy_sha": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+      "worked_sha": "7b4a0416354c8f60c00c9b2baeb301415129c28304732f4a1649949cfc28ee5f"
+    },
+    "C_delflag": {
+      "member": "5dbf54f1a6ce68b0_DC.db",
+      "db_rows_updated": 1,
+      "before_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "offline_after_edit": {
+        "D100": "E4A TEST COMMENT",
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "after_open_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "copy_sha": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+      "worked_sha": "3bf9f08e642b41a7ce37fadfaca6a9e44d2f7ffd15827c1b49479affc02b8c28"
+    },
+    "D_delete": {
+      "member": "5dbf54f1a6ce68b0_DC.db",
+      "db_rows_deleted": 1,
+      "device_seq": 2920,
+      "before_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": {
+          "7": "E4A TEST COMMENT"
+        },
+        "SM0": null,
+        "D101": null,
+        "count": 2919
+      },
+      "offline_after_edit": {
+        "D100": null,
+        "SM0": null,
+        "D101": null,
+        "count": 2918
+      },
+      "after_open_export": {
+        "flags": {
+          "compiled": true,
+          "modified": false
+        },
+        "D100": null,
+        "SM0": null,
+        "D101": null,
+        "count": 2918
+      },
+      "copy_sha": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+      "worked_sha": "fca1e0f9036a69b6250d88376317195bff06cf2764c7043e9ffa28a5b942e45a"
+    }
+  },
+  "source_sha": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+  "source_sha_after": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a"
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T092523Z-973485",
+  "ts": "2026-12-26T16:25:39+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fb_rename_sum_out_after.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226t162352\\fb_rename_sum_out_after.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "cc453e69b51270a725db7643de3d89523968dc98877d9b5dc833514cd469d0cf",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "9943d2d0dde29e32a1d8828576d8882bec3ac8cc1dc902c7b366ab1b18c5c97f"
+  },
+  "after": {
+    "file_sha256": "fb38270783fdfdfec95f5543bd7a39f402a0965a635de7e98306b96387733343",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "c9884787e5b94e8e786b771a4d0dbe78d6ab95926f4c00b83f3da2c28677c673"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "c01d8d0b2be16c7f3a1fb7abecdb1011aa5013a1fcc0a07c71fc13ab7f6be8be",
+    "bytes": 4608,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "content_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": false,
+    "added": [
+      "pou:FB_Add2",
+      "project:projectFolders"
+    ],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": [
+      "pous",
+      "settings"
+    ]
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "check_warnings": 0
+    },
+    {
+      "name": "verify",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "0cd04d0ecc7c0648b8b464692e1be6e292263d353bb0d7742db3bc2b721669c5",
+    "diff": "equal",
+    "canonical_sha256": "c058486250513ddbcc536409b627581f19ec1a3125a293d63817a58f44e45f23",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_stdb",
+    "ok": true,
+    "sha256": "fb38270783fdfdfec95f5543bd7a39f402a0965a635de7e98306b96387733343",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_stdb",
+      "sha256": "fb38270783fdfdfec95f5543bd7a39f402a0965a635de7e98306b96387733343",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "fb_rename_sum_out_after",
+      "progress_errors": null,
+      "progress_warnings": null,
+      "stdb_count": 1
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\a68c4cd75fa7\\rolling\\fb_rename_sum_out_after.20261226T092523890169Z.cc453e69.gx3",
+    "sha256": "cc453e69b51270a725db7643de3d89523968dc98877d9b5dc833514cd469d0cf",
+    "size": 325090,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\a68c4cd75fa7\\last_known_good\\fb_rename_sum_out_after.20261226T092539402334Z.fb382707.gx3"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fb_rename_sum_out_after_decl\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fb_rename_sum_out_after_decl\\export_before.xml",
+    "export_after": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fb_rename_sum_out_after_decl\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 15.529,
+  "persisted": true,
+  "canonical_sha256": "c058486250513ddbcc536409b627581f19ec1a3125a293d63817a58f44e45f23"
+}

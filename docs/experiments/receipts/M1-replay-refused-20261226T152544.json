@@ -1,0 +1,92 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T082609Z-6e7386",
+  "ts": "2026-12-26T15:26:09+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226T152544\\work_a.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226t152544\\work_a.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "47a14d648c52e6c6b50f1fd30733ac7d13d683d0a327497ea8d188fe0af0c550"
+  },
+  "after": {},
+  "payload": {
+    "kind": "xml",
+    "sha256": "2418cbf187ba74e3722ff0fb9b7fc69d527f544d3791493d6f9a28387a016472",
+    "bytes": 4148,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\069cf0c7255e\\rolling\\work_a.20261226T082609470967Z.f457607d.gx3",
+    "sha256": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+    "size": 540415,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226T152544\\run_tx\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226T152544\\run_tx\\export_before.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "rejected",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": "TOKEN_REPLAYED: token replayed — create a new preview",
+  "duration_s": 0.162
+}

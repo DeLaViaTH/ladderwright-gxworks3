@@ -1,0 +1,125 @@
+{
+  "ts": "2026-12-26T16:06:09+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "script": "live_orphan_restart.py",
+  "steps": {
+    "start_1": {
+      "started": true,
+      "pid": 10940,
+      "port": 13410
+    },
+    "open": {
+      "session_id": "s-e7c1815ae0cd",
+      "owner": {
+        "host_pid": 18484,
+        "daemon_pid": 10940,
+        "created_by": "gx3d"
+      },
+      "host_pid": 18484,
+      "target": "project"
+    },
+    "registry_while_open": {
+      "file_exists": true,
+      "pid": 10940,
+      "sessions": [
+        [
+          "s-e7c1815ae0cd",
+          "open"
+        ]
+      ],
+      "has_project_object": false,
+      "locks": [
+        "c07835cb33b6f8e0.lock"
+      ]
+    },
+    "daemon_killed": {
+      "terminate_returned": true,
+      "daemon_pid_alive": false,
+      "read_daemon": null,
+      "daemon_json_still_exists": true,
+      "daemon_json_pid": 10940,
+      "lock_files_left": [
+        "c07835cb33b6f8e0.lock"
+      ],
+      "host_pid_alive": true
+    },
+    "start_2": {
+      "started": true,
+      "pid": 14420,
+      "port": 13443
+    },
+    "restart_registry": {
+      "new_pid": 14420,
+      "new_pid_differs": true,
+      "recovered_present": true,
+      "stale_daemon_pid": 10940,
+      "orphan_sessions": [
+        {
+          "session_id": "s-e7c1815ae0cd",
+          "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_orphan\\20261226T160609\\orphan.gx3",
+          "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_orphan\\20261226t160609\\orphan.gx3",
+          "state": "open",
+          "mode": "copy",
+          "readonly": false,
+          "started_at": "2026-12-26T16:06:15+07:00",
+          "host_pid": 18484
+        }
+      ],
+      "stale_locks": [
+        "C:\\Users\\user\\AppData\\Local\\gx3host\\locks\\c07835cb33b6f8e0.lock"
+      ],
+      "sessions_now": [],
+      "locks_now": [],
+      "host_pid_now": null
+    },
+    "ping_after_restart": {
+      "pong": true,
+      "sessions": 0,
+      "pid": 14420
+    },
+    "open_after_restart": {
+      "session_id": "s-37cc7e6a510d",
+      "new_session_id": true,
+      "target": "project",
+      "host_pid": 26332
+    },
+    "call_after_restart": {
+      "ok": true,
+      "keys": [
+        "flags",
+        "global_labels",
+        "plc_type",
+        "pous",
+        "sdts"
+      ]
+    },
+    "close_after_restart": {
+      "closed": [
+        "s-37cc7e6a510d"
+      ]
+    },
+    "stop_new": {
+      "stopped": true,
+      "pid": 14420
+    },
+    "orphan_cleanup": {
+      "host_pid": 18484,
+      "host_alive_before": false,
+      "children": [],
+      "killed_host": false,
+      "killed_children": [],
+      "host_alive_after": false,
+      "children_alive_after": []
+    }
+  },
+  "source_sha": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "copy_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "daemon_before": null,
+  "daemon_pid_before_kill": 10940,
+  "host_pid_before_kill": 18484,
+  "daemon_after": null,
+  "raw_daemon_after": null,
+  "locks_after": [],
+  "copy_sha_after": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "source_sha_after": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e"
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T092241Z-a56d04",
+  "ts": "2026-12-26T16:22:56+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_nowire.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226t161856\\fsel_simple_nowire.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "5c1e18b74797de63ee26b741cf5ce1502848f37896e0cd8cd8c6d754ef8d8309",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "9df48ef1bc660efe02304e381d5fe38eef32ac33aa0fed8d109df9a0aed737fd"
+  },
+  "after": {
+    "file_sha256": "c4052cea074988447c80177e42a6ab4b27056b50b6233b3dc130e171a0b65fbb",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "447560b40d111a629ddc7a9836b447ee6a30d047b56bc973431658effa97160b"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "95adc288cd3894df0b7e676055aeccc714d02636cb0dd8a570bddfea9fb06328",
+    "bytes": 4510,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "content_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": false,
+    "added": [
+      "pou:F_Sel2",
+      "project:projectFolders"
+    ],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": [
+      "pous",
+      "settings"
+    ]
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "check_warnings": 0
+    },
+    {
+      "name": "verify",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "456a86e01464cb6cc4869ad73b3b75f2db64b6248e0e85888501c3b88f04b437",
+    "diff": "equal",
+    "canonical_sha256": "1a1475a33f5c8b4cb6c341c77e946fdbd9885ef4b3b5c2a598a8515f308e7f9a",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_stdb",
+    "ok": true,
+    "sha256": "c4052cea074988447c80177e42a6ab4b27056b50b6233b3dc130e171a0b65fbb",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_stdb",
+      "sha256": "c4052cea074988447c80177e42a6ab4b27056b50b6233b3dc130e171a0b65fbb",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "fsel_simple_nowire",
+      "progress_errors": null,
+      "progress_warnings": null,
+      "stdb_count": 1
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\c4baa6f8c9db\\rolling\\fsel_simple_nowire.20261226T092241039142Z.5c1e18b7.gx3",
+    "sha256": "5c1e18b74797de63ee26b741cf5ce1502848f37896e0cd8cd8c6d754ef8d8309",
+    "size": 325060,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\c4baa6f8c9db\\last_known_good\\fsel_simple_nowire.20261226T092256310777Z.c4052cea.gx3"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_nowire_decl\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_nowire_decl\\export_before.xml",
+    "export_after": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_nowire_decl\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 15.29,
+  "persisted": true,
+  "canonical_sha256": "1a1475a33f5c8b4cb6c341c77e946fdbd9885ef4b3b5c2a598a8515f308e7f9a"
+}

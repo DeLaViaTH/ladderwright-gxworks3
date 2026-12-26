@@ -1,0 +1,217 @@
+{
+  "ok": true,
+  "command": "doctor",
+  "data": {
+    "ok": true,
+    "version": "0.2.0",
+    "checks": [
+      {
+        "name": "python_version",
+        "ok": true,
+        "severity": "info",
+        "message": "Python 3.13.7",
+        "fix": "install Python 3.10+ (3.13 tested)"
+      },
+      {
+        "name": "host_exe",
+        "ok": true,
+        "severity": "info",
+        "message": "host exe: D:\\work\\gxw3-control\\bin\\Gxw3Host.exe",
+        "fix": "run install.ps1 to build/copy bin/Gxw3Host.exe"
+      },
+      {
+        "name": "host_path_ascii",
+        "ok": true,
+        "severity": "info",
+        "message": "host exe path is ASCII",
+        "fix": "copy the host to an ASCII path (%LOCALAPPDATA%\\gx3host)"
+      },
+      {
+        "name": "host_sha_pin",
+        "ok": true,
+        "severity": "info",
+        "message": "host sha256 51d61f055c4b (pinned 51d61f055c4b)",
+        "fix": "rebuild/install the host or re-pin with doctor --pin-host"
+      },
+      {
+        "name": "integrity",
+        "ok": true,
+        "severity": "info",
+        "message": "process integrity: high",
+        "fix": "run from a medium-integrity shell (gx3ctl.ps1), not a Low sandbox"
+      },
+      {
+        "name": "gxw3call_dll",
+        "ok": true,
+        "severity": "info",
+        "message": "GXW3Call.dll: D:\\Program\\MELSOFT\\GPPW3\\GXW3Call.dll",
+        "fix": "install GX Works3 (1.130) / register the COM server"
+      },
+      {
+        "name": "gx_works3_version",
+        "ok": true,
+        "severity": "info",
+        "message": "GX Works3 1.130.0.1 (expected 1.130)",
+        "fix": "only 1.130.0.1 is verified; other versions stay unverified"
+      },
+      {
+        "name": "gx_running",
+        "ok": true,
+        "severity": "warning",
+        "message": "GXW3.exe running: False",
+        "fix": "a running user GUI holds project locks; coexistence is E0-tested"
+      },
+      {
+        "name": "simulator_window",
+        "ok": true,
+        "severity": "info",
+        "message": "GX Simulator3 windows visible: 0",
+        "fix": ""
+      },
+      {
+        "name": "state_dir_writable",
+        "ok": true,
+        "severity": "info",
+        "message": "writable: C:\\Users\\user\\AppData\\Local\\gx3host",
+        "fix": "set GX3_STATE_DIR to a writable local directory"
+      },
+      {
+        "name": "temp_writable",
+        "ok": true,
+        "severity": "info",
+        "message": "writable: C:\\Users\\user\\AppData\\Local\\Temp",
+        "fix": "set GX3_STATE_DIR to a writable local directory"
+      },
+      {
+        "name": "host_spawn",
+        "ok": true,
+        "severity": "info",
+        "message": "host started; OpenIF 35, 32-bit",
+        "fix": "host spawns a hidden GX Works3 process"
+      },
+      {
+        "name": "openif_version",
+        "ok": true,
+        "severity": "warning",
+        "message": "OpenIF version 35 (expected 35)",
+        "fix": "use GX Works3 1.130.0.1"
+      },
+      {
+        "name": "host_bits",
+        "ok": true,
+        "severity": "info",
+        "message": "host bits: 32",
+        "fix": "host must be x86 (32-bit)"
+      }
+    ],
+    "summary": {
+      "total": 14,
+      "failed": 0,
+      "warnings": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "python_version",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "host_exe",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "host_path_ascii",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "host_sha_pin",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "integrity",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "gxw3call_dll",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "gx_works3_version",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "gx_running",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "simulator_window",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "state_dir_writable",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "temp_writable",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "host_spawn",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "openif_version",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "host_bits",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "warnings": [],
+  "steps": [],
+  "receipt": null,
+  "error": null
+}

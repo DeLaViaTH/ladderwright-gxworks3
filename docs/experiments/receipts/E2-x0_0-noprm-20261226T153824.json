@@ -1,0 +1,92 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T084012Z-4e3719",
+  "ts": "2026-12-26T15:40:13+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "write_devices",
+  "level": "C3",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226T153824\\two_stage_noprm.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226t153824\\two_stage_noprm.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "823f42d7d9c1f90241e870f659e7adc589cd289438347cff30df0f2a52cb8cb2",
+    "flags": {
+      "compiled": true,
+      "modified": true
+    },
+    "state_hash": "d78277f40f3028b289f686290fc75a2f942a4af34ea6a95fb92e17f515fdc9b3"
+  },
+  "after": {},
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "readback",
+      "want": {
+        "X0": 0
+      },
+      "got": {
+        "X0": 0
+      },
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C3",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "write_devices",
+      "level": "C3",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.387,
+  "readback": {
+    "X0": 0
+  }
+}

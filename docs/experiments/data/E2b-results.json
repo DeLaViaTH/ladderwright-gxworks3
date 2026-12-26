@@ -1,0 +1,389 @@
+{
+  "ts": "2026-12-26T15:58:35+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "script": "live_e2b_fun_path.py",
+  "cases": {
+    "same_import": {
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "apply_error": {
+        "code": "GX_IMPORT_FAILED",
+        "exit_code": 3,
+        "message": "GX_IMPORT_FAILED: import (0x00001903): import failed (hr=0x1903). On 1.130/FX5U the live trigger was a malformed payload (comment inside a rung); E1 showed a fresh project WITHOUT PRM imports a valid payload with 0 errors [0x00001903] — validate the payload (`validate --xml`); do not assume missing PRM; verify readback",
+        "details": {
+          "rc": 6403,
+          "hr": 1,
+          "data": {
+            "errors": 136
+          }
+        },
+        "gx_code": 6403,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\same_import_apply_same\\receipt.json"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "ProgPou"
+        ],
+        "F_Add": {
+          "pou_type": null,
+          "language": null,
+          "st": null,
+          "ladder": null,
+          "interface": null
+        },
+        "ProgPou_ladder": [
+          "END"
+        ],
+        "has_fun_call": false,
+        "has_block_markers": false,
+        "post_block_rung": []
+      },
+      "sha_after": "7030c5b92348a786429a0b88e91a26c5b09b61f66218958b92a5bd1dfe6db01a",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\same_import_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 9768974,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\same_import_plc_run\\receipt.json"
+        },
+        "D0_after_run": {
+          "D0": 0,
+          "M0": 0
+        },
+        "plc_stop": {
+          "ok": true
+        },
+        "sim_stop": {
+          "ok": true
+        }
+      }
+    },
+    "two_stage": {
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\two_stage_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "2bf59aba92fc3424c1f7965fadfe74bf746a4d8c8da97f45808fc012a0904a75",
+          "diff": "equal",
+          "canonical_sha256": "8e168172f0a2f4f244f34a44492f3ebc35749aef26ad2eb6b94d93cf74b88be0",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "8a851d870b568629d2cdf40767ac00dbff3f3f25095bc15a52640853f1008344",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "8a851d870b568629d2cdf40767ac00dbff3f3f25095bc15a52640853f1008344",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "two_stage",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "F_Add",
+        "ProgPou"
+      ],
+      "call_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\two_stage_call\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "322411ff2347a912fc613aec76d3cae073422e1016e02692b7fd4cee2db6bb87",
+          "diff": "equal",
+          "canonical_sha256": "dc8704e65f357fa7643890d64025bb3ed035adde680af16d8b148b568c077245",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "9745fb6136e17df1d84f6cc741003c9027c4dc04f30698ebf1565678ac185e0b",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "9745fb6136e17df1d84f6cc741003c9027c4dc04f30698ebf1565678ac185e0b",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "two_stage",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "F_Add",
+          "ProgPou"
+        ],
+        "F_Add": {
+          "pou_type": "function",
+          "language": "st",
+          "st": "F_Add := inA + inB;",
+          "ladder": [],
+          "interface": {
+            "inputVars": [
+              "inA",
+              "inB"
+            ]
+          }
+        },
+        "ProgPou_ladder": [
+          ";*;FUN BLK START",
+          "LD TRUE",
+          "MOV K3 inA",
+          "LD TRUE",
+          "MOV K4 inB",
+          "FUNCALL F_Add",
+          "inA IN:INT",
+          "inB IN:INT",
+          "F_Add OUT:INT",
+          "LD TRUE",
+          "MOV F_Add D0",
+          ";*;FUN BLK END",
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ],
+        "has_fun_call": true,
+        "has_block_markers": true,
+        "post_block_rung": [
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ]
+      },
+      "sha_after": "9745fb6136e17df1d84f6cc741003c9027c4dc04f30698ebf1565678ac185e0b",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\two_stage_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 2494596,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\two_stage_plc_run\\receipt.json"
+        },
+        "D0_after_run": {
+          "D0": 7,
+          "M0": 1
+        },
+        "plc_stop": {
+          "ok": true
+        },
+        "sim_stop": {
+          "ok": true
+        }
+      }
+    }
+  }
+}

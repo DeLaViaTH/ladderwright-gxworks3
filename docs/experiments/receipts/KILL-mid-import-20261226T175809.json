@@ -1,0 +1,100 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T105838Z-1e4edb",
+  "ts": "2026-12-26T17:58:41+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_import_a1.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226t175809\\kill_mid_import_a1.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+  },
+  "after": {},
+  "payload": {
+    "kind": "xml",
+    "sha256": "3784373b417682699238c42aaff3e5f1b98f39ca9bbf8e273f97cb143efafbd4",
+    "bytes": 24236,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "error",
+      "rc": 0,
+      "ok": false,
+      "error": "host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host"
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\0d4d80f3dab0\\rolling\\kill_mid_import_a1.20261226T105838924361Z.3b6698f5.gx3",
+    "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "size": 506403,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_run\\export_before.xml",
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_run\\payload.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "outcome_unknown",
+  "leave_state": {
+    "modified": "unknown",
+    "compiled": "unknown"
+  },
+  "recover_note": "OUTCOME_UNKNOWN: host failed during import: host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+  "duration_s": 2.268
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T082447Z-331e04",
+  "ts": "2026-12-26T15:24:48+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "import_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "273c54330ff405e4edd4b1efffe6bf20e8fdef5d76732997728ac113588e91aa"
+  },
+  "after": {
+    "file_sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "3aa60255382a208545f151eae36a40d2cc657a9c6c028453bd4631f28065798b",
+    "bytes": 1423794,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": null,
+      "ok": false,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "error",
+      "rc": 0,
+      "ok": false,
+      "error": "import_xml"
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\847b349eccee\\rolling\\e4a_comments.20261226T082447289143Z.a520c081.gx3",
+    "sha256": "a520c0814cb4f6dc4d36fbd56ecc0dae788deaa8145e334900c23246e9cf4356",
+    "size": 520164,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\run_e4a_bad_20261226T152252\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\run_e4a_bad_20261226T152252\\export_before.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "rejected",
+  "leave_state": {
+    "modified": true,
+    "compiled": false
+  },
+  "recover_note": "GX_IMPORT_FAILED: import (0x00001903): import failed (hr=0x1903). On 1.130/FX5U the live trigger was a malformed payload (comment inside a rung); E1 showed a fresh project WITHOUT PRM imports a valid payload with 0 errors [0x00001903] — validate the payload (`validate --xml`); do not assume missing PRM; verify readback",
+  "duration_s": 0.946
+}

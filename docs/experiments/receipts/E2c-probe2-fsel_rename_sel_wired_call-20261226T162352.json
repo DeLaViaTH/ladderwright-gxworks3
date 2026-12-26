@@ -1,0 +1,307 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T092654Z-e87820",
+  "ts": "2026-12-26T16:27:08+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fsel_rename_sel_wired.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226t162352\\fsel_rename_sel_wired.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "346655e6f5b0e53cdef419a3bff64be231a9ad4621b480637d2cace077d5842c",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "b58b845edd30650877a55fd4b0aab8e5e2502240ecbae295cb473fe15470ece9"
+  },
+  "after": {
+    "file_sha256": "9917448f1b84ce7b2efa04b648638918b7a9dd040eba20737e369e89ae3da40d",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "a4a807a63e396c59e8c8d3cf1046b8f05fbe41dee2365fea02958718dd3ab7f6"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "044652d470dd8935ee0840b780001c8f5465992e26ecdd8507687c898cef100c",
+    "bytes": 5612,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "content_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    }
+  },
+  "diff_summary": {
+    "equal": false,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "pou:ProgPou"
+    ],
+    "areas": {
+      "pous": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": [
+      "pous"
+    ]
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "check_warnings": 0
+    },
+    {
+      "name": "verify",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "fd2a1cb62375ecb408e9e5adae6dc7f595b53dced723f84a7213f202c6eae67d",
+    "diff": "equal",
+    "canonical_sha256": "205995d845d91f9d95fab46906b669cc3d0847fef829c1156993f37bb948fd2d",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_stdb",
+    "ok": true,
+    "sha256": "9917448f1b84ce7b2efa04b648638918b7a9dd040eba20737e369e89ae3da40d",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_stdb",
+      "sha256": "9917448f1b84ce7b2efa04b648638918b7a9dd040eba20737e369e89ae3da40d",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "fsel_rename_sel_wired",
+      "progress_errors": null,
+      "progress_warnings": null,
+      "stdb_count": 1
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\9e34b78de10b\\rolling\\fsel_rename_sel_wired.20261226T092654201749Z.346655e6.gx3",
+    "sha256": "346655e6f5b0e53cdef419a3bff64be231a9ad4621b480637d2cace077d5842c",
+    "size": 346375,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\9e34b78de10b\\last_known_good\\fsel_rename_sel_wired.20261226T092708932798Z.9917448f.gx3"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fsel_rename_sel_wired_call\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fsel_rename_sel_wired_call\\export_before.xml",
+    "export_after": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe2_20261226T162352\\fsel_rename_sel_wired_call\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 14.751,
+  "persisted": true,
+  "canonical_sha256": "205995d845d91f9d95fab46906b669cc3d0847fef829c1156993f37bb948fd2d"
+}

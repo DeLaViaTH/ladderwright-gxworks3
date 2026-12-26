@@ -1,0 +1,20 @@
+# local environments / bundled runtimes (not part of the public repo)
+.venv/
+py32/
+refs/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# local run artifacts and raw live-run work dirs
+tests/work/
+tests/archive/
+host.log
+/receipts/
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

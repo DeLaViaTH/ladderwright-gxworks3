@@ -1,0 +1,265 @@
+{
+  "ts": "2026-12-26T14:59:44+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "flows": {
+    "E0a_open_baseline": {
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "open_readonly_s": 6.69,
+      "plc_type": {
+        "name": "FX5U",
+        "series": 11,
+        "type": 528
+      },
+      "flags_after_open_ro": {
+        "compiled": true,
+        "modified": false
+      },
+      "pous": [
+        "ProgPou"
+      ],
+      "export_chars": 715449,
+      "sha_after_open_ro_export_close": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "open_side_effect": false,
+      "flags_after_open_rw": {
+        "compiled": true,
+        "modified": false
+      },
+      "sha_after_open_rw": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "rw_diff_equal": true
+    },
+    "E0a_save_roundtrip": {
+      "sha_before_save": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "flags_before_save": {
+        "compiled": true,
+        "modified": false
+      },
+      "outcome": "committed",
+      "receipt": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T080011Z-a332bc\\receipt.json",
+      "checks": [
+        {
+          "name": "preflight_ok",
+          "want": true,
+          "got": true,
+          "ok": true,
+          "gating": true
+        },
+        {
+          "name": "saved_file_exists",
+          "want": true,
+          "got": true,
+          "ok": true,
+          "gating": true
+        },
+        {
+          "name": "cold_reopen",
+          "want": true,
+          "got": true,
+          "ok": true,
+          "gating": true
+        },
+        {
+          "name": "offline_fingerprint",
+          "want": true,
+          "got": true,
+          "ok": true,
+          "gating": true
+        }
+      ],
+      "cold_reopen": {
+        "ok": true,
+        "export_sha256": "22e9a3170823a83b93d9b34461d9c3b9349617099a05b9ec0cff5a01045b4df5",
+        "diff": "equal",
+        "canonical_sha256": "bc5bd1923f0ca4ab061bbf22b87b9be9593842baa345850bf4c50ae8360d7bc3",
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        },
+        "errors": []
+      },
+      "offline_verify": {
+        "level": "zip_config_progress_stdb",
+        "ok": true,
+        "sha256": "e1786ef40c13cf7f6181352a2093bd3d95b9b7512682bf98e6c1ea91508e1ae4",
+        "fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb",
+          "sha256": "e1786ef40c13cf7f6181352a2093bd3d95b9b7512682bf98e6c1ea91508e1ae4",
+          "unit": "FX5U",
+          "unit_id": "528",
+          "title": "Coffe",
+          "progress_errors": 0,
+          "progress_warnings": 0,
+          "stdb_count": 0
+        }
+      },
+      "sha_after_save": "e1786ef40c13cf7f6181352a2093bd3d95b9b7512682bf98e6c1ea91508e1ae4"
+    },
+    "E0b_cold_reopen": {
+      "ok": true,
+      "export_sha256": "3ebe9e834b443705a9dd50718c40d39d4ecb5c95cc1f88e9e4d5ec94bc630acf",
+      "diff": "equal",
+      "canonical_sha256": "bc5bd1923f0ca4ab061bbf22b87b9be9593842baa345850bf4c50ae8360d7bc3",
+      "diff_summary": {
+        "equal": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "areas": {
+          "pous": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          },
+          "comments": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          },
+          "labels": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          },
+          "sdts": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          },
+          "tasks": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          },
+          "settings": {
+            "added": 0,
+            "removed": 0,
+            "changed": 0
+          }
+        },
+        "changed_areas": []
+      },
+      "errors": [],
+      "export_chars": 715459
+    },
+    "E0b_kill_after_save": {
+      "host_pid": 4092,
+      "gx_children": [
+        [
+          28124,
+          "GXW3.exe"
+        ]
+      ],
+      "killed": true,
+      "children_killed": [
+        {
+          "pid": 28124,
+          "name": "GXW3.exe"
+        }
+      ],
+      "children_after": [
+        [
+          28124,
+          "GXW3.exe"
+        ]
+      ],
+      "reopen_ok": true,
+      "diff_equal": true,
+      "sha_after_save": "5d41868daf77153ccb7cbab022599982e9d5cf901af61ab6229aecc32ebc6343",
+      "sha_after_kill": "5d41868daf77153ccb7cbab022599982e9d5cf901af61ab6229aecc32ebc6343"
+    },
+    "E0d_hidden_coexistence": {
+      "host0_pid": 22272,
+      "host0_open": true,
+      "host1_pid": 3544,
+      "host1_open": true,
+      "different_pids": true,
+      "visible_gui_coexistence": "not exercised in this run"
+    },
+    "E0e_fingerprint": {
+      "sample": {
+        "ok": true,
+        "level": "zip_config_progress_stdb",
+        "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+        "unit": "FX5U",
+        "unit_id": "528",
+        "title": "Coffe",
+        "progress_errors": 0,
+        "progress_warnings": 0,
+        "stdb_count": 0
+      },
+      "saved_1_130": {
+        "ok": true,
+        "level": "zip_config_progress_stdb",
+        "sha256": "e1786ef40c13cf7f6181352a2093bd3d95b9b7512682bf98e6c1ea91508e1ae4",
+        "unit": "FX5U",
+        "unit_id": "528",
+        "title": "Coffe",
+        "progress_errors": 0,
+        "progress_warnings": 0,
+        "stdb_count": 0
+      },
+      "saved_level": "zip_config_progress_stdb",
+      "saved_problems": [],
+      "sample_level": "zip_config_progress_stdb"
+    },
+    "E0f_paths": {
+      "spaces": {
+        "open": true,
+        "pous": [
+          "ProgPou"
+        ],
+        "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e0\\path with spaces\\project copy.gx3",
+        "policy_problems": []
+      },
+      "thai": {
+        "open": true,
+        "pous": [
+          "ProgPou"
+        ],
+        "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e0\\path ไทย\\โปรเจกต์ copy.gx3",
+        "policy_problems": []
+      }
+    }
+  },
+  "conclusion": {
+    "E0a": "baseline open/export/close/save recorded above",
+    "E0b": "cold reopen result recorded above",
+    "E0e": "saved-by-1.130 project has no ConvertData/Progress.txt; fingerprint falls back to zip_config_stdb",
+    "E0d": "hidden-hidden coexistence tested; visible GUI coexistence not exercised"
+  }
+}

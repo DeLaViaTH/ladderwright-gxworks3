@@ -1,0 +1,353 @@
+{
+  "ts": "2026-12-26T16:05:19+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "script": "live_session_timeout.py",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 27472,
+      "port": 12801,
+      "log": "C:\\Users\\user\\AppData\\Local\\gx3host\\sessions\\daemon.log"
+    },
+    "ping": {
+      "pong": true,
+      "sessions": 0,
+      "host_pid": null
+    },
+    "open": {
+      "session_id": "s-66d86c3ff9fa",
+      "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_timeout\\20261226T160519\\project.gx3",
+      "sha256": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+      "mode": "copy",
+      "owner": {
+        "host_pid": 28872,
+        "daemon_pid": 27472,
+        "created_by": "gx3d"
+      },
+      "host_pid": 28872,
+      "target": "project",
+      "state": "open",
+      "readonly": false
+    },
+    "timeout": {
+      "code": "HOST_TIMEOUT",
+      "exit_code": 124,
+      "message": "HOST_TIMEOUT: host call save did not finish within 0.0s; the session state is unknown — inspect GX Works3; recover before retrying",
+      "details": {
+        "outcome": "outcome_unknown",
+        "leave_state": {
+          "modified": "unknown",
+          "compiled": "unknown"
+        },
+        "method": "save",
+        "session_id": "s-66d86c3ff9fa",
+        "timeout_s": 0.02,
+        "session_state": "unknown",
+        "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+      },
+      "elapsed_s": 0.039
+    },
+    "ping_while_inflight": {
+      "pong": true,
+      "ms": 15.6,
+      "inflight": [
+        {
+          "session_id": "s-66d86c3ff9fa",
+          "state": "unknown",
+          "inflight": {
+            "method": "save",
+            "started_at": "2026-12-26T16:05:26+07:00",
+            "timeout_s": 0.02,
+            "timed_out": true,
+            "timed_out_at": "2026-12-26T16:05:26+07:00"
+          }
+        }
+      ],
+      "answered_during_inflight": true,
+      "host_pid": 28872
+    },
+    "list_while_inflight": {
+      "ms": 1.0,
+      "state": "unknown",
+      "has_inflight": true,
+      "inflight": {
+        "method": "save",
+        "started_at": "2026-12-26T16:05:26+07:00",
+        "timeout_s": 0.02,
+        "timed_out": true,
+        "timed_out_at": "2026-12-26T16:05:26+07:00"
+      }
+    },
+    "late_completion": {
+      "waited_s": 12.79,
+      "state": "open",
+      "recovered_after_timeout": {
+        "method": "save",
+        "at": "2026-12-26T16:05:39+07:00",
+        "error": null
+      },
+      "inflight": null,
+      "receipt_exists": true,
+      "receipt": {
+        "run_id": "20261226T090526Z-cfddc0",
+        "op": "save",
+        "outcome": "committed",
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "f27ce357deb7d823d14f523d91e1df2df049b3b89f5c30c7fe159ac80a3b413b",
+          "diff": "equal",
+          "canonical_sha256": "c3b375d1ae909995b6e2fb94fd1f8b1e3c5f9d240e4dff5574c405d5b730b269",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        }
+      },
+      "copied_receipt": "docs/experiments/receipts/SESSION-timeout-save-20261226T160519.json"
+    },
+    "call_after_recovery": {
+      "ok": true,
+      "keys": [
+        "flags",
+        "global_labels",
+        "plc_type",
+        "pous",
+        "sdts"
+      ]
+    },
+    "inflight_ping": {
+      "count": 366,
+      "pings": [
+        {
+          "ms": 1.3,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 1.7,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 13.6,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 1.5,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 20.5,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 10.8,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 11.4,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 1.0,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 20.4,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 10.7,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 1.2,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        },
+        {
+          "ms": 19.9,
+          "pong": true,
+          "inflight": [
+            null
+          ],
+          "state": [
+            "in_flight"
+          ]
+        }
+      ],
+      "all_pong": true,
+      "max_ms": 26.4,
+      "saw_inflight": true,
+      "save": {
+        "ok": true,
+        "outcome": "returned"
+      }
+    },
+    "normal_save": {
+      "receipt_exists": true,
+      "op": "save",
+      "outcome": "committed",
+      "run_id": "20261226T090539Z-471113"
+    },
+    "concurrent_info": {
+      "results": [
+        {
+          "i": 0,
+          "ok": true,
+          "ms": 30.7,
+          "has_data": true
+        },
+        {
+          "i": 1,
+          "ok": true,
+          "ms": 12.2,
+          "has_data": true
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "ms": 47.5,
+          "has_data": true
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "ms": 72.2,
+          "has_data": true
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "ms": 113.5,
+          "has_data": true
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "ms": 95.8,
+          "has_data": true
+        }
+      ],
+      "all_ok": true
+    },
+    "close_all": {
+      "closed": [
+        "s-66d86c3ff9fa"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 27472
+    }
+  },
+  "source_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "copy_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "daemon_before": null,
+  "copy_sha_after_timeout_save": "1726006ad15b0813e2eac7bd3cc8bfd4173397e297b9795748ed7090cb622a3b",
+  "daemon_after": null,
+  "locks_after": [],
+  "host_pid": 28872,
+  "host_pid_alive_after": false,
+  "copy_sha_after": "6fb9079af8b2ab4b0dea2abbd1dd2bc671643c53ee330f4c2a59c2c4c3c0e49f",
+  "source_sha_after": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e"
+}

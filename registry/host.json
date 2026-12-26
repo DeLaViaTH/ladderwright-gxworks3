@@ -1,0 +1,7 @@
+{
+  "schema": "gxw3.hostpin/1",
+  "sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523",
+  "protocol": 1,
+  "path": "bin/Gxw3Host.exe",
+  "note": "regenerate after rebuilding the host: gxw3ctl doctor --pin-host"
+}

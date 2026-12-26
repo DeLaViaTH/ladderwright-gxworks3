@@ -1,0 +1,1894 @@
+{
+  "schema": "gxw3.capabilities/1",
+  "engine": "1.130.0.1",
+  "cpu": "FX5U",
+  "generated_by": "tools/build_registry.py",
+  "rules": "verified requires registry/evidence/<id>.json with matching receipt; L2+ (write: L4 + cold_reopen); nothing here is tamper-proof",
+  "capabilities": [
+    {
+      "id": "host.openif",
+      "family": "host",
+      "kind": "operation",
+      "title": "OpenIF x86 COM host + JSON loopback (OpenIF 35)",
+      "params": {},
+      "checks": [
+        {
+          "name": "openif_version",
+          "want": 35
+        },
+        {
+          "name": "bits",
+          "want": 32
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "host",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "host",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "README live table; no formal receipt yet"
+    },
+    {
+      "id": "project.open",
+      "family": "project",
+      "kind": "operation",
+      "title": "OpenProject hidden ui=2 / CreateNewProject",
+      "params": {
+        "path": "str",
+        "readonly": "bool"
+      },
+      "checks": [
+        {
+          "name": "open_rc",
+          "want": 0
+        },
+        {
+          "name": "flags",
+          "want": "compiled"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "README live table; E0 baseline pending"
+    },
+    {
+      "id": "project.attach",
+      "family": "project",
+      "kind": "operation",
+      "title": "AttachProject (read-only inspection)",
+      "params": {
+        "path": "str"
+      },
+      "checks": [
+        {
+          "name": "attach_rc",
+          "want": 0
+        },
+        {
+          "name": "attached_readonly",
+          "want": true
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "Read-only; mutating attach is refused (ATTACH_NOT_ALLOWED)"
+    },
+    {
+      "id": "project.close",
+      "family": "project",
+      "kind": "operation",
+      "title": "CloseProject",
+      "params": {},
+      "checks": [
+        {
+          "name": "close_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "catalog",
+      "family": "host",
+      "kind": "operation",
+      "title": "catalog / find_cpu / languages",
+      "params": {},
+      "checks": [
+        {
+          "name": "catalog_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "host",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "host",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "project.info",
+      "family": "read",
+      "kind": "operation",
+      "title": "plc_type / flags / pous / global_labels / sdts",
+      "params": {},
+      "checks": [
+        {
+          "name": "plc_type",
+          "want": "FX5U"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "export.xml",
+      "family": "read",
+      "kind": "operation",
+      "title": "export_xml whole project",
+      "params": {
+        "path": "str"
+      },
+      "checks": [
+        {
+          "name": "export_errors",
+          "want": 0
+        }
+      ],
+      "level": "L2",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:23:51+07:00",
+        "receipt": "docs/experiments/receipts/E1-apply-noprm-20261226T152252.json"
+      },
+      "notes": ""
+    },
+    {
+      "id": "export.object_xml",
+      "family": "read",
+      "kind": "operation",
+      "title": "export_object_xml",
+      "params": {
+        "path": "str",
+        "name": "str"
+      },
+      "checks": [
+        {
+          "name": "export_errors",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "import.xml",
+      "family": "authoring",
+      "kind": "operation",
+      "title": "import_xml (bodyMLD/ST payload)",
+      "params": {
+        "path": "str",
+        "flags": "int",
+        "mode": "int"
+      },
+      "checks": [
+        {
+          "name": "import_errors",
+          "want": 0
+        },
+        {
+          "name": "rebuild_errors",
+          "want": 0
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:23:51+07:00",
+        "receipt": "docs/experiments/receipts/E1-apply-noprm-20261226T152252.json"
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "build.rebuild",
+      "family": "authoring",
+      "kind": "operation",
+      "title": "build / rebuild",
+      "params": {},
+      "checks": [
+        {
+          "name": "errors",
+          "want": 0
+        }
+      ],
+      "level": "L3",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "project.save",
+      "family": "project",
+      "kind": "operation",
+      "title": "SaveProject",
+      "params": {},
+      "checks": [
+        {
+          "name": "save_rc",
+          "want": 0
+        },
+        {
+          "name": "file_sha256",
+          "want": "changed"
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:00:23+07:00",
+        "receipt": "docs/experiments/receipts/E0-save-20261226T080011Z-a332bc.json"
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "project.save_as",
+      "family": "project",
+      "kind": "operation",
+      "title": "SaveAsProject",
+      "params": {
+        "path": "str",
+        "title": "str"
+      },
+      "checks": [
+        {
+          "name": "save_as_rc",
+          "want": 0
+        }
+      ],
+      "level": "L2",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "object.comments_read",
+      "family": "read",
+      "kind": "operation",
+      "title": "GetLabelDeviceComment (comments read)",
+      "params": {
+        "devices": "list"
+      },
+      "checks": [
+        {
+          "name": "comments_list",
+          "want": "non_empty"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "object.rename",
+      "family": "object",
+      "kind": "operation",
+      "title": "rename_object (C2, explicit consent)",
+      "params": {
+        "name": "str",
+        "new_name": "str"
+      },
+      "checks": [
+        {
+          "name": "rename_rc",
+          "want": 0
+        },
+        {
+          "name": "diff",
+          "want": "changed"
+        }
+      ],
+      "level": "L2",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "object.delete",
+      "family": "object",
+      "kind": "operation",
+      "title": "delete_object (C2, explicit consent)",
+      "params": {
+        "name": "str"
+      },
+      "checks": [
+        {
+          "name": "delete_rc",
+          "want": 0
+        },
+        {
+          "name": "diff",
+          "want": "changed"
+        }
+      ],
+      "level": "L2",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "object.change_plc_type",
+      "family": "object",
+      "kind": "operation",
+      "title": "change_plc_type (C2, explicit consent)",
+      "params": {
+        "cpu": "str"
+      },
+      "checks": [
+        {
+          "name": "change_rc",
+          "want": 0
+        }
+      ],
+      "level": "L2",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "project.verify",
+      "family": "read",
+      "kind": "operation",
+      "title": "verify project against another file",
+      "params": {
+        "other_path": "str"
+      },
+      "checks": [
+        {
+          "name": "verify_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "st.authoring",
+      "family": "st",
+      "kind": "operation",
+      "title": "add_st / write_st / read_st",
+      "params": {
+        "pou": "str",
+        "code": "str"
+      },
+      "checks": [
+        {
+          "name": "import_errors",
+          "want": 0
+        },
+        {
+          "name": "body_st",
+          "want": "match"
+        }
+      ],
+      "level": "L3",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "ladder.authoring",
+      "family": "ladder",
+      "kind": "operation",
+      "title": "read/write/add_ladder (bodyMLD)",
+      "params": {
+        "pou": "str",
+        "instructions": "list"
+      },
+      "checks": [
+        {
+          "name": "import_errors",
+          "want": 0
+        },
+        {
+          "name": "body_ladder",
+          "want": "match"
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:24:47+07:00",
+        "receipt": "docs/experiments/receipts/E4a-write-ladder-20261226T152252.json"
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "ladder.fb_call",
+      "family": "ladder",
+      "kind": "operation",
+      "title": "FBCALL/FUNCALL in an imported ladder list",
+      "params": {},
+      "checks": [
+        {
+          "name": "import_errors",
+          "want": 0
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:40:59+07:00",
+        "receipt": "docs/experiments/receipts/E2-call-prm-20261226T153824.json"
+      },
+      "notes": "E2 (2026-12-26): same-import FB declaration + FBCALL caller -> 0x1903, rc 6403, importErrors=136; two-stage (declaration, then caller bodyMLD with allow_fb_call) replay with PRM: import 0, rebuild 0, cold reopen equal, Simulator3 X0->M0; PRM not required (no-PRM case equal)",
+      "write": true
+    },
+    {
+      "id": "model.apply",
+      "family": "authoring",
+      "kind": "operation",
+      "title": "apply_model (SDT + global labels + POUs)",
+      "params": {},
+      "checks": [
+        {
+          "name": "pou_present",
+          "want": true
+        },
+        {
+          "name": "label_present",
+          "want": true
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "device.read",
+      "family": "devices",
+      "kind": "operation",
+      "title": "read devices (bit via K4 group)",
+      "params": {
+        "devices": "list"
+      },
+      "checks": [
+        {
+          "name": "read_rc",
+          "want": 0
+        },
+        {
+          "name": "bit_value",
+          "want": "0|1"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "E5 (2026-12-26): read_devices X bit names and SD0/SD200/SD201/SD203/SM400..404 on owned Simulator3 with receipts; stays partial: registry write-family L4 rule not met by simulator-boundary evidence"
+    },
+    {
+      "id": "device.write",
+      "family": "devices",
+      "kind": "operation",
+      "title": "write devices (owned simulator only)",
+      "params": {
+        "bits": "dict",
+        "words": "dict"
+      },
+      "checks": [
+        {
+          "name": "write_rc",
+          "want": 0
+        },
+        {
+          "name": "readback",
+          "want": "match"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "E5 (2026-12-26): write_devices X0=1/0 by bit name committed + readback + program effect (M0) on owned Simulator3; K4X0 refused; stays partial: family 'devices' write cap needs L4 project cold reopen (not applicable to simulator state)",
+      "write": true
+    },
+    {
+      "id": "monitor.read_typed",
+      "family": "read",
+      "kind": "operation",
+      "title": "read_typed / monitor_read (:32/:64)",
+      "params": {},
+      "checks": [
+        {
+          "name": "read_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "monitor.all_pou",
+      "family": "read",
+      "kind": "operation",
+      "title": "monitor_all / monitor_pou",
+      "params": {},
+      "checks": [
+        {
+          "name": "monitor_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "sim.lifecycle",
+      "family": "sim",
+      "kind": "operation",
+      "title": "sim_start / sim_stop / is_simulating",
+      "params": {},
+      "checks": [
+        {
+          "name": "sim_status",
+          "want": true
+        },
+        {
+          "name": "sim_owned",
+          "want": true
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "simulator",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "simulator",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "E5/SIM (2026-12-26): sim_start without download, second sim_start already=true, sim_stop, no leftover window/process; stays partial: family 'sim' write cap needs L4 project cold reopen (not applicable to simulator state)"
+    },
+    {
+      "id": "sim.buttons",
+      "family": "sim",
+      "kind": "operation",
+      "title": "read GX Simulator3 button state",
+      "params": {},
+      "checks": [
+        {
+          "name": "buttons",
+          "want": "RUN|STOP|RESET"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "simulator",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "simulator",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "sim.run_stop_reset",
+      "family": "sim",
+      "kind": "operation",
+      "title": "RUN/STOP/RESET via GX Simulator3 window (C5)",
+      "params": {
+        "action": "run|stop|reset"
+      },
+      "checks": [
+        {
+          "name": "gui_action",
+          "want": "recorded"
+        },
+        {
+          "name": "window_rect",
+          "want": "unchanged"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "simulator",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "simulator",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "E5/SIM (2026-12-26): plc_run/plc_stop target-bound clicks with gui_action + window_rect checks; SD203 0/2, SM403 1/0; stays partial (simulator-boundary evidence)",
+      "write": true
+    },
+    {
+      "id": "transfer.download_sim",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "download to owned simulator",
+      "params": {
+        "stop_sim": "bool",
+        "reset_after": "bool",
+        "run_after": "bool"
+      },
+      "checks": [
+        {
+          "name": "download_rc",
+          "want": 0
+        },
+        {
+          "name": "gui_action",
+          "want": "recorded"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "simulator",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "simulator",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "E5/SIM (2026-12-26): download to owned sim committed with gui_action_stop + download_rc; not needed for the default E5 path; stays partial (simulator-boundary evidence)",
+      "write": true
+    },
+    {
+      "id": "transfer.upload_sim",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "upload from owned simulator",
+      "params": {},
+      "checks": [
+        {
+          "name": "upload_rc",
+          "want": 0
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "simulator",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "simulator",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "transfer.real_plc",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "real PLC download/upload/SLMP/run",
+      "params": {},
+      "checks": [
+        {
+          "name": "real_plc_disabled",
+          "want": true
+        }
+      ],
+      "level": "L1",
+      "status": "blocked",
+      "conditions": {
+        "target": "real_plc",
+        "sim": false,
+        "real": true,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "real_plc",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "C4 hard-off; needs bench PLC + separate trust boundary (M3)",
+      "write": true
+    },
+    {
+      "id": "transfer.download_files",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "download_files / plc_files list",
+      "params": {},
+      "checks": [
+        {
+          "name": "files",
+          "want": "list"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "hardware.read",
+      "family": "read",
+      "kind": "operation",
+      "title": "hardware configuration (FXV)",
+      "params": {},
+      "checks": [
+        {
+          "name": "slots",
+          "want": "non_empty"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "plc_format.export",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "export_plc_format ($MELPRJ$)",
+      "params": {
+        "folder": "str"
+      },
+      "checks": [
+        {
+          "name": "files_written",
+          "want": "non_empty"
+        }
+      ],
+      "level": "L2",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "plc_format.import",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "import_plc_format (C2, explicit consent)",
+      "params": {
+        "folder": "str"
+      },
+      "checks": [
+        {
+          "name": "import_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "online.status",
+      "family": "read",
+      "kind": "operation",
+      "title": "online_open/close, logon, plc_mode/run_status",
+      "params": {},
+      "checks": [
+        {
+          "name": "online_rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "SetPlcRunStatus/GetPlcRunStatus fail on FX5U simulator"
+    },
+    {
+      "id": "online.set_run_status",
+      "family": "read",
+      "kind": "operation",
+      "title": "set_run_status / set_status_mode",
+      "params": {},
+      "checks": [
+        {
+          "name": "rc",
+          "want": 0
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "project_file",
+        "sim": true,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "0x1001 on FX5U simulator; C4 for real PLC"
+    },
+    {
+      "id": "slmp.real",
+      "family": "transfer",
+      "kind": "operation",
+      "title": "SLMP 3E/4E client (real PLC)",
+      "params": {},
+      "checks": [
+        {
+          "name": "real_plc_disabled",
+          "want": true
+        }
+      ],
+      "level": "L1",
+      "status": "blocked",
+      "conditions": {
+        "target": "real_plc",
+        "sim": false,
+        "real": true,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "real_plc",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "FX5U simulator exposes no SLMP; real PLC is C4-off",
+      "write": true
+    },
+    {
+      "id": "validators.offline",
+      "family": "analysis",
+      "kind": "probe",
+      "title": "offline validators v2",
+      "params": {},
+      "checks": [
+        {
+          "name": "unit_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "xmldiff.offline",
+      "family": "analysis",
+      "kind": "probe",
+      "title": "xmldiff v2 + canonical content hash",
+      "params": {},
+      "checks": [
+        {
+          "name": "unit_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "safety.policy",
+      "family": "offline",
+      "kind": "probe",
+      "title": "safety policy (C0-C5, C4 hard-off, layout guard)",
+      "params": {},
+      "checks": [
+        {
+          "name": "policy_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "preview.backup.statehash",
+      "family": "offline",
+      "kind": "probe",
+      "title": "preview record + backup + state_hash",
+      "params": {},
+      "checks": [
+        {
+          "name": "state_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "receipts.audit",
+      "family": "offline",
+      "kind": "probe",
+      "title": "receipt schema + immutable runs + audit JSONL",
+      "params": {},
+      "checks": [
+        {
+          "name": "receipt_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "caps.registry_check",
+      "family": "offline",
+      "kind": "probe",
+      "title": "registry + caps --check",
+      "params": {},
+      "checks": [
+        {
+          "name": "caps_check",
+          "want": "green"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "gx3.fingerprint",
+      "family": "offline",
+      "kind": "probe",
+      "title": "offline .gx3 fingerprint (ZIP/Config/Progress/STDB)",
+      "params": {},
+      "checks": [
+        {
+          "name": "fingerprint_ok",
+          "want": true
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "device_comments.write",
+      "family": "comments",
+      "kind": "operation",
+      "title": "device comment list write (full-list merge)",
+      "params": {
+        "changes": "dict",
+        "remove": "list"
+      },
+      "checks": [
+        {
+          "name": "comments_readback",
+          "want": "match"
+        },
+        {
+          "name": "comments_no_entry_lost",
+          "want": "none"
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:25:02+07:00",
+        "receipt": "docs/experiments/receipts/E4a-comments-20261226T152252.json"
+      },
+      "notes": "Out-of-tree log exists; in-repo path needs a live receipt (E4a)",
+      "write": true
+    },
+    {
+      "id": "device_comments.model",
+      "family": "comments",
+      "kind": "probe",
+      "title": "device comments read/merge/diff model",
+      "params": {},
+      "checks": [
+        {
+          "name": "merge_preserves",
+          "want": true
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "reader/merge/diff model tested offline on the sample (2,919 comments); E4b (2026-12-26) verified the 1.130 FX5U *_DC.db schema read-only (DEVICE_DATA/COMMENT_DATA, update/insert/delete reflected in GX export, DelFlag not honored); the default write path stays full-list merge"
+    },
+    {
+      "id": "validator.rules_v2",
+      "family": "analysis",
+      "kind": "probe",
+      "title": "validator rule registry + severity gating",
+      "params": {},
+      "checks": [
+        {
+          "name": "pos_neg_fixtures",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "ladder.rung_model",
+      "family": "ladder",
+      "kind": "probe",
+      "title": "ladder rung model + comment placement",
+      "params": {},
+      "checks": [
+        {
+          "name": "round_trip",
+          "want": "equal"
+        },
+        {
+          "name": "comment_placement",
+          "want": "validated"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "transaction.publish",
+      "family": "project",
+      "kind": "operation",
+      "title": "transaction + publish (C2 explicit)",
+      "params": {},
+      "checks": [
+        {
+          "name": "publish_verified",
+          "want": true
+        },
+        {
+          "name": "backup_sha",
+          "want": "match"
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T15:26:32+07:00",
+        "receipt": "docs/experiments/receipts/M1-publish-20261226T152544.json"
+      },
+      "notes": "",
+      "write": true
+    },
+    {
+      "id": "token.binding",
+      "family": "offline",
+      "kind": "probe",
+      "title": "preview token binding (replay/expired/kind/target)",
+      "params": {},
+      "checks": [
+        {
+          "name": "negative_tests",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "unverified",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "gx3.reader",
+      "family": "read",
+      "kind": "probe",
+      "title": "offline .gx3 full reader (read-only)",
+      "params": {},
+      "checks": [
+        {
+          "name": "synthetic_read",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "gx3file.Gx3Reader implemented + tested on the sample (83 members, 2,919 device comments, 18 labels, 23 ladder blocks); E4b verified the DC schema on 1.130 FX5U; LDDB/LabelData column layouts remain unverified; read-only"
+    },
+    {
+      "id": "session.daemon",
+      "family": "session",
+      "kind": "probe",
+      "title": "session daemon + queue + lock",
+      "params": {},
+      "checks": [
+        {
+          "name": "single_host",
+          "want": true
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "partial: offline lock/daemon tests + live SESSION-MCP smoke (tests/work/live_session/20261226T155359): daemon-owned real host, 5 calls one host (host_pid stable), cross-target refused (SESSION_TARGET_MISMATCH real/simulator/other-path, REAL_PLC_DISABLED), close_all, clean stop, no locks left. Offline tests cover hung-op -> HOST_TIMEOUT 124 + leave_state unknown + row state unknown + ping stays answerable + late completion recovery. A hung host op was not driven live."
+    },
+    {
+      "id": "mcp.server",
+      "family": "session",
+      "kind": "operation",
+      "title": "stateless MCP server (read-only first)",
+      "params": {},
+      "checks": [
+        {
+          "name": "tools_list",
+          "want": "registry_operations"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "partial: live SESSION-MCP smoke (tests/work/live_session/20261226T155359): stdio JSON-RPC, initialize, 24 tools, refusals isError; mutating file tools are forced two-step preview -> token+run_dir -> committed (receipt docs/experiments/receipts/SESSION-mcp-save-20261226T155359.json, token consumed). No live hung-op/timeout MCP test."
+    },
+    {
+      "id": "evidence.sweep",
+      "family": "offline",
+      "kind": "probe",
+      "title": "evidence sweep + selftest",
+      "params": {},
+      "checks": [
+        {
+          "name": "selftest",
+          "want": "pass"
+        }
+      ],
+      "level": "L1",
+      "status": "partial",
+      "conditions": {
+        "target": "offline",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "none",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "offline",
+        "date": null,
+        "receipt": null
+      },
+      "notes": "partial: tools/evidence_sweep.py (seed-shuffled offline probes, repeat order, leak check) runs in offline_ci; live sweep over capability operations is not automated."
+    },
+    {
+      "id": "two_stage_fb",
+      "family": "authoring",
+      "kind": "operation",
+      "title": "two-stage FB/FUN import + PRM-first",
+      "params": {},
+      "checks": [
+        {
+          "name": "import_errors",
+          "want": 0
+        },
+        {
+          "name": "cold_reopen",
+          "want": true
+        }
+      ],
+      "level": "L4",
+      "status": "verified",
+      "conditions": {
+        "target": "project_file",
+        "sim": false,
+        "real": false,
+        "engine": "1.130.0.1",
+        "cpu": "FX5U"
+      },
+      "evidence": {
+        "boundary": "native",
+        "engine": "1.130.0.1",
+        "cpu": "FX5U",
+        "target": "project_file",
+        "date": "2026-12-26T16:00:10+07:00",
+        "receipt": "docs/experiments/receipts/E2b-call-20261226T155835.json"
+      },
+      "notes": "E2 (FB, FBCALL) and E2b (FUN, FUNCALL) live on 2026-12-26: same-import declaration+caller fails 0x1903/6403/importErrors=136 for both; staged declaration import then caller import (allow_fb_call) -> import 0, rebuild 0, cold reopen ok, pin walker intact; FUN F_Add D0=7 in Simulator3 (E2b), FB X0->M0 (E2). PRM-first not needed. Scope: BOOL FB and INT FUN in a fresh FX5U ladder project; INT-wired FB inputs / multi-instance not covered yet.",
+      "write": true
+    }
+  ]
+}

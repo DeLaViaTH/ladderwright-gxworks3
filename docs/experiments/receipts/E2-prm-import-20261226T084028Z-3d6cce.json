@@ -1,0 +1,132 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T084028Z-3d6cce",
+  "ts": "2026-12-26T15:40:31+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "import_plc_format",
+  "level": "C2",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226T153824\\two_stage_prm.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226t153824\\two_stage_prm.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "251f8317018860093ad8a8f77a9e2ed74d10716c0ea3c44bde0bc232b3cb858c",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "5bd57b9c7129aff76fc5f8bcf9f479eb63f692fe7bb171910307209b799e4365"
+  },
+  "after": {
+    "file_sha256": "251f8317018860093ad8a8f77a9e2ed74d10716c0ea3c44bde0bc232b3cb858c",
+    "flags": {
+      "compiled": true,
+      "modified": true
+    },
+    "state_hash": "004168b13959234ba4e900074d60ef56b9537009aa11a58064be76a227f70c10"
+  },
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": []
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import_plc_format",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\712e3b9dbe8a\\rolling\\two_stage_prm.20261226T084028454694Z.251f8317.gx3",
+    "sha256": "251f8317018860093ad8a8f77a9e2ed74d10716c0ea3c44bde0bc232b3cb858c",
+    "size": 324999,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "export_before": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T084028Z-3d6cce\\export_before.xml",
+    "export_after": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T084028Z-3d6cce\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 2.764
+}

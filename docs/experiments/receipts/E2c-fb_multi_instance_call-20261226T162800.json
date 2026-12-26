@@ -1,0 +1,307 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T093001Z-08a1c2",
+  "ts": "2026-12-26T16:30:15+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226t162800\\fb_multi_instance.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "cd5301f2b405befa02d242b65566e7ec8ba3ca26a18398d7a6a93c27d5bb0e0d",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "6fb5d937952e5c72159a8b575255429a3b4f44a7550b84108cd9998caf33d712"
+  },
+  "after": {
+    "file_sha256": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "7177bbb2b83f332709bf80a8734352494ddb9927dc2bb1f05534ceab99923bec"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "029bcbb0b778f01e11544c3697434fc9d4f918ed93bd1f6b7d31ddee3951ebdc",
+    "bytes": 8370,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "content_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 2
+    }
+  },
+  "diff_summary": {
+    "equal": false,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "pou:ProgPou"
+    ],
+    "areas": {
+      "pous": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": [
+      "pous"
+    ]
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "check_warnings": 0
+    },
+    {
+      "name": "verify",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "7cbc35a4eec1e8ccbe4fa4759232767f48eda26ed22cf5d9f3279c7762407d5a",
+    "diff": "equal",
+    "canonical_sha256": "213e198be63ada8d2abe84c911931f7691d5ca3048c9d4801c9a7a068fad8ebf",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_stdb",
+    "ok": true,
+    "sha256": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_stdb",
+      "sha256": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "fb_multi_instance",
+      "progress_errors": null,
+      "progress_warnings": null,
+      "stdb_count": 1
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\1e3d92f59fc3\\rolling\\fb_multi_instance.20261226T093001030600Z.cd5301f2.gx3",
+    "sha256": "cd5301f2b405befa02d242b65566e7ec8ba3ca26a18398d7a6a93c27d5bb0e0d",
+    "size": 346340,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\1e3d92f59fc3\\last_known_good\\fb_multi_instance.20261226T093015042575Z.c6f26d54.gx3"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_call\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_call\\export_before.xml",
+    "export_after": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_call\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 14.03,
+  "persisted": true,
+  "canonical_sha256": "213e198be63ada8d2abe84c911931f7691d5ca3048c9d4801c9a7a068fad8ebf"
+}

@@ -1,0 +1,2125 @@
+{
+  "ts": "2026-12-26T16:28:00+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "script": "live_u19_variants.py",
+  "run": "20261226T162800",
+  "work": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800",
+  "cases": {
+    "fb_int_pins": {
+      "declaration": "FB_Add2",
+      "instructions": [
+        ";*;FB BLK START",
+        "LD SM400",
+        "OUT FB_Add2_1.EN",
+        "LD TRUE",
+        "MOV K3 FB_Add2_1.inA",
+        "LD TRUE",
+        "MOV K4 FB_Add2_1.inB",
+        "FBCALL FB_Add2 (FB_Add2_1)",
+        "EN IN:BOOL",
+        "inA IN:INT",
+        "inB IN:INT",
+        "ENO OUT:BOOL",
+        "vSum OUT:INT",
+        "LD TRUE",
+        "MOV FB_Add2_1.vSum D0",
+        ";*;FB BLK END",
+        "LD SM400",
+        "OUT M0",
+        "END"
+      ],
+      "local_labels": [
+        {
+          "name": "FB_Add2_1",
+          "data_type": "FB_Add2",
+          "class": "VAR"
+        }
+      ],
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "c26ff26448fc6140c4e823241d65f25ace244fe53d976f64d15bc28a0e65cd2b",
+          "diff": "equal",
+          "canonical_sha256": "fb12f32be835d5a03e79c8b0547d03fe16573a23a75a350f71111ed441cb043e",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "cbf11588099a4e3dc7b17fb453151fddfb7b7e10a31e9d2ead5d80725af2b2ea",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "cbf11588099a4e3dc7b17fb453151fddfb7b7e10a31e9d2ead5d80725af2b2ea",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fb_int_pins",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "FB_Add2",
+        "ProgPou"
+      ],
+      "call_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_call\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "e44dd31526f97098629542bb56a3d744833c7157ac248c0cb1a74ba89350cb9d",
+          "diff": "equal",
+          "canonical_sha256": "a249a002639b6ee380b02e2e9cacc73934b86ba250d2f9b7a1e1dc899fa330a3",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "2c9df5840fb6230bfe8cec429f4aa2db83edea25182fdd3456765e68bf0293c5",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "2c9df5840fb6230bfe8cec429f4aa2db83edea25182fdd3456765e68bf0293c5",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fb_int_pins",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "FB_Add2",
+          "ProgPou"
+        ],
+        "pous_detail": {
+          "FB_Add2": {
+            "pou_type": "functionBlock",
+            "language": "st",
+            "st": "vSum := inA + inB;",
+            "interface": {
+              "inputVars": [
+                "inA",
+                "inB"
+              ],
+              "outputVars": [
+                "vSum"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {
+              "localVars": [
+                "FB_Add2_1"
+              ]
+            },
+            "ladder_len": 19
+          }
+        },
+        "scan_pous": [
+          "ProgPou"
+        ],
+        "ProgPou_ladder": [
+          ";*;FB BLK START",
+          "LD SM400",
+          "OUT FB_Add2_1.EN",
+          "LD TRUE",
+          "MOV K3 FB_Add2_1.inA",
+          "LD TRUE",
+          "MOV K4 FB_Add2_1.inB",
+          "FBCALL FB_Add2 (FB_Add2_1)",
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT",
+          "LD TRUE",
+          "MOV FB_Add2_1.vSum D0",
+          ";*;FB BLK END",
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ],
+        "ProgPou_labels": {
+          "localVars": [
+            "FB_Add2_1"
+          ]
+        },
+        "ladder_matches_expected": true,
+        "has_block_start": true,
+        "has_block_end": true,
+        "fbcall_lines": [
+          "FBCALL FB_Add2 (FB_Add2_1)"
+        ],
+        "funcall_lines": [],
+        "pin_header_lines": [
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT"
+        ],
+        "post_block_rung": [
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ]
+      },
+      "sha_after": "2c9df5840fb6230bfe8cec429f4aa2db83edea25182fdd3456765e68bf0293c5",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 3607204,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 7,
+          "D1": 0,
+          "M0": 1
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_int_pins_sim_stop\\receipt.json"
+        }
+      }
+    },
+    "fb_multi_instance": {
+      "declaration": "FB_Add2",
+      "instructions": [
+        ";*;FB BLK START",
+        "LD SM400",
+        "OUT FB_Add2_1.EN",
+        "LD TRUE",
+        "MOV K10 FB_Add2_1.inA",
+        "LD TRUE",
+        "MOV K20 FB_Add2_1.inB",
+        "FBCALL FB_Add2 (FB_Add2_1)",
+        "EN IN:BOOL",
+        "inA IN:INT",
+        "inB IN:INT",
+        "ENO OUT:BOOL",
+        "vSum OUT:INT",
+        "LD TRUE",
+        "MOV FB_Add2_1.vSum D0",
+        ";*;FB BLK END",
+        ";*;FB BLK START",
+        "LD SM400",
+        "OUT FB_Add2_2.EN",
+        "LD TRUE",
+        "MOV K30 FB_Add2_2.inA",
+        "LD TRUE",
+        "MOV K40 FB_Add2_2.inB",
+        "FBCALL FB_Add2 (FB_Add2_2)",
+        "EN IN:BOOL",
+        "inA IN:INT",
+        "inB IN:INT",
+        "ENO OUT:BOOL",
+        "vSum OUT:INT",
+        "LD TRUE",
+        "MOV FB_Add2_2.vSum D1",
+        ";*;FB BLK END",
+        "LD SM400",
+        "OUT M0",
+        "END"
+      ],
+      "local_labels": [
+        {
+          "name": "FB_Add2_1",
+          "data_type": "FB_Add2",
+          "class": "VAR"
+        },
+        {
+          "name": "FB_Add2_2",
+          "data_type": "FB_Add2",
+          "class": "VAR"
+        }
+      ],
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "56b247f940b2f39fbe17a77b45b3fbda8b2022318f5e98c3df40ce6d8631cd54",
+          "diff": "equal",
+          "canonical_sha256": "c2d78fb88eef3b605c27e5be32ee991e3b2078b675f8c182fadbb22d2b4b8c21",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "cd5301f2b405befa02d242b65566e7ec8ba3ca26a18398d7a6a93c27d5bb0e0d",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "cd5301f2b405befa02d242b65566e7ec8ba3ca26a18398d7a6a93c27d5bb0e0d",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fb_multi_instance",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "FB_Add2",
+        "ProgPou"
+      ],
+      "call_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_call\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "7cbc35a4eec1e8ccbe4fa4759232767f48eda26ed22cf5d9f3279c7762407d5a",
+          "diff": "equal",
+          "canonical_sha256": "213e198be63ada8d2abe84c911931f7691d5ca3048c9d4801c9a7a068fad8ebf",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fb_multi_instance",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "FB_Add2",
+          "ProgPou"
+        ],
+        "pous_detail": {
+          "FB_Add2": {
+            "pou_type": "functionBlock",
+            "language": "st",
+            "st": "vSum := inA + inB;",
+            "interface": {
+              "inputVars": [
+                "inA",
+                "inB"
+              ],
+              "outputVars": [
+                "vSum"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {
+              "localVars": [
+                "FB_Add2_1",
+                "FB_Add2_2"
+              ]
+            },
+            "ladder_len": 35
+          }
+        },
+        "scan_pous": [
+          "ProgPou"
+        ],
+        "ProgPou_ladder": [
+          ";*;FB BLK START",
+          "LD SM400",
+          "OUT FB_Add2_1.EN",
+          "LD TRUE",
+          "MOV K10 FB_Add2_1.inA",
+          "LD TRUE",
+          "MOV K20 FB_Add2_1.inB",
+          "FBCALL FB_Add2 (FB_Add2_1)",
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT",
+          "LD TRUE",
+          "MOV FB_Add2_1.vSum D0",
+          ";*;FB BLK END",
+          ";*;FB BLK START",
+          "LD SM400",
+          "OUT FB_Add2_2.EN",
+          "LD TRUE",
+          "MOV K30 FB_Add2_2.inA",
+          "LD TRUE",
+          "MOV K40 FB_Add2_2.inB",
+          "FBCALL FB_Add2 (FB_Add2_2)",
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT",
+          "LD TRUE",
+          "MOV FB_Add2_2.vSum D1",
+          ";*;FB BLK END",
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ],
+        "ProgPou_labels": {
+          "localVars": [
+            "FB_Add2_1",
+            "FB_Add2_2"
+          ]
+        },
+        "ladder_matches_expected": true,
+        "has_block_start": true,
+        "has_block_end": true,
+        "fbcall_lines": [
+          "FBCALL FB_Add2 (FB_Add2_1)",
+          "FBCALL FB_Add2 (FB_Add2_2)"
+        ],
+        "funcall_lines": [],
+        "pin_header_lines": [
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT",
+          "EN IN:BOOL",
+          "inA IN:INT",
+          "inB IN:INT",
+          "ENO OUT:BOOL",
+          "vSum OUT:INT"
+        ],
+        "post_block_rung": [
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ]
+      },
+      "sha_after": "c6f26d54796f85aa61564e851f727929a65773b37bea82d6a5a5d22cb96bb6b3",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 4391494,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 30,
+          "D1": 70,
+          "M0": 1
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance_sim_stop\\receipt.json"
+        }
+      }
+    },
+    "fun_st_caller": {
+      "st_body": "D0 := F_Add(inA := 3, inB := 4);",
+      "register_task": true,
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "06f6c995c4842f66658a4497a6be098f9f310bb86846b83c809465e93b443736",
+          "diff": "equal",
+          "canonical_sha256": "0a259007be59ae479c7fd294dfafaa4f8de50e461f758f826190988a7c529174",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "ead17fa62f8b096885352fd28fe826b787638be99c092b5ce3ff45fffd666167",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "ead17fa62f8b096885352fd28fe826b787638be99c092b5ce3ff45fffd666167",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_st_caller",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "F_Add",
+        "ProgPou"
+      ],
+      "scan_pous_in_payload_raw": [],
+      "scan_pous_in_payload_registered": [
+        "ProgPou",
+        "ProgST"
+      ],
+      "st_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_st\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "2d4ba3bcb1ba031824db70f2da41b60f5668354131f8a41b4a709a8c39533625",
+          "diff": "equal",
+          "canonical_sha256": "41608ca2fb1577b6cae6d2c24ca3e3ffae0173334604d4eae6fe7cda8a7fd9a2",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "f343b2faa1c8f45f536168d9626207d756bed441386e080b1b2797587d81d2bb",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "f343b2faa1c8f45f536168d9626207d756bed441386e080b1b2797587d81d2bb",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_st_caller",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 2
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "F_Add",
+          "ProgPou",
+          "ProgST"
+        ],
+        "pous_detail": {
+          "F_Add": {
+            "pou_type": "function",
+            "language": "st",
+            "st": "F_Add := inA + inB;",
+            "interface": {
+              "inputVars": [
+                "inA",
+                "inB"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {},
+            "ladder_len": 1
+          },
+          "ProgST": {
+            "pou_type": "program",
+            "language": "st",
+            "st": "D0 := F_Add(inA := 3, inB := 4);",
+            "interface": {},
+            "ladder_len": 0
+          }
+        },
+        "scan_pous": [
+          "ProgPou",
+          "ProgST"
+        ],
+        "ProgPou_ladder": [
+          "END"
+        ],
+        "ProgPou_labels": {},
+        "ladder_matches_expected": null,
+        "has_block_start": false,
+        "has_block_end": false,
+        "fbcall_lines": [],
+        "funcall_lines": [],
+        "pin_header_lines": [],
+        "post_block_rung": []
+      },
+      "sha_after": "f343b2faa1c8f45f536168d9626207d756bed441386e080b1b2797587d81d2bb",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 12783256,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 7,
+          "D1": 0,
+          "M0": 0
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_sim_stop\\receipt.json"
+        }
+      }
+    },
+    "fun_st_caller_plain": {
+      "st_body": "D0 := F_Add(inA := 3, inB := 4);",
+      "register_task": false,
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "2217af38d7aa7e189c3c97f60caa14d70427c97c94e993391f3a544ed880c84b",
+          "diff": "equal",
+          "canonical_sha256": "c29f6c59f564cf466a9a536b213fe01569ce81fdcb2d4714990fd675152a0727",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "120df94dba44b755caa7152311e01328d4cbeea581e389d9920f35fc4414ba3e",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "120df94dba44b755caa7152311e01328d4cbeea581e389d9920f35fc4414ba3e",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_st_caller_plain",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "F_Add",
+        "ProgPou"
+      ],
+      "scan_pous_in_payload_raw": [],
+      "st_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_st\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "dae762c8ef4f975dafa6a6afbd2f1a24a0ee97d43f18db3729180773b1f121e6",
+          "diff": "equal",
+          "canonical_sha256": "3b3ca5d95f6017f39bf03616ccd7466eec4f909e45a6af10beacf7328e5e38a1",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "947745b9c84cfbc0c5d791eb99acb615d53f30be36336c4d8bbdde74b6dbd691",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "947745b9c84cfbc0c5d791eb99acb615d53f30be36336c4d8bbdde74b6dbd691",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_st_caller_plain",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 2
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "F_Add",
+          "ProgPou",
+          "ProgST"
+        ],
+        "pous_detail": {
+          "F_Add": {
+            "pou_type": "function",
+            "language": "st",
+            "st": "F_Add := inA + inB;",
+            "interface": {
+              "inputVars": [
+                "inA",
+                "inB"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {},
+            "ladder_len": 1
+          },
+          "ProgST": {
+            "pou_type": "program",
+            "language": "st",
+            "st": "D0 := F_Add(inA := 3, inB := 4);",
+            "interface": {},
+            "ladder_len": 0
+          }
+        },
+        "scan_pous": [
+          "ProgPou"
+        ],
+        "ProgPou_ladder": [
+          "END"
+        ],
+        "ProgPou_labels": {},
+        "ladder_matches_expected": null,
+        "has_block_start": false,
+        "has_block_end": false,
+        "fbcall_lines": [],
+        "funcall_lines": [],
+        "pin_header_lines": [],
+        "post_block_rung": []
+      },
+      "sha_after": "947745b9c84cfbc0c5d791eb99acb615d53f30be36336c4d8bbdde74b6dbd691",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 4853670,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 0,
+          "D1": 0,
+          "M0": 0
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_caller_plain_sim_stop\\receipt.json"
+        }
+      }
+    },
+    "fun_bool_pin": {
+      "declaration": "F_Sel",
+      "instructions": [
+        ";*;FUN BLK START",
+        "LD X0",
+        "OUT vSel",
+        "LD TRUE",
+        "MOV K11 vOn",
+        "LD TRUE",
+        "MOV K22 vOff",
+        "FUNCALL F_Sel",
+        "vSel IN:BOOL",
+        "vOn IN:INT",
+        "vOff IN:INT",
+        "F_Sel OUT:INT",
+        "LD TRUE",
+        "MOV F_Sel D0",
+        ";*;FUN BLK END",
+        "LD SM400",
+        "OUT M0",
+        "END"
+      ],
+      "local_labels": [],
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "decl_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_decl\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "a075215a989e0af891d380ae237f5511055be0fe3d7f463e5573701203f30543",
+          "diff": "equal",
+          "canonical_sha256": "040d3f1d644efda59e73e64c911e98c9b1e4bc07074ce5948e102891b742f88a",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "5c6e8adf184bc7b8a1c8e3a423d2e24b5eba17b9139e5c976ff7d560e78306d2",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "5c6e8adf184bc7b8a1c8e3a423d2e24b5eba17b9139e5c976ff7d560e78306d2",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_bool_pin",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "pous_after_decl": [
+        "F_Sel",
+        "ProgPou"
+      ],
+      "call_apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_call\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "5b8258cc6ea0f9b55eb4a593aa2bc42eed39744ad2c999497f05c1f2d0787c95",
+          "diff": "equal",
+          "canonical_sha256": "44b175e18cbc3fb13a46776c2395c483a64fcd824c830c16d0bb424dd336b223",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "0851f9b29829316aa5e68e81e09e25233153d250a55cfcb8b9a802998e856af7",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "0851f9b29829316aa5e68e81e09e25233153d250a55cfcb8b9a802998e856af7",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_bool_pin",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 1
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "F_Sel",
+          "ProgPou"
+        ],
+        "pous_detail": {
+          "F_Sel": {
+            "pou_type": "function",
+            "language": "st",
+            "st": "IF vSel THEN F_Sel := vOn; ELSE F_Sel := vOff; END_IF;",
+            "interface": {
+              "inputVars": [
+                "vOff",
+                "vOn",
+                "vSel"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {},
+            "ladder_len": 18
+          }
+        },
+        "scan_pous": [
+          "ProgPou"
+        ],
+        "ProgPou_ladder": [
+          ";*;FUN BLK START",
+          "LD X0",
+          "OUT vSel",
+          "LD TRUE",
+          "MOV K11 vOn",
+          "LD TRUE",
+          "MOV K22 vOff",
+          "FUNCALL F_Sel",
+          "vSel IN:BOOL",
+          "vOn IN:INT",
+          "vOff IN:INT",
+          "F_Sel OUT:INT",
+          "LD TRUE",
+          "MOV F_Sel D0",
+          ";*;FUN BLK END",
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ],
+        "ProgPou_labels": {},
+        "ladder_matches_expected": true,
+        "has_block_start": true,
+        "has_block_end": true,
+        "fbcall_lines": [],
+        "funcall_lines": [
+          "FUNCALL F_Sel"
+        ],
+        "pin_header_lines": [
+          "vSel IN:BOOL",
+          "vOn IN:INT",
+          "vOff IN:INT",
+          "F_Sel OUT:INT"
+        ],
+        "post_block_rung": [
+          "LD SM400",
+          "OUT M0",
+          "END"
+        ]
+      },
+      "sha_after": "0851f9b29829316aa5e68e81e09e25233153d250a55cfcb8b9a802998e856af7",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 14421734,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 22,
+          "D1": 0,
+          "M0": 1
+        },
+        "x0_1": {
+          "outcome": "committed",
+          "readback": {
+            "X0": 1
+          },
+          "devices": {
+            "X0": 1,
+            "D0": 11,
+            "D1": 0,
+            "M0": 1
+          },
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_x0_1\\receipt.json"
+        },
+        "x0_0": {
+          "outcome": "committed",
+          "readback": {
+            "X0": 0
+          },
+          "devices": {
+            "X0": 0,
+            "D0": 22,
+            "D1": 0,
+            "M0": 1
+          },
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_x0_0\\receipt.json"
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_bool_pin_sim_stop\\receipt.json"
+        }
+      }
+    },
+    "fun_st_same_import": {
+      "st_body": "D0 := F_Add(inA := 3, inB := 4);",
+      "flags_after_create": {
+        "compiled": true,
+        "modified": false
+      },
+      "payload_pous": [
+        "F_Add",
+        "ProgST"
+      ],
+      "scan_pous_in_payload": [
+        "ProgPou",
+        "ProgST"
+      ],
+      "apply": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_same_import_apply_same\\receipt.json",
+        "import": {
+          "errors": 0
+        },
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "payload_validator_errors",
+            true
+          ],
+          [
+            "import_errors",
+            true
+          ],
+          [
+            "rebuild_errors",
+            true
+          ],
+          [
+            "rebuild_warnings",
+            true
+          ],
+          [
+            "check_warnings",
+            true
+          ],
+          [
+            "content_changed",
+            true
+          ],
+          [
+            "saved_file_exists",
+            true
+          ],
+          [
+            "saved_file_changed",
+            true
+          ],
+          [
+            "cold_reopen",
+            true
+          ],
+          [
+            "offline_fingerprint",
+            true
+          ]
+        ],
+        "cold_reopen": {
+          "ok": true,
+          "export_sha256": "ba598b6ebce0b80d67509087138b51e62db8f2668584fa3985cb2f708dba6866",
+          "diff": "equal",
+          "canonical_sha256": "b14f81baba3655aeea4c8afae2b80006fbed10a89cf0595b1fc2a2de5fce5b72",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          },
+          "errors": []
+        },
+        "offline_verify": {
+          "level": "zip_config_stdb",
+          "ok": true,
+          "sha256": "d6cd5cab61102c2aa202f30c7fbc26b7d03a4dec4136156f4aa7d3c923b7ec25",
+          "fingerprint": {
+            "ok": true,
+            "level": "zip_config_stdb",
+            "sha256": "d6cd5cab61102c2aa202f30c7fbc26b7d03a4dec4136156f4aa7d3c923b7ec25",
+            "unit": "FX5U",
+            "unit_id": "528",
+            "title": "fun_st_same_import",
+            "progress_errors": null,
+            "progress_warnings": null,
+            "stdb_count": 2
+          }
+        },
+        "receipt_outcome": "committed"
+      },
+      "flags_after": {
+        "compiled": true,
+        "modified": false
+      },
+      "pin_walker": {
+        "pous": [
+          "F_Add",
+          "ProgPou",
+          "ProgST"
+        ],
+        "pous_detail": {
+          "F_Add": {
+            "pou_type": "function",
+            "language": "st",
+            "st": "F_Add := inA + inB;",
+            "interface": {
+              "inputVars": [
+                "inA",
+                "inB"
+              ]
+            },
+            "ladder_len": 0
+          },
+          "ProgPou": {
+            "pou_type": "program",
+            "language": "ladder",
+            "st": null,
+            "interface": {},
+            "ladder_len": 1
+          },
+          "ProgST": {
+            "pou_type": "program",
+            "language": "st",
+            "st": "D0 := F_Add(inA := 3, inB := 4);",
+            "interface": {},
+            "ladder_len": 0
+          }
+        },
+        "scan_pous": [
+          "ProgPou",
+          "ProgST"
+        ],
+        "ProgPou_ladder": [
+          "END"
+        ],
+        "ProgPou_labels": {},
+        "ladder_matches_expected": null,
+        "has_block_start": false,
+        "has_block_end": false,
+        "fbcall_lines": [],
+        "funcall_lines": [],
+        "pin_header_lines": [],
+        "post_block_rung": []
+      },
+      "sha_after": "d6cd5cab61102c2aa202f30c7fbc26b7d03a4dec4136156f4aa7d3c923b7ec25",
+      "sim": {
+        "sim_start": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_same_import_sim_start\\receipt.json"
+        },
+        "plc_run": {
+          "hwnd": 5181530,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_same_import_plc_run\\receipt.json"
+        },
+        "read_after_run": {
+          "D0": 7,
+          "D1": 0,
+          "M0": 0
+        },
+        "plc_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_same_import_plc_stop\\receipt.json"
+        },
+        "sim_stop": {
+          "ok": true,
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fun_st_same_import_sim_stop\\receipt.json"
+        }
+      }
+    }
+  },
+  "st_forms_tried": [
+    {
+      "tag": "fun_st_caller",
+      "body": "D0 := F_Add(inA := 3, inB := 4);"
+    }
+  ],
+  "st_form_accepted": "D0 := F_Add(inA := 3, inB := 4);",
+  "finished": "2026-12-26T16:33:50+07:00"
+}

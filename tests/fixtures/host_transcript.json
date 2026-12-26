@@ -1,0 +1,22 @@
+{
+  "schema": "gxw3.host-transcript/1",
+  "source": "Gxw3Host.cs response shapes (Reply switch) on 2026-12-26; the fake host in tests/fakes/host.py must keep these keys",
+  "responses": {
+    "info": {"keys": ["openif_version", "dll", "bits"]},
+    "open": {"keys": ["id", "readonly"]},
+    "attach": {"keys": ["id", "readonly"]},
+    "flags": {"keys": ["compiled", "modified"]},
+    "export_xml": {"keys": ["errors"]},
+    "import_xml": {"keys": ["errors"]},
+    "rebuild": {"keys": ["errors", "warnings", "check_warnings"]},
+    "build": {"keys": ["errors", "warnings", "check_warnings"]},
+    "save": {"keys": []},
+    "close": {"keys": ["attached", "detached"]},
+    "plc_type": {"keys": ["name"]},
+    "is_online": {"keys": ["online", "simulation", "plc_type"]},
+    "sim_state": {"keys": ["status"]},
+    "download": {"keys": []},
+    "write_devices": {"keys": ["open", "run", "close"]},
+    "read_devices_run": {"keys": ["bits", "words", "dwords", "qwords"]}
+  }
+}

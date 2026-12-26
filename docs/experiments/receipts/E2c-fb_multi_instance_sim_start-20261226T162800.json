@@ -1,0 +1,64 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T093015Z-58925c",
+  "ts": "2026-12-26T16:30:21+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "sim_start",
+  "level": "C3",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226T162800\\fb_multi_instance.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\20261226t162800\\fb_multi_instance.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {},
+  "after": {},
+  "payload": {},
+  "checks": [
+    {
+      "name": "simulation_started",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "sim_start",
+      "level": "C3",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 6.266
+}

@@ -1,0 +1,15 @@
+{
+  "cap_id": "export.xml",
+  "run_id": "20261226T082337Z-7ee876",
+  "engine": "1.130.0.1",
+  "cpu": "FX5U",
+  "target": "project_file",
+  "date": "2026-12-26T15:23:51+07:00",
+  "receipt_path": "docs/experiments/receipts/E1-apply-noprm-20261226T152252.json",
+  "receipt_sha256": "bc7ccc8402f5d7e26bba0d70e5ea541d3b24db8023cdb9cb169140722f816fca",
+  "artifact_sha256": "bc7ccc8402f5d7e26bba0d70e5ea541d3b24db8023cdb9cb169140722f816fca",
+  "artifact_path": "docs/experiments/receipts/E1-apply-noprm-20261226T152252.json",
+  "level": "L2",
+  "reviewer": "self-review: receipt+cold_reopen",
+  "outcome": "committed"
+}

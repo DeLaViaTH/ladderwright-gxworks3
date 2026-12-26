@@ -1,0 +1,334 @@
+{
+  "ts": "2026-12-26T15:31:41+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U / GX Simulator3",
+  "source": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+  "partA": {
+    "A_nodownload": {
+      "sim_start": {
+        "ok": true,
+        "simulating": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\A_nodownload_sim_start\\receipt.json",
+        "outcome": null
+      },
+      "windows_after_start": [
+        {
+          "hwnd": 5246634,
+          "title": "GX Simulator3",
+          "class": "WindowsForms10.Window.208.app.0.34f5582_r7_ad1",
+          "pid": 14420,
+          "rect": [
+            1149,
+            1176,
+            1419,
+            1435
+          ]
+        }
+      ],
+      "second_sim_start": {
+        "already": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\A_nodownload_sim_start\\receipt.json",
+        "receipt_data": "committed"
+      },
+      "state_after_start": {
+        "SD0": 0,
+        "SD200": 0,
+        "SD201": 0,
+        "SD203": 0,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 1,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "plc_run": {
+        "hwnd": 5574038,
+        "gui_actions": [
+          {
+            "action": "run",
+            "window": 5246634,
+            "button": 5574038,
+            "pid": 14420,
+            "title": "GX Simulator3"
+          }
+        ],
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action",
+            true
+          ]
+        ]
+      },
+      "state_after_run": {
+        "SD0": 0,
+        "SD200": 0,
+        "SD201": 16,
+        "SD203": 0,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 1,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "write_x0_1": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\A_nodownload_x1\\receipt.json",
+        "readback": {
+          "X0": 1
+        }
+      },
+      "after_x0_1": {
+        "X0": 1,
+        "M0": 1
+      },
+      "write_x0_0": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\A_nodownload_x0\\receipt.json",
+        "readback": {
+          "X0": 0
+        }
+      },
+      "after_x0_0": {
+        "X0": 0,
+        "M0": 0
+      },
+      "write_k4x0": {
+        "code": "DEVICE_NOT_ALLOWED",
+        "exit_code": 2,
+        "message": "DEVICE_NOT_ALLOWED: device write refused: K4X0 (not a device name) — write only X/Y/M/B/L/SM/D/W/R/SD devices on a simulator",
+        "details": {
+          "problems": [
+            [
+              "K4X0",
+              "not a device name"
+            ]
+          ]
+        },
+        "receipt": null
+      },
+      "plc_stop": {
+        "hwnd": 6818200,
+        "gui_actions": [
+          {
+            "action": "stop",
+            "window": 5246634,
+            "button": 6818200,
+            "pid": 14420,
+            "title": "GX Simulator3"
+          }
+        ]
+      },
+      "state_after_stop": {
+        "SD0": 0,
+        "SD200": 1,
+        "SD201": 0,
+        "SD203": 2,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 0,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "sim_stop": {
+        "ok": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\A_nodownload_sim_stop\\receipt.json"
+      }
+    }
+  },
+  "partB": {
+    "B_download": {
+      "sim_start": {
+        "ok": true,
+        "simulating": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_sim_start\\receipt.json",
+        "outcome": null
+      },
+      "windows_after_start": [
+        {
+          "hwnd": 6883736,
+          "title": "GX Simulator3",
+          "class": "WindowsForms10.Window.208.app.0.34f5582_r7_ad1",
+          "pid": 30424,
+          "rect": [
+            1149,
+            1176,
+            1419,
+            1435
+          ]
+        }
+      ],
+      "second_sim_start": {
+        "already": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_sim_start\\receipt.json",
+        "receipt_data": "committed"
+      },
+      "state_after_start": {
+        "SD0": 0,
+        "SD200": 0,
+        "SD201": 0,
+        "SD203": 0,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 1,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "download": {
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_download\\receipt.json",
+        "outcome": "committed",
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action_stop",
+            true
+          ],
+          [
+            "download_rc",
+            true
+          ]
+        ],
+        "outcome_field": "committed"
+      },
+      "plc_run": {
+        "hwnd": 5705090,
+        "gui_actions": [
+          {
+            "action": "run",
+            "window": 6883736,
+            "button": 5705090,
+            "pid": 30424,
+            "title": "GX Simulator3"
+          }
+        ],
+        "checks": [
+          [
+            "preflight_ok",
+            true
+          ],
+          [
+            "gui_action",
+            true
+          ]
+        ]
+      },
+      "state_after_run": {
+        "SD0": 0,
+        "SD200": 0,
+        "SD201": 16,
+        "SD203": 0,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 1,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "write_x0_1": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_x1\\receipt.json",
+        "readback": {
+          "X0": 1
+        }
+      },
+      "after_x0_1": {
+        "X0": 1,
+        "M0": 1
+      },
+      "write_x0_0": {
+        "outcome": "committed",
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_x0\\receipt.json",
+        "readback": {
+          "X0": 0
+        }
+      },
+      "after_x0_0": {
+        "X0": 0,
+        "M0": 0
+      },
+      "write_k4x0": {
+        "code": "DEVICE_NOT_ALLOWED",
+        "exit_code": 2,
+        "message": "DEVICE_NOT_ALLOWED: device write refused: K4X0 (not a device name) — write only X/Y/M/B/L/SM/D/W/R/SD devices on a simulator",
+        "details": {
+          "problems": [
+            [
+              "K4X0",
+              "not a device name"
+            ]
+          ]
+        },
+        "receipt": null
+      },
+      "plc_stop": {
+        "hwnd": 5311790,
+        "gui_actions": [
+          {
+            "action": "stop",
+            "window": 6883736,
+            "button": 5311790,
+            "pid": 30424,
+            "title": "GX Simulator3"
+          }
+        ]
+      },
+      "state_after_stop": {
+        "SD0": 0,
+        "SD200": 1,
+        "SD201": 0,
+        "SD203": 2,
+        "SM400": 1,
+        "SM401": 0,
+        "SM402": 0,
+        "SM403": 0,
+        "SM404": 0,
+        "X0": 0,
+        "X1": 0,
+        "M0": 0,
+        "M1": 0,
+        "Y0": 0
+      },
+      "sim_stop": {
+        "ok": true,
+        "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e5\\20261226T153141\\B_download_sim_stop\\receipt.json"
+      }
+    }
+  },
+  "copy_sha_before": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+  "windows_before": [],
+  "flags": {
+    "compiled": true,
+    "modified": false
+  },
+  "windows_after": [],
+  "copy_sha_after": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a"
+}

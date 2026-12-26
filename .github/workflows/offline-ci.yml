@@ -1,0 +1,33 @@
+name: offline-ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (fake host, offline)
+        shell: pwsh
+        run: python -W ignore -m unittest discover -s tests -t .
+
+      - name: Docs drift check
+        shell: pwsh
+        run: python tools/check_docs.py
+
+      - name: Capability registry + evidence check
+        shell: pwsh
+        run: python -m gxw3ctl caps --check
+
+      - name: Evidence sweep (seed-shuffled, leak-checked)
+        shell: pwsh
+        run: python -W ignore tools/evidence_sweep.py

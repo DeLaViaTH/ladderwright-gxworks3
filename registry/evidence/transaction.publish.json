@@ -1,0 +1,15 @@
+{
+  "cap_id": "transaction.publish",
+  "run_id": "20261226T082632Z-36d4dd",
+  "engine": "1.130.0.1",
+  "cpu": "FX5U",
+  "target": "project_file",
+  "date": "2026-12-26T15:26:32+07:00",
+  "receipt_path": "docs/experiments/receipts/M1-publish-20261226T152544.json",
+  "receipt_sha256": "576decd50ba6f2436d31943b147310e973c434fe6a3dd663c9d443a8840c0db0",
+  "artifact_sha256": "576decd50ba6f2436d31943b147310e973c434fe6a3dd663c9d443a8840c0db0",
+  "artifact_path": "docs/experiments/receipts/M1-publish-20261226T152544.json",
+  "level": "L4",
+  "reviewer": "self-review: receipt+cold_reopen",
+  "outcome": "committed"
+}

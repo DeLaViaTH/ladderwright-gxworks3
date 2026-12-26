@@ -1,0 +1,334 @@
+{
+  "ts": "2026-12-26T17:50:38+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "script": "run_e0_logs.py",
+  "task": "t45 G34",
+  "run": "20261226T175038",
+  "work": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038",
+  "source": "D:\\work\\gxw3-control\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "flows": {
+    "open_rw": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\open_rw.gx3",
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "open_s": 6.475,
+      "flags": {
+        "compiled": true,
+        "modified": false
+      },
+      "pous": [
+        "ProgPou"
+      ],
+      "export_chars": 715452,
+      "export_sha256": "0a53d1d628e67d0f06de3b531ecd7edfe91e58b4193694d6ff27f7eccf7fd041",
+      "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "sha_equal": true,
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\open_rw.log",
+      "log_bytes": 2428
+    },
+    "save": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save.gx3",
+      "run_dir": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save_run",
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "flags_before": {
+        "compiled": true,
+        "modified": false
+      },
+      "save_s": 12.91,
+      "outcome": "committed",
+      "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save_run\\receipt.json",
+      "checks": [
+        [
+          "preflight_ok",
+          true
+        ],
+        [
+          "saved_file_exists",
+          true
+        ],
+        [
+          "cold_reopen",
+          true
+        ],
+        [
+          "offline_fingerprint",
+          true
+        ]
+      ],
+      "cold_reopen": {
+        "ok": true,
+        "export_sha256": "5d0177fed02303872ee310713c60ee78e69644ad263460558c2afe56b4ec97ea",
+        "diff": "equal",
+        "canonical_sha256": "4ef6bd485a3663ed9b18007cfb939a64fa5d549e577e9a74bfde29024bbbec94"
+      },
+      "offline_verify": {
+        "level": "zip_config_progress_stdb",
+        "ok": true,
+        "sha256": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+        "fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb",
+          "sha256": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+          "unit": "FX5U",
+          "unit_id": "528",
+          "title": "Coffe",
+          "progress_errors": 0,
+          "progress_warnings": 0,
+          "stdb_count": 0
+        }
+      },
+      "sha_after": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+      "sha_changed": true,
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save.log",
+      "log_bytes": 5027
+    },
+    "close": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\close.gx3",
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "pous": [
+        "ProgPou"
+      ],
+      "export_chars": 715450,
+      "flags_after_close": null,
+      "flags_after_close_error": {
+        "type": "HostError",
+        "code": null,
+        "exit_code": null,
+        "stage": null,
+        "message": "project is closed",
+        "details": null,
+        "receipt": null
+      },
+      "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "sha_equal": true,
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\close.log",
+      "log_bytes": 2248
+    },
+    "cold_reopen": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save.gx3",
+      "sha_before": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+      "warm_export_chars": 715449,
+      "cold_s": 10.552,
+      "cold": {
+        "ok": true,
+        "export_sha256": "df74f3a2744cad3f49d7fd4c589233bd15697956647041fb78123a88fd3e3bac",
+        "diff": "equal",
+        "canonical_sha256": "4ef6bd485a3663ed9b18007cfb939a64fa5d549e577e9a74bfde29024bbbec94",
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        },
+        "errors": []
+      },
+      "export_chars": 715449,
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\cold_reopen.log",
+      "log_bytes": 2799
+    },
+    "fingerprint": {
+      "sample": {
+        "ok": true,
+        "level": "zip_config_progress_stdb",
+        "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+        "unit": "FX5U",
+        "unit_id": "528",
+        "title": "Coffe",
+        "progress_errors": 0,
+        "progress_warnings": 0,
+        "stdb_count": 0
+      },
+      "saved": {
+        "ok": true,
+        "level": "zip_config_progress_stdb",
+        "sha256": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+        "unit": "FX5U",
+        "unit_id": "528",
+        "title": "Coffe",
+        "progress_errors": 0,
+        "progress_warnings": 0,
+        "stdb_count": 0
+      },
+      "sample_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "saved_sha256": "f14b2afb0a342f9ebc1f95b1ef56d4b75708a63b511ba96dcd597b3af2b4a342",
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\fingerprint.log",
+      "log_bytes": 1317
+    },
+    "hidden_coexist": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\coexist.gx3",
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "host0_pid": 25956,
+      "host0_pous": [
+        "ProgPou"
+      ],
+      "host1_pid": 26664,
+      "host1_pous": [
+        "ProgPou"
+      ],
+      "pids_alive_while_both": [
+        25956,
+        26664
+      ],
+      "different_pids": true,
+      "visible_gui_coexistence": "not exercised in this run",
+      "host0_killed_children": [],
+      "host1_killed_children": [],
+      "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\hidden_coexist.log",
+      "log_bytes": 2543
+    },
+    "path_space_thai": {
+      "spaces": {
+        "path": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\path with spaces/project copy.gx3",
+        "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226t175038\\path with spaces\\project copy.gx3",
+        "policy_problems": [],
+        "open": true,
+        "pous": [
+          "ProgPou"
+        ],
+        "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+      },
+      "thai": {
+        "path": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\path ไทย/โปรเจกต์ copy.gx3",
+        "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226t175038\\path ไทย\\โปรเจกต์ copy.gx3",
+        "policy_problems": [],
+        "open": true,
+        "pous": [
+          "ProgPou"
+        ],
+        "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+      },
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\path_space_thai.log",
+      "log_bytes": 3397
+    },
+    "kill_after_save": {
+      "copy": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\kill_after_save.gx3",
+      "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "host_pid": 22996,
+      "gx_children": [
+        [
+          3928,
+          "GXW3.exe"
+        ]
+      ],
+      "export_before_chars": 715460,
+      "raw_save_s": 0.747,
+      "save_data": {},
+      "sha_after_save": "8f164281a83535628ac0fbd098a791b167ef77e109ab0f83e7b0ff5144d6867b",
+      "killed": true,
+      "children_killed": [
+        {
+          "pid": 3928,
+          "name": "GXW3.exe"
+        }
+      ],
+      "children_after": [
+        [
+          3928,
+          "GXW3.exe"
+        ]
+      ],
+      "host_alive_after_kill": true,
+      "sha_after_kill": "8f164281a83535628ac0fbd098a791b167ef77e109ab0f83e7b0ff5144d6867b",
+      "reopen_ok": true,
+      "reopen_export_chars": 715460,
+      "diff_equal": true,
+      "ok": true,
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\kill_after_save.log",
+      "log_bytes": 3253
+    }
+  },
+  "finished": "2026-12-26T17:52:38+07:00",
+  "log_status": {
+    "open_rw": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\open_rw.log",
+      "log_bytes": 2428,
+      "ok": true,
+      "non_empty": true
+    },
+    "save": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\save.log",
+      "log_bytes": 5027,
+      "ok": true,
+      "non_empty": true
+    },
+    "close": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\close.log",
+      "log_bytes": 2248,
+      "ok": true,
+      "non_empty": true
+    },
+    "cold_reopen": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\cold_reopen.log",
+      "log_bytes": 2799,
+      "ok": true,
+      "non_empty": true
+    },
+    "fingerprint": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\fingerprint.log",
+      "log_bytes": 1317,
+      "ok": true,
+      "non_empty": true
+    },
+    "hidden_coexist": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\hidden_coexist.log",
+      "log_bytes": 2543,
+      "ok": true,
+      "non_empty": true
+    },
+    "path_space_thai": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\path_space_thai.log",
+      "log_bytes": 3397,
+      "ok": true,
+      "non_empty": true
+    },
+    "kill_after_save": {
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_e0_logs\\20261226T175038\\kill_after_save.log",
+      "log_bytes": 3253,
+      "ok": true,
+      "non_empty": true
+    }
+  },
+  "ok": true,
+  "failed": []
+}

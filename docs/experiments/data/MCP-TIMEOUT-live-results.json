@@ -1,0 +1,558 @@
+{
+  "ts": "2026-12-26T17:12:17+07:00",
+  "script": "live_mcp_timeout.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "timeout_s": 0.02,
+  "source": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226T153824\\two_stage_prm.gx3",
+  "run_dir": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 29736,
+      "port": 10199,
+      "log": "C:\\Users\\user\\AppData\\Local\\gx3host\\sessions\\daemon.log"
+    },
+    "initialize": {
+      "protocolVersion": "2024-11-05",
+      "serverInfo": {
+        "name": "gx3ctl-mcp",
+        "version": "0.2.0"
+      }
+    },
+    "tools": {
+      "count": 24,
+      "names": [
+        "project_info",
+        "export_xml",
+        "read_ladder",
+        "read_st",
+        "apply_xml",
+        "write_st",
+        "write_ladder",
+        "add_st_pou",
+        "add_ladder_pou",
+        "apply_model",
+        "comments_apply",
+        "save",
+        "read_devices",
+        "write_devices",
+        "sim_start",
+        "sim_stop",
+        "plc_run",
+        "plc_stop",
+        "plc_reset",
+        "download",
+        "sessions_list",
+        "project_open",
+        "project_close",
+        "ping"
+      ],
+      "save_has_timeout": true,
+      "save_timeout_type": "number",
+      "read_tools_present": [
+        "project_info",
+        "ping",
+        "sessions_list"
+      ]
+    },
+    "open": {
+      "isError": false,
+      "ok": true,
+      "session_id": "s-7243fe4d3421",
+      "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217\\project.gx3",
+      "mode": "copy",
+      "sha256": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+      "state": "open",
+      "host_pid": 15680,
+      "summary": {
+        "isError": false,
+        "ok": null,
+        "keys": [
+          "canonical_path",
+          "host_pid",
+          "mode",
+          "owner",
+          "project_path",
+          "readonly",
+          "session_id",
+          "sha256",
+          "started_at",
+          "state",
+          "target",
+          "target_binding"
+        ],
+        "session_id": "s-7243fe4d3421"
+      }
+    },
+    "read_before_timeout": {
+      "tool": "project_info",
+      "arguments": {
+        "session_id": "s-7243fe4d3421"
+      },
+      "isError": false,
+      "ok": true,
+      "data_keys": [
+        "flags",
+        "global_labels",
+        "plc_type",
+        "pous",
+        "sdts"
+      ],
+      "summary": {
+        "isError": false,
+        "ok": true,
+        "outcome": null,
+        "keys": [
+          "flags",
+          "global_labels",
+          "plc_type",
+          "pous",
+          "sdts"
+        ]
+      }
+    },
+    "save_preview": {
+      "isError": false,
+      "check": {
+        "ok": true,
+        "problems": [],
+        "token_issued": true,
+        "run_id": "20261226T101225Z-4faa52",
+        "run_dir": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52",
+        "outcome": "preview",
+        "preview_required": true,
+        "next_tool": "save",
+        "receipt": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52\\preview_receipt.json"
+      },
+      "outcome": "preview",
+      "run_id": "20261226T101225Z-4faa52",
+      "run_dir": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52",
+      "token_issued": true,
+      "preview_required": true,
+      "summary": {
+        "isError": false,
+        "ok": true,
+        "outcome": "preview",
+        "keys": [
+          "checks",
+          "diff_summary",
+          "next",
+          "outcome",
+          "preview",
+          "preview_required",
+          "receipt",
+          "receipt_data",
+          "receipts",
+          "run_dir",
+          "run_id",
+          "steps",
+          "token",
+          "warnings"
+        ],
+        "receipt": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52\\preview_receipt.json",
+        "preview_required": true,
+        "has_token": true,
+        "run_id": "20261226T101225Z-4faa52"
+      }
+    },
+    "timeout_call": {
+      "tool": "save",
+      "arguments": {
+        "session_id": "s-7243fe4d3421",
+        "token": "<preview token>",
+        "run_dir": "20261226T101225Z-4faa52",
+        "timeout": 0.02
+      },
+      "elapsed_s": 0.06,
+      "isError": true,
+      "check": {
+        "ok": true,
+        "problems": [],
+        "code": "HOST_TIMEOUT",
+        "message": "HOST_TIMEOUT: host call save did not finish within 0.0s; the session state is unknown — inspect GX Works3; recover before retrying",
+        "outcome": "outcome_unknown",
+        "leave_state": {
+          "modified": "unknown",
+          "compiled": "unknown"
+        },
+        "session_state": "unknown",
+        "method": "save",
+        "timeout_s": 0.02,
+        "call_id": "c-e2e5f6b335",
+        "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation",
+        "exit_code_class": 124,
+        "exit_code_in_envelope": null,
+        "exit_code_note": "MCP envelope has no exit_code; HOST_TIMEOUT maps to EXIT_TIMEOUT (124) in gxw3ctl.errors"
+      },
+      "summary": {
+        "isError": true,
+        "ok": false,
+        "error": {
+          "code": "HOST_TIMEOUT",
+          "message": "HOST_TIMEOUT: host call save did not finish within 0.0s; the session state is unknown — inspect GX Works3; recover before retrying",
+          "details": {
+            "outcome": "outcome_unknown",
+            "leave_state": {
+              "modified": "unknown",
+              "compiled": "unknown"
+            },
+            "method": "save",
+            "session_id": "s-7243fe4d3421",
+            "call_id": "c-e2e5f6b335",
+            "timeout_s": 0.02,
+            "session_state": "unknown",
+            "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+          }
+        }
+      }
+    },
+    "ping_while_inflight": {
+      "isError": false,
+      "ms": 6.4,
+      "check": {
+        "ok": true,
+        "problems": [],
+        "pong": true,
+        "inflight": {
+          "c-e2e5f6b335": {
+            "call_id": "c-e2e5f6b335",
+            "method": "save",
+            "phase": "running",
+            "queued_at": "2026-12-26T17:12:26+07:00",
+            "started_at": null,
+            "timeout_s": 0.02,
+            "timed_out": true,
+            "running_at": "2026-12-26T17:12:26+07:00",
+            "timed_out_at": "2026-12-26T17:12:26+07:00"
+          }
+        },
+        "state": "unknown",
+        "calls": [
+          {
+            "call_id": "c-e2e5f6b335",
+            "method": "save",
+            "phase": "running",
+            "timed_out": true,
+            "timed_out_at": "2026-12-26T17:12:26+07:00",
+            "timeout_s": 0.02
+          }
+        ],
+        "call_id": "c-e2e5f6b335",
+        "call": {
+          "call_id": "c-e2e5f6b335",
+          "method": "save",
+          "phase": "running",
+          "queued_at": "2026-12-26T17:12:26+07:00",
+          "started_at": null,
+          "timeout_s": 0.02,
+          "timed_out": true,
+          "running_at": "2026-12-26T17:12:26+07:00",
+          "timed_out_at": "2026-12-26T17:12:26+07:00"
+        },
+        "session_entry": {
+          "session_id": "s-7243fe4d3421",
+          "state": "unknown",
+          "inflight": {
+            "c-e2e5f6b335": {
+              "call_id": "c-e2e5f6b335",
+              "method": "save",
+              "phase": "running",
+              "queued_at": "2026-12-26T17:12:26+07:00",
+              "started_at": null,
+              "timeout_s": 0.02,
+              "timed_out": true,
+              "running_at": "2026-12-26T17:12:26+07:00",
+              "timed_out_at": "2026-12-26T17:12:26+07:00"
+            }
+          }
+        }
+      },
+      "pong": true
+    },
+    "sessions_list_while_inflight": {
+      "isError": false,
+      "ms": 23.3,
+      "check": {
+        "ok": true,
+        "problems": [],
+        "state": "unknown",
+        "inflight": {
+          "c-e2e5f6b335": {
+            "call_id": "c-e2e5f6b335",
+            "method": "save",
+            "phase": "running",
+            "queued_at": "2026-12-26T17:12:26+07:00",
+            "started_at": null,
+            "timeout_s": 0.02,
+            "timed_out": true,
+            "running_at": "2026-12-26T17:12:26+07:00",
+            "timed_out_at": "2026-12-26T17:12:26+07:00"
+          }
+        },
+        "calls": [
+          {
+            "call_id": "c-e2e5f6b335",
+            "method": "save",
+            "phase": "running",
+            "timed_out": true,
+            "timed_out_at": "2026-12-26T17:12:26+07:00",
+            "timeout_s": 0.02
+          }
+        ],
+        "call_id": "c-e2e5f6b335",
+        "call": {
+          "call_id": "c-e2e5f6b335",
+          "method": "save",
+          "phase": "running",
+          "queued_at": "2026-12-26T17:12:26+07:00",
+          "started_at": null,
+          "timeout_s": 0.02,
+          "timed_out": true,
+          "running_at": "2026-12-26T17:12:26+07:00",
+          "timed_out_at": "2026-12-26T17:12:26+07:00"
+        }
+      },
+      "row_state": "unknown",
+      "inflight": {
+        "c-e2e5f6b335": {
+          "call_id": "c-e2e5f6b335",
+          "method": "save",
+          "phase": "running",
+          "queued_at": "2026-12-26T17:12:26+07:00",
+          "started_at": null,
+          "timeout_s": 0.02,
+          "timed_out": true,
+          "running_at": "2026-12-26T17:12:26+07:00",
+          "timed_out_at": "2026-12-26T17:12:26+07:00"
+        }
+      },
+      "calls": [
+        {
+          "call_id": "c-e2e5f6b335",
+          "method": "save",
+          "phase": "running",
+          "timed_out": true,
+          "timed_out_at": "2026-12-26T17:12:26+07:00",
+          "timeout_s": 0.02
+        }
+      ],
+      "has_recovered_marker": false
+    },
+    "late_completion": {
+      "ok": true,
+      "polls": 44,
+      "waited_s": 11.182,
+      "state": "unknown",
+      "inflight": null,
+      "recovered_after_timeout": {
+        "method": "save",
+        "at": "2026-12-26T17:12:38+07:00",
+        "error": null,
+        "call_id": "c-e2e5f6b335"
+      },
+      "call_id": "c-e2e5f6b335",
+      "recovered": {
+        "ok": true,
+        "problems": [],
+        "state": "unknown",
+        "recovered_after_timeout": {
+          "method": "save",
+          "at": "2026-12-26T17:12:38+07:00",
+          "error": null,
+          "call_id": "c-e2e5f6b335"
+        },
+        "inflight": null,
+        "call_id": "c-e2e5f6b335"
+      },
+      "poll_errors": []
+    },
+    "call_after_recovery": {
+      "tool": "project_info",
+      "arguments": {
+        "session_id": "s-7243fe4d3421"
+      },
+      "isError": false,
+      "ok": true,
+      "data_keys": [
+        "flags",
+        "global_labels",
+        "plc_type",
+        "pous",
+        "sdts"
+      ],
+      "summary": {
+        "isError": false,
+        "ok": true,
+        "outcome": null,
+        "keys": [
+          "flags",
+          "global_labels",
+          "plc_type",
+          "pous",
+          "sdts"
+        ]
+      }
+    },
+    "reopen": {
+      "ok": true,
+      "polls": 1,
+      "waited_s": 0.002,
+      "state": "open",
+      "inflight": null,
+      "recovered_after_timeout": {
+        "method": "save",
+        "at": "2026-12-26T17:12:38+07:00",
+        "error": null,
+        "call_id": "c-e2e5f6b335"
+      },
+      "open": {
+        "ok": true,
+        "problems": [],
+        "state": "open",
+        "recovered_after_timeout": {
+          "method": "save",
+          "at": "2026-12-26T17:12:38+07:00",
+          "error": null,
+          "call_id": "c-e2e5f6b335"
+        },
+        "inflight": null
+      },
+      "poll_errors": []
+    },
+    "call_ids": {
+      "timeout": "c-e2e5f6b335",
+      "inflight_row": "c-e2e5f6b335",
+      "ping_inflight": "c-e2e5f6b335",
+      "recovered": "c-e2e5f6b335"
+    },
+    "receipt": {
+      "expected_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52\\receipt.json",
+      "found": true,
+      "in_preview_run_dir": true,
+      "copied_to": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217\\receipt.json",
+      "preview_receipt_path": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T101225Z-4faa52\\preview_receipt.json",
+      "preview_receipt_found": true,
+      "preview_receipt_copied_to": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217\\preview_receipt.json",
+      "check": {
+        "ok": true,
+        "problems": [],
+        "run_id": "20261226T101226Z-4b7158",
+        "op": "save",
+        "outcome": "committed",
+        "checks_total": 4,
+        "failed_checks": [],
+        "cold_reopen": {
+          "ok": true,
+          "diff": "equal",
+          "equal": true
+        },
+        "token_consumed": true,
+        "duration_s": 11.099
+      },
+      "identity": {
+        "ok": true,
+        "problems": [],
+        "receipt_run_id": "20261226T101226Z-4b7158",
+        "apply_token_run_id": "20261226T101226Z-4b7158",
+        "preview_run_id": "20261226T101225Z-4faa52",
+        "preview_receipt_run_id": "20261226T101225Z-4faa52",
+        "apply_run_id_differs_from_preview": true
+      },
+      "file_sha": {
+        "ok": true,
+        "problems": [],
+        "receipt_sha": "4833f06dbc364bfeebe57f9d3eecc3f71df682217dec297983eaf920afea49e2",
+        "copy_sha": "4833f06dbc364bfeebe57f9d3eecc3f71df682217dec297983eaf920afea49e2"
+      }
+    },
+    "child_exit": 0,
+    "close_all": {
+      "closed": [
+        "s-7243fe4d3421"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 29736
+    },
+    "host_exit_wait": {
+      "waited_s": 0.0,
+      "samples": 1,
+      "alive": false
+    }
+  },
+  "checks": {
+    "tools_list_save_timeout": true,
+    "project_open": true,
+    "read_before_timeout": true,
+    "save_preview_token": true,
+    "timeout_envelope": true,
+    "ping_while_inflight": true,
+    "sessions_list_while_inflight": true,
+    "late_completion_recovered": true,
+    "call_after_recovery": true,
+    "session_open_after_call": true,
+    "call_id_linked": true,
+    "committed_receipt": true,
+    "receipt_file_sha_matches_copy": true,
+    "source_unchanged": true,
+    "daemon_stopped": true,
+    "no_locks_left": true,
+    "host_stopped": true
+  },
+  "notes": [
+    "MCP envelope carries code HOST_TIMEOUT + details (outcome_unknown, leave_state unknown, session_state unknown, timeout_s); exit 124 is the Gx3Error class for HOST_TIMEOUT (errors.INTERNAL) and is not repeated on the MCP wire, so the run records exit_code_class=124 from that mapping.",
+    "The daemon serialises host calls under one global lock: ping and sessions_list are the unlocked read ops that answer while the save is in flight; project_info would queue behind the save and is intentionally not called until the late completion has cleared the timed-out call. row['inflight'] is a call_id-keyed per-call map (phase queued/running), so ping/list show the running and any queued call; the timed-out save is listed there with timed_out=true.",
+    "Corrected session state machine (t24/F4): a timeout sets the row state unknown; the late completion of the timed-out save only clears its inflight entry and records recovered_after_timeout (method, at, error, call_id) -- the state STAYS unknown because the caller got exit 124/outcome_unknown. Only the next successful MCP call (project_info) moves the state back to open; the receipt commits with cold reopen equal. The source project is never opened in GX Works3."
+  ],
+  "summary": {
+    "ok": true,
+    "checks_total": 17,
+    "passed": [
+      "call_after_recovery",
+      "call_id_linked",
+      "committed_receipt",
+      "daemon_stopped",
+      "host_stopped",
+      "late_completion_recovered",
+      "no_locks_left",
+      "ping_while_inflight",
+      "project_open",
+      "read_before_timeout",
+      "receipt_file_sha_matches_copy",
+      "save_preview_token",
+      "session_open_after_call",
+      "sessions_list_while_inflight",
+      "source_unchanged",
+      "timeout_envelope",
+      "tools_list_save_timeout"
+    ],
+    "failed": [],
+    "missing": [],
+    "blocked": null,
+    "error": null
+  },
+  "source_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "copy_path": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217\\project.gx3",
+  "copy_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "daemon_before": null,
+  "mcp_stderr_log": "D:\\work\\gxw3-control\\tests\\work\\live_mcp_timeout\\20261226T171217\\mcp_stderr.log",
+  "mcp_pid": 28344,
+  "session_id": "s-7243fe4d3421",
+  "host_pid": 15680,
+  "copy_sha_after_timeout_save": "4833f06dbc364bfeebe57f9d3eecc3f71df682217dec297983eaf920afea49e2",
+  "mcp_stderr_tail": [
+    "[mcp] response 49",
+    "[mcp] response 50",
+    "[mcp] response 51",
+    "[mcp] response 52",
+    "[mcp] response 53",
+    "[mcp] response 54"
+  ],
+  "daemon_after": null,
+  "locks_after": [],
+  "host_pid_alive_after": false,
+  "copy_sha_after": "4833f06dbc364bfeebe57f9d3eecc3f71df682217dec297983eaf920afea49e2",
+  "source_sha_after": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "source_unchanged": true
+}

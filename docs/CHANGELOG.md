@@ -1,0 +1,398 @@
+# CHANGELOG
+
+Unreleased changes on top of `gxw3ctl 0.2.0` (protocol 1), recorded
+2026-12-26.  This is a human summary of what the repo's own evidence supports;
+the authoritative status is [STATUS.md](STATUS.md) /
+[CAPABILITIES.md](CAPABILITIES.md), and the live proof is under
+[docs/experiments/](experiments/).  No new `verified` capability is claimed by
+documentation changes alone.
+
+## 0.3.0 — first public release (Ladderwright) — 2026-12-26
+
+- Renamed the public project to **Ladderwright** (repository `DeLaViaTH/ladderwright`); the CLI and package
+  stay `gxw3ctl`.  The public tree excludes vendor sample projects, bundled Python / venv, third-party study
+  checkouts (`refs/`), raw live-work dirs and the stale pre-upgrade `AGENT_PROMPT.md`.  Local Windows user
+  paths in evidence were redacted (`C:\Users\user`); `registry/evidence/*.json` sha256 values were recomputed
+  on the redacted receipt files.
+- License: MIT.  README rewritten (English + Thai summary) with an explicit AI-built disclosure.
+- **Pre-publication independent review fixes** (details and regression tests in
+  [REVIEW-2026-12-26.md](REVIEW-2026-12-26.md)): `status` key mapping; daemon `call` method whitelist;
+  `remote` policy/ownership/receipt routing (new contract `remote <action> PROJECT --sim`); run-dir
+  immutability enforced before any mutation; per-project lock release for read-only opens; host made dead
+  on socket timeout; post-save host failure classified with receipts; host death ⇒ session `unknown`;
+  dead-host cache retirement + real daemon shutdown; `import_xml` through the strict gate
+  (`rebuild=True, save=True`); `run_action` (build/rebuild/object ops/import-plc-format) saves and
+  cold-reopens before `committed`.  New regression tests `test_review_fixes_a.py`,
+  `test_review_fixes_b.py`, `test_review_fixes_c.py` (41 tests).
+- `tools/evidence_sweep.py`: sample-dependent probes (`gx3.reader`, `gx3.fingerprint`) report `skipped` when
+  the vendor sample project is absent (public repo) instead of failing.
+- `examples/demo.py`: takes a project path argument (or `GX3_SAMPLE`) instead of a non-published sample.
+- Offline CI workflow (`.github/workflows/offline-ci.yml`) for `windows-latest`.
+
+## Added
+
+- **Docs set for U-18** ([proposal §4I/§6]): [CAPABILITIES.md](CAPABILITIES.md)
+  (generated from `registry/capabilities.json` by `tools/gen_capabilities.py`),
+  [UNSUPPORTED.md](UNSUPPORTED.md), [RECIPES.md](RECIPES.md),
+  [RECOVERY.md](RECOVERY.md), [VERIFY.md](VERIFY.md),
+  [provenance.md](provenance.md), [AGENTS.md](AGENTS.md),
+  [SKILL.md](SKILL.md), this changelog.  `tools/check_docs.py` now requires
+  them and fails on drift (CAPABILITIES vs registry; RECIPES commands vs the
+  parser; SKILL frontmatter/size).
+- **[MIGRATION.md](MIGRATION.md) call-site inventory** — enumerated count of
+  `Project.*` call sites over the pre-upgrade corpus
+  `D:\work\gxworks-work`: 128 `.py` files (92 gx-related), 69 files
+  calling a public `Project` method, **479 call sites** across 21 of 68
+  public methods (top methods/files listed there).  The proposal's "~300
+  scripts" is not what exists at that path; the inventory is the actual
+  count.
+- **`tools/gen_capabilities.py`** — deterministic generator and `--check` for
+  `docs/CAPABILITIES.md` (counts + one row per capability: id, family, status,
+  kind, level, summary, evidence receipt).
+- **Live evidence docs**: [E2c.md](experiments/E2c.md) (U-19 live variants:
+  INT-wired FB pins, multi-instance, FUN ST caller, FUN BOOL input),
+  [U12B-LIVE.md](experiments/U12B-LIVE.md) (live doctor + read-only evidence
+  sweep with seed), [SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md)
+  (session timeout / in-flight ping / late completion; orphan restart).
+- **MCP per-call `timeout` passthrough** (`gxw3ctl/mcp_server.py`): optional
+  number on every project tool, forwarded to the session daemon call request,
+  validated 0.01–3600 s; offline tests in `tests/test_mcp_timeout.py`.
+- **U-19 one-call helper** `Project.add_st_pou_with_caller`
+  (`gxw3ctl/api.py`): declaration then ladder caller with `allow_fb_call=True`,
+  separate receipts per stage; never publishes.  Offline tests
+  (`tests/test_u19_helper.py`).
+- **Daemon contention tool** `tools/live_daemon_contention.py` (offline part
+  of the U-16 queue/contention work).
+
+## Changed
+
+- **Authoring: MAIN scan registration** — `authoring.build_import` /
+  `build_st_pou_import` (and `build_pou_import`) take `register_scan=True` by
+  default and `Project.add_st_pou(..., register_scan=True)` add a new ST
+  program's `pouInstance` to the project's MAIN scan resource; a program
+  without it commits/compiles but never executes (E2c `fun_st_caller_plain`
+  D0=0 vs `fun_st_caller` D0=7).  With `register_scan` left on and no single
+  verified MAIN resource in the export, the build raises instead of silently
+  producing an unscanned program; `register_scan=False` opts out (old
+  behaviour).  Pinned by `tests/test_program_scan.py` (22 tests).  **Live
+  re-verify t16** run `20261226T171420` (25/25 checks, `D0=7`, scan
+  `[ProgPou 0/1, ProgST 1/2]`; `data/SCAN-VERIFY-live-results.json`).  The
+  E2c receipts predate the fix and still show the pre-fix failure mode.
+- **Validators** — a 984-name MELSEC instruction-mnemonic seed
+  (`gxw3ctl/mnemonics.py`, derived from the reference instruction tables
+  under `refs/`) is checked for labels/pins; **only `sum`/`sel` are
+  live-verified** (case-insensitive) and the rest is a conservative guard
+  matched for all-lower/all-upper spellings only (camelCase like `bIn` is
+  accepted).  Findings: `reserved_word` ("rename it") /
+  `fb_call_pin_mnemonic`.  `FUNCALL`/`FBCALL` rule metadata updated with
+  E2/E2b evidence; `errors.py` maps `0x1AA0` → `GX_REBUILD_FAILED` (exit 3).
+  Tests: `tests/test_validators_v2.py`, `tests/test_validators_v3.py`.
+- **Session registry** — `SessionDaemon._write_registry` writes the open
+  session summary into `daemon.json` on open/close/late completion so a
+  killed daemon leaves orphan sessions for the next start (PITFALLS §20);
+  `tests/test_m1_m2.py::test_registry_records_orphan_sessions`.
+- **U-12b evidence** — live doctor (14/14 checks) and a 13-probe read-only
+  sweep with seed/order/leak checks; no auto-promotion (receipt
+  `U12B-live-sweep-20261226T163928.json`, seed `20261226`).
+
+## Changed (round 5)
+
+- **Session per-call state, t24 + t38 + t42** — active calls are a
+  `call_id`-keyed `inflight` map (phase `queued` -> `running`) shown in
+  `ping`/`list`/registry; a timeout marks only its own call; a call that never
+  ran goes to `row["skipped_calls"]` (`{method, at, error: None, call_id,
+  skipped: True, reason: timeout|closed|gone, note}`) and is never executed;
+  `recovered_after_timeout` is **only** the late completion of a timed-out
+  running call (a skipped queued call never writes/overwrites it — t38, with
+  the t42 residual race fixed); a late completion leaves the row `unknown`
+  until a successful call moves it to `open`; `close` sets the row `closed`,
+  takes the global lock and refuses queued calls `SESSION_ERROR` (exit 1,
+  `reason=session_closed`, `executed=False`) without touching the project while
+  a running call keeps its wait/timeout semantics (calls on a closed row are
+  `NOT_FOUND`); a second write `open` on a live write session is
+  `PROJECT_LOCKED` (stage `session`, exit 2, holder session_id/pid,
+  remediation); explicit re-attach via `session open --project P --extra
+  SESSION_ID`; read-only open attaches.  MCP `project_open` does not forward
+  `session_id` (project_close first or reuse the id).  PITFALLS §21; the
+  round-4 live timeout run is pre-t24; post-fix live runs `20261226T170305`
+  (13/13 gates) and `20261226T171217` (17/17 checks).
+- **Run-dir receipt paths, t20 + t39** — `preview.json`/`preview_receipt.json`
+  only from previews; `receipt.json` is the terminal apply record only;
+  `verify_receipt.json` (`_N`) for a `token` + `dry_run` verify-only call
+  (binding validated without consuming the token or mutating; `verify_only=True`,
+  `token=None`; MCP answers `NOT_COMMITTED`); `refusal_receipt.json` (`_2`,
+  ...) for pre-mutation token/validation/preflight refusals (token unburned,
+  preview artifacts byte-identical); `no_op_receipt.json` (`_N`) for a
+  no-change token apply (token not consumed).  PITFALLS §21, RECOVERY.md §5.
+- **Idempotent re-apply** — a fresh-token apply of an already-applied change
+  ends as `NO_OP_IMPORT` (exit 3) after import/rebuild without a second save;
+  file unchanged (non-zero exit by design).  `COMMENT_ENTRY_LOST` is
+  catalog-only; commit maps comment check failures to
+  `COMMENT_COUNT_UNCHANGED`; abort-before-save + `comments_no_entry_lost`
+  check are real and tested.
+- **`doctor --offline`, t21** — true no-host path: 15 checks, offline-only
+  `registry_check` included, `host_spawn`/`openif_version`/`host_bits` report
+  "skipped (offline mode)" (measured: ok, 15 total, 0 failed).  The live
+  doctor (t2) remains 14/14 with the host spawn.
+- **MCP parameter forwarding + live per-call timeout, G23 / t26 / t34** —
+  schema parameters are forwarded and change the reported checks (e.g.
+  `write_devices` `bits` feeds `readback`; `comments_apply` `remove` feeds
+  comment count/readback); `timeout` `10**400` -> `INVALID_INPUT`; `HOST_TIMEOUT`
+  driven end-to-end through `call_tool` offline (`tests/test_mcp_timeout.py`),
+  and **live** through the MCP stdio child over the daemon in run
+  `20261226T171217` (17/17 checks: `save` with `timeout=0.02` → `HOST_TIMEOUT`
+  124 / `outcome_unknown` / `session_state=unknown` / `call_id`; ping 6.4 ms +
+  `sessions_list` 23.3 ms in flight; late completion 11.182 s with row
+  `unknown`; `open` after a successful call; apply receipt run_id == token
+  run_id; clean stop; `data/MCP-TIMEOUT-live-results.json`).  The
+  mutating-tools condition cites the U-12b live doctor run (t2); U-12b remains
+  partial and the live read-only sweep `20261226T163928` (13 probes) is
+  recorded in [U12B-LIVE.md](experiments/U12B-LIVE.md).
+- **`comments diff` CLI bug, t37** — `--before FILE` / `--after FILE` were
+  added to the `comments` subparser and validated in `cmd_comments`; diff works
+  offline (`{action, added, removed, changed, equal}`), a missing side is
+  `INVALID_INPUT` exit 2.  `tests/test_comments_diff_cli.py` (5 tests); the
+  old "do not use comments diff" note in RECIPES is replaced.  Command count
+  stays 54.
+- **Warning-severity instruction findings, t40** — `comment_too_long`,
+  `empty_comment`, `fb_call_pin_type` (incl. derived FBCALL pin types) are
+  reported without blocking; only error findings plus the authoring-promoted
+  `fb_call_label_undeclared` refuse.  `result["warnings"]` (strings) +
+  `result["instruction_warnings"]` (findings) are surfaced through
+  `write_ladder`/`edit_ladder`/`add_ladder_pou`/`apply_model`/
+  `add_st_pou_with_caller`; `tests/test_authoring_warnings.py`.  The dead
+  `_open_project` helper was removed (R6).
+- **Review-round fixes, t38–t42** — earlier review findings F1/F2/F5
+  (authoring instruction errors carry a structured code, `InstructionRefused`,
+  t25), F6 (MCP `timeout` overflow → `INVALID_INPUT`) and F7 (MCP timeout test)
+  landed in t25/t26; G23 (parameter override changes checks) in t26/t19.
+  t38: skipped queued calls no longer
+  overwrite `recovered_after_timeout`; `close` cannot let queued calls execute.
+  t39: `token` + `dry_run` never rewrites `preview.json`/preview artifacts and
+  never re-returns the old token (verify-only `verify_receipt`), and a refused
+  token apply leaves preview `payload.xml`/`export_before.xml` byte-identical.
+  t40: R3/R6 above.  t41 verified R1–R6 with the original repros (offline,
+  575 tests OK at 17:30); one Low residual R1 race was fixed in t42.  Session
+  state was final at t42 (`session.py` sha256 `B96C4C2BA4DD16DE…` — the hash
+  at the t29 audit; the earlier `FB94BE9F…` value was wrong, audit NF1) and
+  changed only in t48 to `A31D460CFC3273A4…` (SESSION_ERROR wire `exit_code`).
+- **`--allow-gui-fallback` plumbing, t35** — the flag exists on the CLI and
+  `GxWorks3(allow_gui_fallback=...)`; the C5 policy op `gui_fallback` /
+  `GUI_FALLBACK_REQUIRED` guard exists.  **No new UIA/GUI path is implemented
+  in this repo** — the flag is plumbing + guard only.
+- **Ladder write pre-check** — `write-ladder` now runs the FB/FUN block
+  pre-check with `allow_fb_call=False` by default; `Project.write_ladder(...,
+  allow_fb_call=True)` is API-only (CLI has no allow-FBCALL flag).  The stale
+  `fb_call_label_undeclared` rule text was corrected in t36, together with
+  four other stale/contradicted wording spots in `validators.py` (wording
+  only; rule codes, severities and logic unchanged).
+- **U-19 live tool, t30** — `tools/live_u19_variants.py` no longer injects
+  the MAIN-scan workaround; t16 re-verified the core-built payload live
+  (`20261226T171420`, 25/25 checks, plus `stimulate`/`plc_state` smoke).
+
+## Round 6 — t43–t46 final delta
+
+- **Token retry until APPLIED (G32, t43; offline)** — `TOKEN_REPLAYED` is
+  returned only when `applied_at` is set (the apply committed).  A token
+  consumed by an attempt that did **not** reach APPLIED is retryable with the
+  same token while every binding re-validates (token hash, TTL, tool kind,
+  target, `state_hash`, payload hash); state drift →
+  `TOKEN_STATE_MISMATCH` → create a fresh preview.  `consume_token` /
+  `mark_token_applied` are idempotent (the first `consumed_at` / `applied_at`
+  is kept; TTL and bindings are never refreshed).  A token-bearing apply whose
+  outcome is not `committed` writes `rejected_receipt(_N).json` /
+  `outcome_unknown_receipt(_N).json` / `saved_unverified_receipt(_N).json` /
+  `no_op_receipt(_N).json` instead of `receipt.json`; `receipt.json` belongs
+  only to the committed (APPLIED) apply, so a retry can complete.
+  `outcome_unknown` stays one attempt / **no auto-retry**; an explicit retry
+  is allowed only when file and flags are unchanged.  `refusal_receipt(_N).json`
+  (pre-mutation, token unburned) and `token` + `dry_run` verify-only are
+  unchanged.  New `tests/test_token_retry_until_applied.py` (9 tests;
+  negative control `tests/work/t43-offline/`); `tests/test_m0_gate.py`
+  consumed-alone assertion updated.  Source hashes: `state.py`
+  `6e576158be7f09c7…0d33` (465 lines), `commit.py` `6cbb0e9eab07fb59…25e6`
+  (1363 lines).
+- **Audit-gap tests (G29/G30/G31, t44; offline)** — new
+  `tests/test_acceptance_gaps_final.py` (29 tests at t44; +1 t48 → 30): no `ERROR:` string from the
+  tool layer (27 `gxw3ctl/**/*.py` modules scanned, error catalogs + CLI
+  envelopes + API/wire/MCP all checked; `SESSION_ERROR` legitimately contains
+  the substring), CLI dispatch for `verify`, `recover`, `save-as`,
+  `rename-object`, `delete-object`, `change-plc-type`, `monitor` (`setup` is
+  **not** a CLI command — 54 commands; no `--session`/`--auto` global switch —
+  the session subcommand/MCP is the documented interface), and close-in-`finally`
+  for `Project`/`GxWorks3`/CLI/daemon shutdown plus CLI with and without a
+  daemon.
+- **Follow-ups t48/t49** — `SESSION_ERROR` over the daemon wire now returns the
+  documented exit **1**: the daemon response carries `exit_code` and the client
+  no longer defaults to 2 (t48, `gxw3ctl/session.py`; assertion added to
+  `tests/test_acceptance_gaps_final.py`).  `TOKEN_REPLAYED` (t49,
+  `gxw3ctl/errors.py`; code/stage/exit unchanged, exit 2): the **catalog**
+  message reads "preview token was already applied (used to the end)" with
+  remediation "create a new preview and token; an APPLIED token cannot be
+  reused" — that message surfaces only through a default
+  `Gx3Error("TOKEN_REPLAYED")` / the MCP unit construction.  Every real
+  commit-pipeline refusal (`commit.py` four sites: `pipeline_dry_run_finish`,
+  `run_save`, `run_action`, `run_xml_change`, lines 497/709/775/1031) overrides
+  the message to "token replayed", so the surfaced text is
+  `TOKEN_REPLAYED: token replayed — create a new preview and token; an APPLIED
+  token cannot be reused` (only the remediation is the new catalog text).
+  New `tests/test_token_replay_message.py` (7 tests) pins the catalog
+  message/remediation, not the overridden pipeline message (audit NF5).
+- **Live G34/G22/G3 (t45)** —
+  - **G34 per-flow logs** (run `20261226T175038`): 8 flows with non-empty
+    per-flow logs — open_rw 2,428 B, save 5,027 B, close 2,248 B, cold_reopen
+    2,799 B, fingerprint 1,317 B, hidden_coexist 2,543 B, path_space_thai
+    3,397 B, kill_after_save 3,253 B; each carries the HOST.REQ/RESP/ERR
+    transcript.  The `*_host.log` stdout captures are still 0 bytes (the hidden
+    host writes nothing to stdout in these flows); the flow logs are the raw
+    logs.  Save committed (receipt run `20261226T105055Z-18c1f7`), cold reopen
+    `equal`, sha `3b6698f5…` → `f14b2afb…`; hidden/hidden coexistence pids
+    25956 / 26664 (visible GUI **not** exercised).
+  - **G22 window-rect invariance** (runs `20261226T175332` and
+    `20261226T175434`, both `invariance=true`): 26 boundary snapshots, 0 rect
+    changes, 0 flag changes; creation sampler 68 samples / 0 rect changes
+    (final run); layout-changer API hits 0 (only `PostMessageW` BM_CLICK and
+    read-only `EnumWindows`/`GetWindowRect`/`IsWindowVisible`).  GX Works3 rect
+    `[289,65,2209,1124]` (hidden) and GX Simulator3 `[1149,1176,1419,1435]`
+    (visible) constant from first appearance to before `sim_stop`; the earlier
+    few-px shift in `SIM-live-results.json` was not reproduced.
+  - **G3 live host kill mid-import / mid-save** (run `20261226T175809`): one
+    attempt each, host killed while the op was in flight — mid-save at
+    t+0.314 s during `save`: `OUTCOME_UNKNOWN` exit 1, receipt
+    `outcome_unknown` run `20261226T105817Z-796764`, sha unchanged at kill then
+    changed `3b6698f5…` → `fc3f5211…` after +2 s because the GX child
+    (`GXW3.exe`) completed the save after the host died (recorded; outcome
+    stays `outcome_unknown`), file stayed locked until the child was killed,
+    reopen `ok` / `diff_equal=true`; mid-import during `apply_xml`:
+    `OUTCOME_UNKNOWN` exit 1 stage `import`, run `20261226T105838Z-1e4edb`, sha
+    unchanged, reopen `ok` / `diff_equal=true`; no retry, no orphan process or
+    lock left.  First run `20261226T175617` is kept as a failed attempt
+    (`host_exited_after_kill: null` — probe race), not evidence.
+- **Docs precision (NF1–NF4, G33)** — `session.py` hash in this changelog
+  corrected (NF1); validators count corrected to **29 rules** (15 error /
+  14 warning; 23 v2 pos/neg pairs + 6 block/pin rules) in STATUS and the
+  backlog (NF2); STATUS known-gaps G18 duplicate removed and G21 labelled
+  partial (NF3); VERIFY MCP cleanup-check fix now names the `wait_host_exit`
+  grace-poll helper + 5 `HostExitWaitTest` tests (NF4); "Factors" sections
+  added to [E4a](experiments/E4a.md), [E4b](experiments/E4b.md),
+  [E5](experiments/E5.md) (G33).  `COMMANDS.md` corrected for `save-as`
+  (C1 new path / C2 overwrite), `recover` (does not list runs/backups/LKG) and
+  `verify` (no `--report-dir` CLI flag).
+- **Docs precision (NF5–NF7, t50)** — `TOKEN_REPLAYED` wording fixed in
+  STATUS/CHANGELOG/backlog (NF5: catalog message vs the pipeline's overridden
+  "token replayed" message + new remediation); PITFALLS §8 and MIGRATION token
+  rows aligned to the G32/t43 semantics (NF6: replay refused only when APPLIED;
+  consumed-not-applied retry allowed while bindings hold; `TOKEN_STATE_MISMATCH`
+  on drift; side receipts; `receipt.json` only on committed/APPLIED); stale
+  "t47 addendum pending" pointers replaced by
+  [ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md](experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md)
+  and STATUS M1 set to PASS 10/10 per t47 with the U-12b-partial disclosure,
+  M0 row carries the M0-live #5 literal-reading nuance (NF7).
+- **Evidence copies** — `data/E0-LOGS-live-results.json`,
+  `data/SIM-RECT-live-results.json`, `data/KILL-HOST-live-results.json`; 11
+  receipts copied (`E0-logs-save-20261226T175038.json`, 8
+  `SIMRECT-*-20261226T175434.json`, `KILL-mid-import-20261226T175809.json`,
+  `KILL-mid-save-20261226T175809.json`); receipt inventory **130**.
+
+## Fixed (found live)
+
+- Session daemon: venv-launcher pid mismatch on `start_daemon`; serve-loop
+  crash on list results; MCP two-step bare `run_id` resolution (round 3) —
+  see PITFALLS §17.
+- E2c: GX mnemonic label names (`sum`/`sel`) failed the caller rebuild only
+  (`0x1AA0`, 1 error) — validators now flag them before the host.
+- E2c: ST program POU was not registered in MAIN scan — core now registers
+  by default (see Changed).
+
+## Documented deviations (not defects)
+
+- **Command count: 54 vs proposal M0 target 35 (audit G18).**  The 35 original
+  command names and positional arguments are kept; the M0/M1/M2 surface added
+  the rest (`save`, `save-as`, `comments`, `verify`, `preview`, `recover`,
+  `restore`, `caps`, `doctor`, `selftest`, `evidence`, `session`, `mcp`,
+  `fingerprint`, `gx3-read`, ...).  `tools/check_docs.py` checks the
+  documented list against the parser; the count is not pinned to 35.  See
+  MIGRATION.md "Command count".
+- **Muted upstream figures**: the proposal said "~300 scripts" for the
+  gxworks-work corpus and 35 commands; the enumerated counts at 2026-12-26
+  are 128 `.py` scripts (MIGRATION.md inventory) and 54 commands (this
+  section).  No claim is made that these upstream numbers were ever measured.
+
+## Evidence added on 2026-12-26 (not promotions)
+
+- E2c final suite `20261226T162800`: 6/6 committed, cold reopen equal, exact
+  export readback, simulator `D0` values 7 / 30+70 / 7 / 0 / 11+22 / 7;
+  61 E2c receipts (final + probe1 + probe2).
+- Session timeout `20261226T160519` and orphan restart `20261226T160609`
+  (see SESSION-TIMEOUT-LIVE.md; one receipt `SESSION-timeout-save-…json`).
+- U-12b doctor `20261226T163635` + sweep `20261226T163928`
+  (`data/DOCTOR-live.json`, `data/U12B-live-sweep-results.json`,
+  `receipts/U12B-live-sweep-…json`).
+- Daemon contention **baseline (pre-fix)** `20261226T164350` under
+  `tests/work/live_daemon_contention/` — 2 concurrent writers both committed
+  (serialised; 5 reads ok), plus the recorded inflight-row warning; kept only
+  as the before picture.
+- **Daemon contention post-fix t28** `20261226T170305` — exit 0, 13/13 gates,
+  warnings=[]; writers serialised (`20261226T100315Z-23be39` then
+  `20261226T100328Z-3b9983`), second write open `PROJECT_LOCKED` holder
+  `s-0403282ef2dd`, re-attach/read-only attach, timeout `call_id`
+  `c-bf4fc5248b` with state `unknown` then late `recovered_after_timeout`, late
+  receipt `20261226T100339Z-d98af0`, clean stop, source sha unchanged.
+- **MCP per-call timeout live t34** `20261226T171217` — exit 0, 17/17 checks,
+  `timeout=0.02` through the MCP tool; ping 6.4 ms / `sessions_list` 23.3 ms
+  in flight; late completion 11.182 s (row `unknown`); `open` after a
+  successful call; apply receipt `20261226T101226Z-4b7158` == token run_id,
+  preview run `20261226T101225Z-4faa52`; clean stop.
+- **Program-POU MAIN-scan re-verify + `stimulate`/`plc_state` live t16**
+  `20261226T171420` — 25/25 checks, `D0=7`, scan `[ProgPou 0/1, ProgST 1/2]`,
+  `M10=1, D100=1234` readback, `plc_state` run/stop consistent.
+- **Offline review verification t41/t42** — R1–R6 closed with original repros
+  (575 tests OK at 17:30 snapshot); t42 fixed the Low residual R1 race.
+  **Baseline/incident only** (not evidence): t27 driver-bug runs
+  `20261226T170013` / `T170157` (only `committed_receipt` false, driver
+  expectation bug fixed in t33) and cleanup-check runs `20261226T170948` /
+  `T171029` (only `host_stopped` false; superseded by the passing `T171217`).
+
+## Verification at the docs pass (2026-12-26, t46 final delta)
+
+- `tools/check_docs.py` → `{'ok': True, 'problems': []}` (exit 0) with the
+  required-doc set and the CAPABILITIES / RECIPES / SKILL checks.
+- `tools/gen_capabilities.py --check` → ok.
+- `gxw3ctl caps --check` → exit 0 (56 capabilities: 8 verified / 26 partial /
+  20 unverified / 2 blocked; unchanged — no promotion by docs or runs).
+- full offline suite `& '.venv\Scripts\python.exe' -m unittest discover -s
+  tests -t .` → **`Ran 622 tests`, `OK` (exit 0)**, measured 2026-12-26
+  ~18:07 +07:00 (576 at the t29 final audit; +9 t43, +29 t44, +1 t48, +7 t49).
+  Earlier counts (128 / 116 / 217 / 357 / 484 / 514 / 520 / 575 / 576 / 585 /
+  614) are historical or intermediate; audit documents keep their snapshot
+  counts with a note.
+- receipt inventory: **130** files under `docs/experiments/receipts/`, all
+  pass `receipts.validate_receipt` (119 at the t29 final audit + 11 t45 copies:
+  `E0-logs-save-…json`, 8 `SIMRECT-*-…json`, 2 `KILL-mid-*-…json`).
+  `M1-preview-…json` was renamed `M1-replay-refused-…json` with contents
+  untouched.
+
+## Limits still open
+
+See [UNSUPPORTED.md](UNSUPPORTED.md) and the "Known gaps" section of
+[STATUS.md](STATUS.md): real PLC hard-off; visible-GUI coexistence (G1) and
+E0b/E0d decisions in registry/policy (G2) not exercised/recorded; timeout not
+driven against a truly stuck host; high writer contention not benchmarked; DSH
+MCP-client smoke not run (direct JSON-RPC child used, G24); mutating MCP tools
+enabled while U-12b stays partial (G25); foreign pre-existing simulator live /
+host `0x1026` not exercised (G21 residual); TH/EN reviewer sign-off not
+evidenced; independent evidence review absent.  U-19/M3 stays conditional:
+`PRM_CPU_MISMATCH` / PRM-first was not experimentally verified (G27),
+non-empty caller bodies and broader FUN types are not exercised, and U-20 bench
+is blocked (C4 hard-off) — no card "DONE".
+Known tooling quirk (fixed in t37): the `comments diff` CLI subcommand used to
+raise `AttributeError` because `--before`/`--after` were missing from the
+parser; use `comments diff --before a.xml --after b.xml` or `diff-xml --area
+comments`.  The new U-18 docs are written in English; a Thai/English reviewer
+sign-off (a U-18 acceptance item) is **not** evidenced here and remains open.
+The audit snapshots in [ACCEPTANCE-AUDIT-ROUND5.md](experiments/ACCEPTANCE-AUDIT-ROUND5.md)
+and [ACCEPTANCE-AUDIT-FINAL.md](experiments/ACCEPTANCE-AUDIT-FINAL.md) (t29)
+are historical; their GAP lists are closed/remaining per
+[STATUS.md](STATUS.md) "Known gaps" item 10; the t47 delta addendum is
+[ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md](experiments/ACCEPTANCE-AUDIT-FINAL-ADDENDUM.md),
+and its NF5–NF7 findings are folded into the docs (t50).

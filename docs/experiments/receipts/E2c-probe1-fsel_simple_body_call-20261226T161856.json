@@ -1,0 +1,107 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T092226Z-745013",
+  "ts": "2026-12-26T16:22:28+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "apply_xml",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_body.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226t161856\\fsel_simple_body.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "78f709aa653ba989da31c55421035c472e7cfdf58a0df03c54e73e4c01e963db",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "85d7b42aa61acb4d13ef81c12575a1d7fc9be7e515a172f20fc3f2680332d0d3"
+  },
+  "after": {},
+  "payload": {
+    "kind": "xml",
+    "sha256": "c3ac489828eb7e1794e710b946a30ec439a4b07a221413357af35c8f4c5894d8",
+    "bytes": 5604,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\58b91fc0de98\\rolling\\fsel_simple_body.20261226T092226223974Z.78f709aa.gx3",
+    "sha256": "78f709aa653ba989da31c55421035c472e7cfdf58a0df03c54e73e4c01e963db",
+    "size": 344319,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {
+    "payload": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_body_call\\payload.xml",
+    "export_before": "D:\\work\\gxw3-control\\tests\\work\\live_u19\\probe_20261226T161856\\fsel_simple_body_call\\export_before.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "rejected",
+  "leave_state": {
+    "modified": true,
+    "compiled": false
+  },
+  "recover_note": "UNKNOWN_GX_CODE: unrecognised GX code 0x00001AA0 for rebuild [0x00001AA0] — record the code and operation; run error_message/doctor",
+  "duration_s": 2.456
+}

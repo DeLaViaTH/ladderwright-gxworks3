@@ -1,0 +1,272 @@
+{
+  "ts": "2026-12-26T15:53:59+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "source": "D:\\work\\gxw3-control\\tests\\work\\live_e2\\20261226T153824\\two_stage_prm.gx3",
+  "steps": {
+    "start": {
+      "started": true,
+      "pid": 30492,
+      "port": 2637,
+      "log": "C:\\Users\\user\\AppData\\Local\\gx3host\\sessions\\daemon.log"
+    },
+    "ping": {
+      "pong": true,
+      "pid": 30492,
+      "sessions": 0,
+      "host_pid": null,
+      "idle_timeout": 240.0,
+      "inflight": []
+    },
+    "open": {
+      "session_id": "s-09674d4f1114",
+      "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_session\\20261226T155359\\project.gx3",
+      "sha256": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+      "mode": "copy",
+      "owner": {
+        "host_pid": 29920,
+        "daemon_pid": 30492,
+        "created_by": "gx3d"
+      },
+      "host_pid": 29920,
+      "target": "project",
+      "state": "open",
+      "readonly": false,
+      "started_at": "2026-12-26T15:54:05+07:00"
+    },
+    "calls": [
+      {
+        "method": "info",
+        "ok": true,
+        "type": "dict",
+        "keys": [
+          "flags",
+          "global_labels",
+          "plc_type",
+          "pous",
+          "sdts"
+        ],
+        "rows": null
+      },
+      {
+        "method": "flags",
+        "ok": true,
+        "type": "dict",
+        "keys": [
+          "compiled",
+          "modified"
+        ],
+        "rows": null
+      },
+      {
+        "method": "pous",
+        "ok": true,
+        "type": "list",
+        "keys": null,
+        "rows": 2
+      },
+      {
+        "method": "info",
+        "ok": true,
+        "type": "dict",
+        "keys": [
+          "flags",
+          "global_labels",
+          "plc_type",
+          "pous",
+          "sdts"
+        ],
+        "rows": null
+      },
+      {
+        "method": "read_ladder",
+        "ok": true,
+        "type": "list",
+        "keys": null,
+        "rows": 14
+      }
+    ],
+    "ping_after_calls": {
+      "pong": true,
+      "pid": 30492,
+      "sessions": 1,
+      "host_pid": 29920,
+      "idle_timeout": 240.0,
+      "inflight": []
+    },
+    "list": {
+      "sessions": 1,
+      "host_pid": 29920
+    },
+    "host_pid_stable": true,
+    "open_again_same_id": true,
+    "target_checks": {
+      "real": {
+        "refused": true,
+        "code": "SESSION_TARGET_MISMATCH",
+        "exit_code": 2
+      },
+      "simulator_mode": {
+        "refused": true,
+        "code": "SESSION_TARGET_MISMATCH",
+        "exit_code": 2
+      },
+      "other_path": {
+        "refused": true,
+        "code": "SESSION_TARGET_MISMATCH",
+        "exit_code": 2
+      },
+      "allow_real_plc": {
+        "refused": true,
+        "code": "REAL_PLC_DISABLED",
+        "exit_code": 2
+      },
+      "matching_target_ok": true
+    },
+    "mcp": {
+      "initialize": {
+        "serverInfo": {
+          "name": "gx3ctl-mcp",
+          "version": "0.2.0"
+        },
+        "protocolVersion": "2024-11-05"
+      },
+      "tools_count": 24,
+      "tools": [
+        "project_info",
+        "export_xml",
+        "read_ladder",
+        "read_st",
+        "apply_xml",
+        "write_st",
+        "write_ladder",
+        "add_st_pou",
+        "add_ladder_pou",
+        "apply_model",
+        "comments_apply",
+        "save",
+        "read_devices",
+        "write_devices",
+        "sim_start",
+        "sim_stop",
+        "plc_run",
+        "plc_stop",
+        "plc_reset",
+        "download",
+        "sessions_list",
+        "project_open",
+        "project_close",
+        "ping"
+      ],
+      "real_plc_tools_present": [],
+      "call_3_sessions_list": {
+        "name": "sessions_list",
+        "isError": false,
+        "ok": null
+      },
+      "call_4_project_info": {
+        "name": "project_info",
+        "isError": false,
+        "ok": true,
+        "data_keys": [
+          "flags",
+          "global_labels",
+          "plc_type",
+          "pous",
+          "sdts"
+        ]
+      },
+      "call_5_read_ladder": {
+        "name": "read_ladder",
+        "isError": false,
+        "ok": true,
+        "data_keys": [
+          "value"
+        ]
+      },
+      "call_6_project_info": {
+        "name": "project_info",
+        "isError": true,
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "session_id is required",
+          "remediation": "call project_open first"
+        }
+      },
+      "call_7_no_such_tool": {
+        "name": "no_such_tool",
+        "isError": true,
+        "ok": false,
+        "error": {
+          "code": "UNKNOWN_TOOL",
+          "message": "no_such_tool"
+        }
+      },
+      "call_8_save": {
+        "name": "save",
+        "isError": false,
+        "ok": true,
+        "data_keys": [
+          "checks",
+          "diff_summary",
+          "next",
+          "outcome",
+          "preview",
+          "preview_required",
+          "receipt",
+          "receipt_data",
+          "receipts",
+          "run_dir",
+          "run_id",
+          "steps"
+        ],
+        "outcome": "preview",
+        "receipt": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T085407Z-61ae1d\\preview_receipt.json",
+        "preview_required": true
+      },
+      "call_81_save": {
+        "name": "save",
+        "isError": true,
+        "has_token": true,
+        "run_id": "20261226T085407Z-61ae1d",
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "token requires run_dir (the preview run_id)",
+          "remediation": "pass the run_id returned by the preview as run_dir together with token"
+        }
+      },
+      "call_82_save": {
+        "name": "save",
+        "isError": false,
+        "has_token": true,
+        "run_id": "20261226T085407Z-61ae1d",
+        "ok": true,
+        "outcome": "committed",
+        "receipt": "C:\\Users\\user\\AppData\\Local\\gx3host\\runs\\20261226T085407Z-61ae1d\\receipt.json",
+        "receipt_token_consumed": true
+      },
+      "project_close": {
+        "isError": false,
+        "data": null
+      },
+      "sessions_after_close": {
+        "sessions": [],
+        "host_pid": 29920
+      },
+      "child_exit": 0
+    },
+    "close_all": {
+      "closed": []
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 30492
+    },
+    "daemon_after": null,
+    "locks_after": []
+  },
+  "copy_sha_before": "dcfc818f2463561561e4ab70b0bf2e21c81b7e2fdc5277a1ec4e70df34ce591e",
+  "daemon_before": null,
+  "copy_sha_after": "220cce559bd9864a5a7e723571f9b83f3f1d51167af6b59624db9520cfd6e3ce"
+}

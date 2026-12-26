@@ -1,0 +1,141 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T082632Z-36d4dd",
+  "ts": "2026-12-26T15:26:32+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1
+  },
+  "op": "publish",
+  "level": "C2",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226T152544\\target_b.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226t152544\\target_b.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "exists": true,
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "state_hash": null,
+    "size": 506403
+  },
+  "after": {
+    "exists": true,
+    "file_sha256": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+    "state_hash": null,
+    "size": 540415
+  },
+  "payload": {
+    "kind": "publish",
+    "sha256": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+    "bytes": 540415,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "run_outcome",
+      "want": "committed",
+      "got": "committed",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "reverify_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "backup_sha",
+      "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "published_sha",
+      "want": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+      "got": "f457607dcddcb92607ecd691a9940e08927a1b8be27f9ce8695803c11e856326",
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "verify_run",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "backup_original",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "atomic_replace",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "hash_check",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "30ee9886eca118bb6db773a90f21f05a7e32d2a10de038b83c9d046437f55110",
+    "diff": null,
+    "canonical_sha256": "13bd7717b35c4297c075f1c680c7b2addc173744b3421bdbfb96ef3ff4e5ba4d",
+    "diff_summary": null,
+    "errors": []
+  },
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\user\\AppData\\Local\\gx3host\\backups\\fe0184b3886c\\rolling\\target_b.20261226T082632658041Z.3b6698f5.gx3",
+    "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "size": 506403,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.012,
+  "published_from_run": "D:\\work\\gxw3-control\\tests\\work\\live_m1\\20261226T152544\\run_tx"
+}

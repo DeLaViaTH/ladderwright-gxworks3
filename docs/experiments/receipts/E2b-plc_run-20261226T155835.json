@@ -1,0 +1,95 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T090017Z-157eb2",
+  "ts": "2026-12-26T16:00:17+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "51d61f055c4b87be6c4eb2084f5e0546dd6ad408594e58bcb89edd09990af523"
+  },
+  "op": "plc_run",
+  "level": "C5",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226T155835\\two_stage.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_e2b\\20261226t155835\\two_stage.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "9745fb6136e17df1d84f6cc741003c9027c4dc04f30698ebf1565678ac185e0b",
+    "flags": {
+      "compiled": true,
+      "modified": true
+    },
+    "state_hash": "f1ddd85ea20dd18694720a6c4bd5bf80b9d1cfc0def3eac95ff609cbc1d7943a"
+  },
+  "after": {},
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "gui_action",
+      "want": "run",
+      "got": "run",
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C5",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "gui_run",
+      "level": "C5",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "gui_action": "run"
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.313,
+  "gui_actions": [
+    {
+      "action": "run",
+      "window": 7868106,
+      "button": 2494596,
+      "pid": 14484,
+      "title": "GX Simulator3"
+    }
+  ]
+}

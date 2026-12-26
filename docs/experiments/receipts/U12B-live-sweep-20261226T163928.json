@@ -1,0 +1,659 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T093945Z-c50443",
+  "ts": "2026-12-26T16:39:45+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1"
+  },
+  "op": "evidence_sweep",
+  "level": "C0",
+  "target": {
+    "project_path": "D:\\work\\gxw3-control\\tests\\work\\live_sweep\\20261226T163928\\project.gx3",
+    "canonical_path": "D:\\work\\gxw3-control\\tests\\work\\live_sweep\\20261226t163928\\project.gx3",
+    "mode": "readonly",
+    "kind": "live-readonly"
+  },
+  "before": {
+    "registry_sha256": "bd89805e91791274b20af25c4de5c6a60880ea8f2a6b7b0841271624d4143809",
+    "sample_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "work_copy_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+  },
+  "after": {
+    "registry_sha256": "bd89805e91791274b20af25c4de5c6a60880ea8f2a6b7b0841271624d4143809",
+    "sample_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "work_copy_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+  },
+  "payload": {
+    "kind": "live-readonly-sweep",
+    "sha256": null,
+    "bytes": 0
+  },
+  "checks": [
+    {
+      "name": "same_order_identical",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "leak_free",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "all_probes_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "cleanup_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+    "self_diff_equal": true,
+    "added": 0,
+    "removed": 0,
+    "changed": 0
+  },
+  "steps": [
+    {
+      "name": "pass1",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "pass2",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "host_stop_cleanup",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.0,
+  "seed": 20261226,
+  "order": [
+    "project.export_xml",
+    "project.pous",
+    "xmldiff.export",
+    "gx3file.reader",
+    "project.open_readonly",
+    "validators.export",
+    "caps.registry_check",
+    "project.read_ladder",
+    "policy.classify",
+    "project.info",
+    "comments.model",
+    "receipts.validation",
+    "gx3.fingerprint"
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "order": [
+        "project.export_xml",
+        "project.pous",
+        "xmldiff.export",
+        "gx3file.reader",
+        "project.open_readonly",
+        "validators.export",
+        "caps.registry_check",
+        "project.read_ladder",
+        "policy.classify",
+        "project.info",
+        "comments.model",
+        "receipts.validation",
+        "gx3.fingerprint"
+      ],
+      "started_at": "2026-12-26T16:39:28+07:00",
+      "finished_at": "2026-12-26T16:39:41+07:00",
+      "results": {
+        "project.export_xml": {
+          "ok": true,
+          "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+          "canonical_chars": 626240,
+          "validators": {
+            "ok": true,
+            "errors": 0,
+            "warnings": 0,
+            "findings": 0
+          }
+        },
+        "project.pous": {
+          "ok": true,
+          "pous": [
+            "ProgPou"
+          ]
+        },
+        "xmldiff.export": {
+          "ok": true,
+          "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+          "self_diff_equal": true,
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "section_summary": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          }
+        },
+        "gx3file.reader": {
+          "ok": true,
+          "schema": "gx3.reader/1",
+          "unit": "FX5U",
+          "unit_id": "528",
+          "title": "Coffe",
+          "members": 83,
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "db_counts": {
+            "_DC.db": 1,
+            "LabelData.db": 1,
+            "_LDDB.db": 1,
+            "_STDB.db": 0
+          },
+          "program_blocks": 23,
+          "label_rows": 18,
+          "device_comments": 2919
+        },
+        "project.open_readonly": {
+          "ok": true,
+          "readonly": true,
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "flags_keys": [
+            "compiled",
+            "modified"
+          ],
+          "project_id_type": "str",
+          "copy_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+        },
+        "validators.export": {
+          "ok": true,
+          "errors": 0,
+          "warnings": 0,
+          "findings": 0,
+          "codes": [],
+          "severities": {
+            "error": 0,
+            "warning": 0,
+            "info": 0
+          }
+        },
+        "caps.registry_check": {
+          "ok": true,
+          "problems": 0,
+          "summary": {
+            "total": 56,
+            "by_status": {
+              "verified": 8,
+              "partial": 26,
+              "unverified": 20,
+              "blocked": 2,
+              "planned": 0
+            },
+            "by_kind": {
+              "operation": 42,
+              "probe": 14,
+              "negative": 0,
+              "scenario": 0
+            }
+          }
+        },
+        "project.read_ladder": {
+          "ok": true,
+          "pou": "ProgPou",
+          "rows": 62,
+          "rows_sha256": "ae2c46ebec03e8b31bd00fe4ea9fbcb1abfc732972d0976a7188d5a60b4dbd6d",
+          "first": [
+            {
+              "step": 0,
+              "content": "LD X1"
+            },
+            {
+              "step": 2,
+              "content": "OUT Y3"
+            },
+            {
+              "step": 4,
+              "content": "LD M1"
+            }
+          ],
+          "last": [
+            {
+              "step": 160,
+              "content": "RST M1"
+            },
+            {
+              "step": 162,
+              "content": "END"
+            }
+          ]
+        },
+        "policy.classify": {
+          "ok": true,
+          "levels": {
+            "download": "C3",
+            "export_xml": "C0",
+            "publish": "C2",
+            "read_ladder": "C0",
+            "restore": "C2",
+            "save": "C1",
+            "upload_project": "C4",
+            "write_devices": "C3"
+          }
+        },
+        "project.info": {
+          "ok": true,
+          "keys": [
+            "flags",
+            "global_labels",
+            "plc_type",
+            "pous",
+            "sdts"
+          ],
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "pou_names": [
+            "ProgPou"
+          ],
+          "global_label_count": 1,
+          "sdt_count": 0
+        },
+        "comments.model": {
+          "ok": true,
+          "devices": 2919,
+          "comment_numbers": 2919,
+          "sample": [
+            {
+              "device": "SD0",
+              "text": "Latest Error Code"
+            },
+            {
+              "device": "SD1",
+              "text": "Latest Error Time (Year)"
+            },
+            {
+              "device": "SD10",
+              "text": "Error Code [0]"
+            },
+            {
+              "device": "SD100",
+              "text": "Information[0] Error Information [19]"
+            },
+            {
+              "device": "SD10050",
+              "text": "IP Address Setting"
+            }
+          ]
+        },
+        "receipts.validation": {
+          "ok": true,
+          "constructed_problems": [],
+          "empty_problem_count": 35,
+          "real_receipt": "E0-save-20261226T080011Z-a332bc.json",
+          "real_problems": []
+        },
+        "gx3.fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb",
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "unit": "FX5U",
+          "title": "Coffe",
+          "progress_errors": 0,
+          "progress_warnings": 0
+        }
+      },
+      "leaks": [],
+      "export_chars": 715452
+    },
+    {
+      "pass": 2,
+      "order": [
+        "project.export_xml",
+        "project.pous",
+        "xmldiff.export",
+        "gx3file.reader",
+        "project.open_readonly",
+        "validators.export",
+        "caps.registry_check",
+        "project.read_ladder",
+        "policy.classify",
+        "project.info",
+        "comments.model",
+        "receipts.validation",
+        "gx3.fingerprint"
+      ],
+      "started_at": "2026-12-26T16:39:41+07:00",
+      "finished_at": "2026-12-26T16:39:42+07:00",
+      "results": {
+        "project.export_xml": {
+          "ok": true,
+          "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+          "canonical_chars": 626240,
+          "validators": {
+            "ok": true,
+            "errors": 0,
+            "warnings": 0,
+            "findings": 0
+          }
+        },
+        "project.pous": {
+          "ok": true,
+          "pous": [
+            "ProgPou"
+          ]
+        },
+        "xmldiff.export": {
+          "ok": true,
+          "canonical_sha256": "163b247622e77f71315df5c5eaf9784522a31a58406995625acfdea41026b57c",
+          "self_diff_equal": true,
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "section_summary": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          }
+        },
+        "gx3file.reader": {
+          "ok": true,
+          "schema": "gx3.reader/1",
+          "unit": "FX5U",
+          "unit_id": "528",
+          "title": "Coffe",
+          "members": 83,
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "db_counts": {
+            "_DC.db": 1,
+            "LabelData.db": 1,
+            "_LDDB.db": 1,
+            "_STDB.db": 0
+          },
+          "program_blocks": 23,
+          "label_rows": 18,
+          "device_comments": 2919
+        },
+        "project.open_readonly": {
+          "ok": true,
+          "readonly": true,
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "flags_keys": [
+            "compiled",
+            "modified"
+          ],
+          "project_id_type": "str",
+          "copy_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+        },
+        "validators.export": {
+          "ok": true,
+          "errors": 0,
+          "warnings": 0,
+          "findings": 0,
+          "codes": [],
+          "severities": {
+            "error": 0,
+            "warning": 0,
+            "info": 0
+          }
+        },
+        "caps.registry_check": {
+          "ok": true,
+          "problems": 0,
+          "summary": {
+            "total": 56,
+            "by_status": {
+              "verified": 8,
+              "partial": 26,
+              "unverified": 20,
+              "blocked": 2,
+              "planned": 0
+            },
+            "by_kind": {
+              "operation": 42,
+              "probe": 14,
+              "negative": 0,
+              "scenario": 0
+            }
+          }
+        },
+        "project.read_ladder": {
+          "ok": true,
+          "pou": "ProgPou",
+          "rows": 62,
+          "rows_sha256": "ae2c46ebec03e8b31bd00fe4ea9fbcb1abfc732972d0976a7188d5a60b4dbd6d",
+          "first": [
+            {
+              "step": 0,
+              "content": "LD X1"
+            },
+            {
+              "step": 2,
+              "content": "OUT Y3"
+            },
+            {
+              "step": 4,
+              "content": "LD M1"
+            }
+          ],
+          "last": [
+            {
+              "step": 160,
+              "content": "RST M1"
+            },
+            {
+              "step": 162,
+              "content": "END"
+            }
+          ]
+        },
+        "policy.classify": {
+          "ok": true,
+          "levels": {
+            "download": "C3",
+            "export_xml": "C0",
+            "publish": "C2",
+            "read_ladder": "C0",
+            "restore": "C2",
+            "save": "C1",
+            "upload_project": "C4",
+            "write_devices": "C3"
+          }
+        },
+        "project.info": {
+          "ok": true,
+          "keys": [
+            "flags",
+            "global_labels",
+            "plc_type",
+            "pous",
+            "sdts"
+          ],
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "pou_names": [
+            "ProgPou"
+          ],
+          "global_label_count": 1,
+          "sdt_count": 0
+        },
+        "comments.model": {
+          "ok": true,
+          "devices": 2919,
+          "comment_numbers": 2919,
+          "sample": [
+            {
+              "device": "SD0",
+              "text": "Latest Error Code"
+            },
+            {
+              "device": "SD1",
+              "text": "Latest Error Time (Year)"
+            },
+            {
+              "device": "SD10",
+              "text": "Error Code [0]"
+            },
+            {
+              "device": "SD100",
+              "text": "Information[0] Error Information [19]"
+            },
+            {
+              "device": "SD10050",
+              "text": "IP Address Setting"
+            }
+          ]
+        },
+        "receipts.validation": {
+          "ok": true,
+          "constructed_problems": [],
+          "empty_problem_count": 35,
+          "real_receipt": "E0-save-20261226T080011Z-a332bc.json",
+          "real_problems": []
+        },
+        "gx3.fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb",
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "unit": "FX5U",
+          "title": "Coffe",
+          "progress_errors": 0,
+          "progress_warnings": 0
+        }
+      },
+      "leaks": [],
+      "export_chars": 715452
+    }
+  ],
+  "source": "D:\\work\\gxw3-control\\tests\\archive\\sample_FX5U.gx3",
+  "work_copy": "D:\\work\\gxw3-control\\tests\\work\\live_sweep\\20261226T163928\\project.gx3",
+  "cleanup": {
+    "host_pid": 752,
+    "host_exited": true,
+    "gx_children": [
+      {
+        "pid": 4356,
+        "name": "GXW3.exe"
+      }
+    ],
+    "gx_children_alive": [],
+    "copy_locked": false,
+    "invoked_via_gx3ctl": true,
+    "running_images": [
+      "Gxw3Host.exe"
+    ],
+    "post_cleanup_leaks": []
+  },
+  "validation_report": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "findings": 0
+  },
+  "promotion": "none: no registry/capabilities.json change, no auto-promotion",
+  "note": "read-only live probes through one hidden host on a work copy; no capability is promoted by this run"
+}

@@ -1,0 +1,193 @@
+{
+  "ts": "2026-12-26T15:28:58+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "source": "D:\\work\\gxw3-control\\tests\\work\\live_e1_e4a\\e4a_comments.gx3",
+  "copy_sha_before": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a",
+  "windows_before": [],
+  "flags": {
+    "compiled": true,
+    "modified": false
+  },
+  "sim_start": {
+    "ok": true,
+    "simulating": true,
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\sim_start\\receipt.json",
+    "gui_actions": null
+  },
+  "windows_started": [
+    {
+      "hwnd": 7340992,
+      "title": "GX Simulator3",
+      "class": "WindowsForms10.Window.208.app.0.34f5582_r7_ad1",
+      "pid": 9620,
+      "rect": [
+        1147,
+        1181,
+        1417,
+        1440
+      ]
+    }
+  ],
+  "buttons": {
+    "STOP": {
+      "hwnd": 5902028,
+      "enabled": true,
+      "visible": true
+    },
+    "RUN": {
+      "hwnd": 7277084,
+      "enabled": true,
+      "visible": true
+    },
+    "RESET": {
+      "hwnd": 7276884,
+      "enabled": true,
+      "visible": true
+    }
+  },
+  "read_before": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "write_devices": {
+    "outcome": "committed",
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\write_devices\\receipt.json",
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "readback",
+        true
+      ]
+    ],
+    "readback": {
+      "M10": 1,
+      "D100": 1234
+    }
+  },
+  "read_after": [
+    1,
+    1234
+  ],
+  "plc_stop": {
+    "hwnd": 5902028,
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\plc_stop\\receipt.json",
+    "gui_actions": [
+      {
+        "action": "stop",
+        "window": 7340992,
+        "button": 5902028,
+        "pid": 9620,
+        "title": "GX Simulator3"
+      }
+    ],
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "gui_action",
+        true
+      ]
+    ]
+  },
+  "plc_run": {
+    "hwnd": 7277084,
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\plc_run\\receipt.json",
+    "gui_actions": [
+      {
+        "action": "run",
+        "window": 7340992,
+        "button": 7277084,
+        "pid": 9620,
+        "title": "GX Simulator3"
+      }
+    ],
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "gui_action",
+        true
+      ]
+    ]
+  },
+  "plc_reset": {
+    "hwnd": 7276884,
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\plc_reset\\receipt.json",
+    "gui_actions": [
+      {
+        "action": "reset",
+        "window": 7340992,
+        "button": 7276884,
+        "pid": 9620,
+        "title": "GX Simulator3"
+      }
+    ],
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "gui_action",
+        true
+      ]
+    ]
+  },
+  "download": {
+    "outcome": "committed",
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\download\\receipt.json",
+    "gui_actions": [
+      {
+        "action": "stop",
+        "window": 7340992,
+        "button": 5902028,
+        "pid": 9620,
+        "title": "GX Simulator3"
+      }
+    ],
+    "checks": [
+      [
+        "preflight_ok",
+        true
+      ],
+      [
+        "gui_action_stop",
+        true
+      ],
+      [
+        "download_rc",
+        true
+      ]
+    ]
+  },
+  "windows_after_actions": [
+    {
+      "hwnd": 7340992,
+      "title": "GX Simulator3",
+      "class": "WindowsForms10.Window.208.app.0.34f5582_r7_ad1",
+      "pid": 9620,
+      "rect": [
+        1149,
+        1176,
+        1419,
+        1435
+      ]
+    }
+  ],
+  "sim_stop": {
+    "ok": true,
+    "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_sim\\20261226T152858\\sim_stop\\receipt.json"
+  },
+  "windows_after": [],
+  "copy_sha_after": "0d9e3ef1f6816b3e63687fec64345059acecfd0ba8171eee3f30f77336e2a71a"
+}

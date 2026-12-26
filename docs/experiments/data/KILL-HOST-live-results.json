@@ -1,0 +1,274 @@
+{
+  "ts": "2026-12-26T17:58:09+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U",
+  "script": "run_kill_host.py",
+  "task": "t45 G3",
+  "run": "20261226T175809",
+  "work": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809",
+  "source": "D:\\work\\gxw3-control\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "cases": {
+    "mid_save": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "copy": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_save_a1.gx3",
+          "run_dir": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_save_a1_run",
+          "op": "save",
+          "trigger": "preview.json",
+          "delay_s": 0.1,
+          "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "host_pid": 8908,
+          "killed": true,
+          "gx_children": [
+            [
+              29500,
+              "GXW3.exe"
+            ]
+          ],
+          "export_before_chars": 715461,
+          "trigger_seen": true,
+          "t_trigger": 0.214,
+          "t_kill": 0.314,
+          "host_exited_after_kill": true,
+          "host_proc_returncode_after_kill": 1,
+          "sha_after_kill": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "file_locked_after_kill": true,
+          "sha_after_kill_+2s": "fc3f521193b6e72e6b8b7235fe6847ce96e0fd44f75f580c5b9c23b525ca1d28",
+          "thread_alive_+2s": true,
+          "children_killed": [
+            {
+              "pid": 29500,
+              "name": "GXW3.exe"
+            }
+          ],
+          "sha_after_children_killed": "fc3f521193b6e72e6b8b7235fe6847ce96e0fd44f75f580c5b9c23b525ca1d28",
+          "children_after": [],
+          "file_locked_after_children": false,
+          "thread_finished": true,
+          "op_finished_after_s": 2.368,
+          "error": {
+            "type": "Gx3Error",
+            "code": "OUTCOME_UNKNOWN",
+            "exit_code": 1,
+            "stage": "save",
+            "message": "OUTCOME_UNKNOWN: host failed during save: host I/O error during save: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+            "details": {
+              "cause": "host I/O error during save: [WinError 10054] An existing connection was forcibly closed by the remote host"
+            },
+            "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_save_a1_run\\receipt.json",
+            "run_id": "20261226T105817Z-796764",
+            "retriable": false
+          },
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_save_a1_run\\receipt.json",
+          "receipt_outcome": "outcome_unknown",
+          "receipt_run_id": "20261226T105817Z-796764",
+          "receipt_steps": [
+            {
+              "name": "preflight",
+              "ok": true,
+              "decision": "allowed",
+              "error": null
+            },
+            {
+              "name": "save",
+              "ok": false,
+              "decision": "error",
+              "error": "host I/O error during save: [WinError 10054] An existing connection was forcibly closed by the remote host"
+            }
+          ],
+          "receipt_checks": [
+            [
+              "preflight_ok",
+              true
+            ]
+          ],
+          "recover_note": "OUTCOME_UNKNOWN: host failed during save: host I/O error during save: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+          "receipt_after_sha": null,
+          "failed_steps": [
+            "save"
+          ],
+          "host_call_counts": {
+            "open": 1,
+            "export_xml": 2,
+            "flags": 2,
+            "save": 1
+          },
+          "attempt_counts": {
+            "save": 1,
+            "import_xml": 0,
+            "rebuild": 0
+          },
+          "project_close_error": "host I/O error during close: [WinError 10054] An existing connection was forcibly closed by the remote host",
+          "host_exited": true,
+          "host_proc_returncode": 1,
+          "children_alive_after_close": [],
+          "sha_after": "fc3f521193b6e72e6b8b7235fe6847ce96e0fd44f75f580c5b9c23b525ca1d28",
+          "file_unchanged": false,
+          "reopen": {
+            "copy": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_save_a1.gx3",
+            "file_locked_before_reopen": false,
+            "ok": true,
+            "export_chars": 715461,
+            "export_sha256": "e2956ce726cc9e2927759d65815891524d027e98b8d29ba68fa30347f27ee815",
+            "flags": {
+              "compiled": true,
+              "modified": false
+            },
+            "pous": [
+              "ProgPou"
+            ],
+            "diff_equal": true,
+            "file_locked_after_reopen": false,
+            "reopen_host_exited": true
+          },
+          "killed_in_stage": "save",
+          "killed_in_expected_stage": true,
+          "ok": true
+        }
+      ],
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_save.log",
+      "log_bytes": 5879,
+      "ok": true,
+      "attempt_used": 1
+    },
+    "mid_import": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "copy": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_import_a1.gx3",
+          "run_dir": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_run",
+          "op": "import",
+          "trigger": "payload.xml",
+          "delay_s": 0.0,
+          "sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "host_pid": 20792,
+          "killed": true,
+          "gx_children": [
+            [
+              18120,
+              "GXW3.exe"
+            ]
+          ],
+          "export_before_chars": 715463,
+          "payload_path": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_payload.xml",
+          "payload_bytes": 24236,
+          "payload_pous": 12,
+          "trigger_seen": true,
+          "t_trigger": 0.224,
+          "t_kill": 0.224,
+          "host_exited_after_kill": true,
+          "host_proc_returncode_after_kill": 1,
+          "sha_after_kill": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "file_locked_after_kill": true,
+          "sha_after_kill_+2s": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "thread_alive_+2s": true,
+          "children_killed": [
+            {
+              "pid": 18120,
+              "name": "GXW3.exe"
+            }
+          ],
+          "sha_after_children_killed": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "children_after": [],
+          "file_locked_after_children": false,
+          "thread_finished": true,
+          "op_finished_after_s": 2.273,
+          "error": {
+            "type": "Gx3Error",
+            "code": "OUTCOME_UNKNOWN",
+            "exit_code": 1,
+            "stage": "import",
+            "message": "OUTCOME_UNKNOWN: host failed during import: host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+            "details": {
+              "cause": "host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host"
+            },
+            "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_run\\receipt.json",
+            "run_id": "20261226T105838Z-1e4edb",
+            "retriable": false
+          },
+          "receipt": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\mid_import_a1_run\\receipt.json",
+          "receipt_outcome": "outcome_unknown",
+          "receipt_run_id": "20261226T105838Z-1e4edb",
+          "receipt_steps": [
+            {
+              "name": "preflight",
+              "ok": true,
+              "decision": "allowed",
+              "error": null
+            },
+            {
+              "name": "import",
+              "ok": false,
+              "decision": "error",
+              "error": "host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host"
+            }
+          ],
+          "receipt_checks": [
+            [
+              "preflight_ok",
+              true
+            ],
+            [
+              "payload_validator_errors",
+              true
+            ]
+          ],
+          "recover_note": "OUTCOME_UNKNOWN: host failed during import: host I/O error during import_xml: [WinError 10054] An existing connection was forcibly closed by the remote host — do not auto-retry; inspect the file sha and run recover",
+          "receipt_after_sha": null,
+          "failed_steps": [
+            "import"
+          ],
+          "host_call_counts": {
+            "open": 1,
+            "export_xml": 2,
+            "flags": 2,
+            "import_xml": 1
+          },
+          "attempt_counts": {
+            "save": 0,
+            "import_xml": 1,
+            "rebuild": 0
+          },
+          "project_close_error": "host I/O error during close: [WinError 10054] An existing connection was forcibly closed by the remote host",
+          "host_exited": true,
+          "host_proc_returncode": 1,
+          "children_alive_after_close": [],
+          "sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "file_unchanged": true,
+          "reopen": {
+            "copy": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_import_a1.gx3",
+            "file_locked_before_reopen": false,
+            "ok": true,
+            "export_chars": 715463,
+            "export_sha256": "b086270335bd2c24f127b70f7d5df137f6a16fe87ae3d8cf085cc7920189803e",
+            "flags": {
+              "compiled": true,
+              "modified": false
+            },
+            "pous": [
+              "ProgPou"
+            ],
+            "diff_equal": true,
+            "file_locked_after_reopen": false,
+            "reopen_host_exited": true
+          },
+          "killed_in_stage": "import",
+          "killed_in_expected_stage": true,
+          "ok": true
+        }
+      ],
+      "log": "D:\\work\\gxw3-control\\tests\\work\\live_kill_host\\20261226T175809\\kill_mid_import.log",
+      "log_bytes": 6317,
+      "ok": true,
+      "attempt_used": 1
+    }
+  },
+  "cleanup": {
+    "daemon_after": null,
+    "locks_dir": "C:\\Users\\user\\AppData\\Local\\gx3host\\locks",
+    "locks_after": []
+  },
+  "finished": "2026-12-26T17:58:51+07:00",
+  "ok": true
+}
