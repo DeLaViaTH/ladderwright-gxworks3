@@ -10,7 +10,12 @@ U-18 doc set), the **round-6 delta** (t43 token retry-until-APPLIED G32,
 t44 G29–G31 tests, t45 live G34 per-flow logs / G22 rect measurement / G3
 host kill, G33 Factors sections), the **M0 closure t51** (E0d visible-GUI
 coexistence G1 live `20261226T214941`; E0b/E0d decisions in
-`registry/decisions.json` + `gxw3ctl/policy.py` G2; `tests/test_e0_decisions.py`), and the audit snapshots in
+`registry/decisions.json` + `gxw3ctl/policy.py` G2; `tests/test_e0_decisions.py`),
+the **U-16/M2 closure pass t52** (truly stuck host live `20261226T221612`;
+FIFO call queue + queued-timeout retire scope + `Host.abort()` +
+`read_daemon()` retry; FIFO fairness/3-writer live `20261226T221845`;
+`tests/test_session_fair_queue.py`, `tests/test_host_abort.py`,
+`tests/test_daemon_fairness_tool.py`), and the audit snapshots in
 [experiments/ACCEPTANCE-AUDIT-ROUND5.md](experiments/ACCEPTANCE-AUDIT-ROUND5.md)
 and [experiments/ACCEPTANCE-AUDIT-FINAL.md](experiments/ACCEPTANCE-AUDIT-FINAL.md)
 (t29).  Those audit sections are **historical**: items they flagged are fixed
@@ -46,7 +51,7 @@ matches the registry"; see `docs/PITFALLS.md`.  All 8 evidence files carry a
 |---|---|---|---|
 | **M0 — Trust floor** | implemented + tests | E0, E1, E4a, live M1 preview/apply/publish/restore, live simulator M0 flow; **t45 live kill mid-import/mid-save (G3)** and rect-invariance measurement (G22); **t51 live E0d visible-GUI coexistence `20261226T214941` (G1) + E0b/E0d decision record (G2)** | **PASS — G1/G2 closed (t51), one disclosed literal-reading nuance**: a visible GX GUI project A (`ui=0`) and a hidden-host copy B (`ui=2`, different file) are separate GX processes with no window/foreground change, A usable, no attach (`data/E0-VISIBLE-COEXIST-live-results.json`); decisions in `registry/decisions.json` + `policy.py`; the M0-live #5 clause is PASS against the design failure table, with one literal reading PARTIAL — the mid-save sha changed after the kill (`3b6698f5…` → `fc3f5211…`) because the GX child completed the save, while the outcome stays `outcome_unknown` (disclosed, t47 addendum §3; see item 4) |
 | **M1 — Authoring truth** | implemented + tests | E1/E4a/E2/E2b/E2c/E4b/E5 + transaction/publish + live sim + simulator M0 flow | **PASS — 10/10 criteria per the t47 addendum** (auditor re-audit after t43–t49; G32 closed, replay after APPLIED still refused, verify-only intact): validators, ladder/comments, diff, transaction, E2/E2b/E2c paths are evidenced.  Honest qualifiers: token retry-until-APPLIED is tested **offline only** (no live retry run); U-12b stays `partial` (live sweep 13 read-only probes, not every capability); TH/EN reviewer sign-off + independent evidence review are U-18/M2 items and still open; see gaps |
-| **M2 — Surface & evidence** | session/MCP/reader/sim contract code + offline tests; U-18 docs + registry/evidence | simulator M0 flow + E5; session daemon + MCP live smoke x2; round-4 timeout/orphan; **post-t24 contention `20261226T170305` (13/13 gates)**; **MCP per-call timeout `20261226T171217` (17/17 checks)**; close-in-finally + CLI daemon/no-daemon tests (G31) | **partial** (no live run against a truly stuck host that never returns; high-contention queue fairness not benchmarked; DSH MCP-client smoke open) |
+| **M2 — Surface & evidence** | session/MCP/reader/sim contract code + offline tests; U-18 docs + registry/evidence | simulator M0 flow + E5; session daemon + MCP live smoke x2; round-4 timeout/orphan; **post-t24 contention `20261226T170305` (13/13 gates)**; **MCP per-call timeout `20261226T171217` (17/17 checks)**; close-in-finally + CLI daemon/no-daemon tests (G31); **t52 truly stuck host `20261226T221612` (24/24) + FIFO fairness/3-writer `20261226T221845` (21/21) + FIFO queue + `Host.abort()` + `read_daemon()` retry** | **partial** (G21 residual foreign simulator live, G24 DSH MCP-client smoke, G25 mutating MCP while U-12b partial, G26 reviewer sign-off, G27 PRM_CPU_MISMATCH/non-empty caller, U-15 LabelData/LDDB, and daemon whitelist/lock-leak/host-death live + post-save host-read failure remain) |
 | **M3 — Frontier** | E2/E2b/E2c passed → INT-wired FB pins, multi-instance, FUN BOOL pin and ST callers verified on 1.130/FX5U; U-19 helper + MAIN-scan fix | staged FB (`FBCALL`) and FUN (`FUNCALL`) verified live; U-16/t16 live scan re-verify 25/25 | **partially unblocked; C4 blocked as designed** — priority P1; PRM-first / `PRM_CPU_MISMATCH` not experimentally verified; no M3 "DONE" |
 
 ## Card-by-card
@@ -90,7 +95,7 @@ acceptance list was exercised.  Remaining gaps are listed at the end.
 |---|---|---|
 | U-14 simulator I/O contract | **Implemented + offline tests + live smoke** | [SIMULATOR.md](SIMULATOR.md); `simui.py` target-bound buttons + layout guard, `sim_start/stop` (no download needed), `plc_run/stop/reset`, `write_devices`/`read_devices` by bit name, `SD203/SM403/SD0` state reads; `Project.stimulate()` + `Project.plc_state()` landed (t23) and were exercised live in the scan re-verify run `20261226T171420` (`stimulate` committed with readback `M10=1, D100=1234`, `D0` stayed 7; `plc_state` run `{sd203:0, sm403:1, sd0:0, mode:"run"}` then stop `{sd203:2, sm403:0, mode:"stop"}`). Live [SIM-M0-LIVE](experiments/SIM-M0-LIVE.md) + [E5](experiments/E5.md). Registry sim/device caps stay `partial` (write-family rule asks for L4 project cold reopen, not applicable to simulator-boundary receipts). Gaps: foreign pre-existing simulator not exercised live; host `0x1026` (`already_simulating`) not exercised. Window rect re-measured in t45 (`20261226T175332`/`T175434`): 0 rect changes over 26 snapshots, creation sampler 68 samples 0 changes — G22 closed (the earlier few-px shift was not reproduced). |
 | U-15 offline `.gx3` reader | **Implemented + offline tests on the sample** | `gx3file.py`; synthetic archive tests + real sample (83 members, 2,919 device comments, 18 labels, 23 ladder blocks) read-only; **E4b verified the `*_DC.db` schema on 1.130 FX5U** (update/insert/delete readback, `DelFlag` not honored); `LabelData`/`LDDB` column layouts remain unverified; registry `gx3.reader` → `partial`. |
-| U-16 session daemon + queue + locks | **Partial — live timeout/orphan + post-fix contention evidence** | `session.py`: single host, global call lock, per-project single-writer lock, per-call `inflight` map (`call_id` keyed, `queued`/`running`), stale-lock/orphan report on restart, daemon registry (`_write_registry`), per-op timeout (120 s default, 300 s build/import style, `timeout` 0.01–3600 s override), threaded accept. Live: [SESSION-MCP-LIVE](experiments/SESSION-MCP-LIVE.md) `20261226T155359` (5 calls one host, cross-target refusals); **round-4 timeout/orphan** `20261226T160519` / `20261226T160609` ([SESSION-TIMEOUT-LIVE](experiments/SESSION-TIMEOUT-LIVE.md)) — **pre-t24**; **t28 post-fix contention** `20261226T170305` (13/13 gates, warnings=[]): daemon 27708 / host 28336 / session `s-0403282ef2dd`, 5 mixed reads ok, 2 concurrent writers serialised (`write_b` `20261226T100315Z-23be39`, then `write_a` `20261226T100328Z-3b9983`; both committed, cold reopen equal), second write `open` refused `PROJECT_LOCKED` holder `s-0403282ef2dd`, re-attach `--extra` ok, read-only open ok, timeout `HOST_TIMEOUT` 124 / `outcome_unknown` / `call_id c-bf4fc5248b` with state `unknown` then late completion `recovered_after_timeout` + `unknown_at_recovery=true`, late receipt `20261226T100339Z-d98af0` committed cold reopen equal, final state `open` after a successful `info`, lock held while open / released after close, clean stop, source sha `dcfc818f` unchanged. Offline: `test_registry_records_orphan_sessions`, `FastSessionDaemonTest`, `tests/test_daemon_contention_tool.py` (29+ tests), t38/t42 fix tests. **Remaining:** never driven against a truly stuck host that never returns; high-contention queue fairness/writer hammering not benchmarked (2 writers + 6 readers in separate runs); 6 concurrent clients were readers only; close-in-finally and CLI with/without a daemon are covered by offline tests (G31, t44), not a live scenario. `SESSION_ERROR` over the daemon wire now carries the documented exit **1** (daemon response includes `exit_code`; the client stops defaulting to 2 — t48, tests in `test_acceptance_gaps_final.py`). |
+| U-16 session daemon + queue + locks | **Partial — live timeout/orphan + post-fix contention evidence** | `session.py`: single host, global call lock, per-project single-writer lock, per-call `inflight` map (`call_id` keyed, `queued`/`running`), stale-lock/orphan report on restart, daemon registry (`_write_registry`), per-op timeout (120 s default, 300 s build/import style, `timeout` 0.01–3600 s override), threaded accept. Live: [SESSION-MCP-LIVE](experiments/SESSION-MCP-LIVE.md) `20261226T155359` (5 calls one host, cross-target refusals); **round-4 timeout/orphan** `20261226T160519` / `20261226T160609` ([SESSION-TIMEOUT-LIVE](experiments/SESSION-TIMEOUT-LIVE.md)) — **pre-t24**; **t28 post-fix contention** `20261226T170305` (13/13 gates, warnings=[]): daemon 27708 / host 28336 / session `s-0403282ef2dd`, 5 mixed reads ok, 2 concurrent writers serialised (`write_b` `20261226T100315Z-23be39`, then `write_a` `20261226T100328Z-3b9983`; both committed, cold reopen equal), second write `open` refused `PROJECT_LOCKED` holder `s-0403282ef2dd`, re-attach `--extra` ok, read-only open ok, timeout `HOST_TIMEOUT` 124 / `outcome_unknown` / `call_id c-bf4fc5248b` with state `unknown` then late completion `recovered_after_timeout` + `unknown_at_recovery=true`, late receipt `20261226T100339Z-d98af0` committed cold reopen equal, final state `open` after a successful `info`, lock held while open / released after close, clean stop, source sha `dcfc818f` unchanged. Offline: `test_registry_records_orphan_sessions`, `FastSessionDaemonTest`, `tests/test_daemon_contention_tool.py` (29+ tests), t38/t42 fix tests. **t52 (M2)**: a truly stuck host (real hidden host process suspended with `NtSuspendProcess`, NTSTATUS 0) answered `info` with `HOST_TIMEOUT` 124 / `outcome_unknown` / `leave_state` unknown in 0.639 s while `ping` 10/10 (max 30.4 ms) and `list` 2/2 stayed answerable; the session became `unknown`, `host_pid` cleared, late completion `recovered_after_timeout` (`HostError`), old host + `GXW3.exe` child gone, close released the lock, a fresh host reopened and `info` succeeded (`20261226T221612`, 24/24 checks; `data/STUCK-HOST-live-results.json`). FIFO queue + writer hammering (`20261226T221845`, 21/21 checks): one committed `save` (13.101 s) + six queued `info` readers ran in arrival/exec_order 1..7; three queued `save` calls ran in arrival/exec_order 8, 9, 10 (11.756 / 23.194 / 34.928 s), all committed with distinct receipts and cold reopen `ok/equal`; 580 pings all pong (max 139.5 ms) (`data/FAIRNESS-live-results.json`, 4 receipts). New code: FIFO `_call_queue` + per-call `exec_order`/`call_id` on success, queued-timeout no longer retires a healthy host, `Host.abort()` kills our own host process before closing a stuck buffered stream, `read_daemon()` retries transient `daemon.json` reads. Offline: `tests/test_session_fair_queue.py` (6), `tests/test_host_abort.py` (2), `tests/test_daemon_fairness_tool.py` (4); full suite **705 tests OK**. **Remaining:** daemon whitelist/lock-leak/host-death live + post-save host-read failure; close-in-finally and CLI with/without a daemon are covered by offline tests (G31, t44), not a live scenario. `SESSION_ERROR` over the daemon wire now carries the documented exit **1** (daemon response includes `exit_code`; the client stops defaulting to 2 — t48, tests in `test_acceptance_gaps_final.py`). |
 | U-17 MCP server | **Partial — live smoke + forced two-step + live per-call timeout** | `mcp_server.py` stateless JSON-RPC stdio; initialize/tools/list (24 tools); session tools; capability filter hides `kind != operation` and real transfer; refusal → `isError`; parameters are forwarded and change the checks reported (G23: `write_devices` `bits` feeds `readback`, `comments_apply` `remove` feeds count/readback; offline tests). **Forced two-step** for file-mutating tools (`TOKEN_TOOLS`: apply_xml, write_st, write_ladder, add_st_pou, add_ladder_pou, apply_model, comments_apply, save): no `token` → forced preview (`preview_required`, `token`, `run_id`, `run_dir`); apply needs `token` + `run_dir`; `token` + `run_dir` + `dry_run` = verify-only (`verify_only=true`, token unburned); `save` validates/consumes the token. Optional per-call `timeout` (0.01–3600 s) forwarded to the daemon; overflow/invalid → `INVALID_INPUT`. **Live MCP timeout** `20261226T171217` (17/17 checks, exit 0): `save` with `timeout=0.02` → `HOST_TIMEOUT` 124 / `outcome_unknown` / `session_state=unknown` / `call_id c-e2e5f6b335`; `ping` 6.4 ms and `sessions_list` 23.3 ms answered in flight; late completion 11.182 s → `recovered_after_timeout`, row stays `unknown`; `project_info` ok then row `open`; receipt `20261226T101226Z-4b7158` == token run_id, preview run `20261226T101225Z-4faa52`, copy sha == receipt after sha, source unchanged, clean stop ([data/MCP-TIMEOUT-live-results.json](experiments/data/MCP-TIMEOUT-live-results.json)). Simulator/device tools are single-step, policy-gated. **Remaining:** live smoke used a direct JSON-RPC child, not the DSH MCP client; mutating tools are enabled while U-12b is still partial (mitigated by the live doctor 14/14 + live read-only sweep; no "U-12b Done" claim); no COM by inspection. |
 | U-18 docs/skills/migration/provenance (full) | **Done (docs) — with caveats** | [CAPABILITIES.md](CAPABILITIES.md) (generated by `tools/gen_capabilities.py`, `--check`), [UNSUPPORTED.md](UNSUPPORTED.md), [RECIPES.md](RECIPES.md), [RECOVERY.md](RECOVERY.md), [VERIFY.md](VERIFY.md), [provenance.md](provenance.md), [AGENTS.md](AGENTS.md), [SKILL.md](SKILL.md), [CHANGELOG.md](CHANGELOG.md); [MIGRATION.md](MIGRATION.md) has the enumerated call-site inventory (128 `.py` files, 92 gx-related, 69 files, 479 `Project.*` call sites across 21 of 68 public methods); provenance per item; `tools/check_docs.py` requires the doc set and fails on drift. **Not evidenced:** Thai/English reviewer sign-off (a U-18 acceptance item) and an independent (non-self) evidence review. |
 | UI/runtime session test | **Done (live smoke, post-t24 evidence included)** | [SESSION-MCP-LIVE.md](experiments/SESSION-MCP-LIVE.md) (round 3, pre-t24) + [SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md) (round 4, pre-t24) + post-t24 contention `20261226T170305` (`data/DAEMON-CONTENTION-results.json`) + MCP timeout `20261226T171217` (`data/MCP-TIMEOUT-live-results.json`). Remaining open: timeout against a truly stuck host (visible-GUI coexistence closed t51, G1). |
@@ -232,10 +237,24 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
    `20261226T171217` (17/17 checks; `ping` 6.4 ms / `sessions_list` 23.3 ms in
    flight; late 11.182 s; row `unknown` at recovery then `open` after a
    successful call; apply receipt run_id == token run_id; preview run distinct;
-   clean stop).  **Remaining:** not driven against a truly stuck host that never
-   returns; queue fairness/high writer contention not hammered (2 writers
-   serialised; 6 concurrent clients were readers); the 6-client run was round-4
-   (pre-t24); orphan reporting does not re-attach the orphan host.  Review
+   clean stop).  **t52 (M2) adds:** truly stuck host live `20261226T221612`
+   (24/24 checks; real hidden host suspended with `NtSuspendProcess`; `info`
+   timeout 0.5 s → `HOST_TIMEOUT` 124 / `outcome_unknown` / unknown state in
+   0.639 s, `ping` 10/10 max 30.4 ms and `list` 2/2 answerable, late
+   `recovered_after_timeout` `HostError`, old host + `GXW3.exe` child gone,
+   close released the lock, fresh host pid 2932 reopened `info` ok) and FIFO
+   fairness/3-writer live `20261226T221845` (21/21 checks; `save` 13.101 s +
+   6 queued `info` in arrival/exec_order 1..7; three queued `save` calls in
+   arrival/exec_order 8, 9, 10, durations 11.756 / 23.194 / 34.928 s, all
+   committed with distinct receipts and cold reopen `ok/equal`; 580 pings all
+   pong max 139.5 ms).  New: FIFO `_call_queue` so only the arrival-order head
+   takes the global host lock (`exec_order` + `call_id` on success), a call that
+   timed out while still `queued` no longer retires the healthy host, and
+   `Host.abort()` kills the daemon's own host process before closing the
+   buffered stream a stuck worker holds (a cross-thread stream close would
+   block).  **Remaining:** daemon whitelist/lock-leak/host-death live + post-save
+   host-read failure; orphan reporting does not re-attach the orphan host;
+   long-running (dozens of clients) fairness benchmark not run.  Review
    rounds R1–R6 (session/commit/authoring) were fixed in t38–t40 and verified
    in t41; the Low residual R1 race was fixed in t42.  t48: `SESSION_ERROR`
    over the daemon wire returns the documented exit 1 (response carries
@@ -295,6 +314,14 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       `data/E0-VISIBLE-COEXIST-live-results.json`) and G2 E0b/E0d decisions
       (`registry/decisions.json`, `gxw3ctl/policy.py`; `tests/test_e0_decisions.py`
       7).
+    - **Closed (t52, U-16/M2):** truly stuck host live `20261226T221612`
+      (`data/STUCK-HOST-live-results.json`, 24/24) + FIFO queue fairness /
+      3-writer hammering live `20261226T221845`
+      (`data/FAIRNESS-live-results.json`, 21/21; receipts
+      `FAIRNESS-fifo-writer-…`, `FAIRNESS-writer0/1/2-…`).  The first attempts
+      (`T221509`, `T221737`) found the `daemon.json` read race and a driver
+      check bug; both fixed and kept only as attempts
+      ([U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md)).
     - **Still open:** G21 residual (foreign pre-existing simulator live; host
       `0x1026` `already_simulating`); G24 DSH MCP-client smoke (direct
       JSON-RPC child used); G25 mutating MCP tools while U-12b partial
@@ -319,22 +346,26 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
       immediate `plc_state` through the same session (`mode:"stop"`,
       `consistent:true`), session stays `open`, host pid unchanged.  Mutating
       methods still yield `OUTCOME_UNKNOWN` on a raw `GxError`.
-      Live-unverified after the review fixes: daemon whitelist/lock/host-death,
-      socket timeout, post-save host-read failure.  Also open: a truly stuck
-      host and high writer-contention / queue-fairness live benchmark.
+      Live-unverified after the review fixes: daemon whitelist / lock leak /
+      host death during a mutating call, host-transport socket timeout, and
+      post-save host-read failure.  The t52 runs cover the daemon per-call
+      timeout with a truly stuck host, host retirement, and FIFO queue fairness
+      / 3-writer hammering (see known gaps item 5); the other live items above
+      remain open.
 11. **Test count (authoritative source)**: the count printed by the latest green
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
-    → **Ran 693 tests, `OK`** on Windows 11, measured 2026-12-26 after the t51 M0-closure tests (local run:
-    11 skipped because the sample archive exists on this machine; green `offline-ci`
-    [run 51964353413](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51964353413)
-    on `86530b1` completed successfully on both `windows-latest` and `ubuntu-latest`; the 7 new tests are
-    platform-neutral, so the skip counts are unchanged from the 686-test run above — 12 on `windows-latest`
-    and 28 on `ubuntu-latest`).
+    → **Ran 705 tests, `OK`** on Windows 11, measured 2026-12-26 after the t52
+    U-16/M2 tests (local run: 11 skipped because the sample archive exists on
+    this machine; the t52 test files are platform-neutral — `live_daemon_fairness`
+    lazy-imports Win32 — so CI skip counts should match the 693-test run:
+    12 on `windows-latest` and 28 on `ubuntu-latest`; the green CI run for the
+    t52 commit is recorded in the commit/verification notes).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after M0 closure (t51) | **693** (11 skipped locally; green CI 51964353413 both runners) | current — +7 `test_e0_decisions.py` |
+    | after U-16 stuck-host + FIFO fairness (t52) | **705** (11 skipped locally) | current — +12: `test_session_fair_queue.py` (6), `test_host_abort.py` (2), `test_daemon_fairness_tool.py` (4) |
+    | after M0 closure (t51) | **693** (11 skipped locally; green CI 51964353413 both runners) | +7 `test_e0_decisions.py` |
     | after G36 fix | **686** (11 skipped locally; 12 Windows CI / 28 ubuntu) | +6 `test_g36_reset_reconnect.py` |
     | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
     | after remote routing fix (P0d) | 675 (11 skipped locally) | +5 `test_remote_session_route.py` |

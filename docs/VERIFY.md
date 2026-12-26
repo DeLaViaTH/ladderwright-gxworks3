@@ -10,10 +10,11 @@ support for every capability: the authoritative status is
 [CAPABILITIES.md](CAPABILITIES.md) / `registry/capabilities.json`, checked by
 `gxw3ctl caps --check`.
 
-Receipt inventory at write time: **135** files under
+Receipt inventory at write time: **147** files under
 `docs/experiments/receipts/` — daemon 2 (contention pre-fix writers),
 E0 2 (incl. t45 logs save), E1 3, E2 11, E2b 7, E2c 61, E4a 3, E5 15, KILL 2,
-M1 4, MCP 1, P0C 5, recover 1, SESSION 2, SIM 7, SIMRECT 8, U12B 1.  (`E4b` produces
+M1 4, MCP 1, P0C 5, FAIRNESS 4 (new U-16 writers), G36 4, P0D 4, recover 1,
+SESSION 2, SIM 7, SIMRECT 8, U12B 1.  (`E4b` produces
 no receipt — it edits the archive offline; `doctor` is an envelope in
 `data/DOCTOR-live.json`, not a receipt.)  The 11 new copies are t45 evidence:
 `E0-logs-save-20261226T175038.json`, `SIMRECT-*-20261226T175434.json` (8),
@@ -61,6 +62,8 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
 
 | **G36 probe — post-RESET link drop (raw probe)** | 21:33:49 (`20261226T213349`) | 1.130.0.1 / FX5U / Simulator3 | sample copy `3b6698f5…b262`; script `tools/live_g36_probe.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY`; direct `Project` on the wrapper host (no daemon) | after committed RESET click on the same host/project: immediate and +0.5 s `is_online` `online:false`, `plc_type:""`, `ReadDeviceRandom` rc `0x01808201` `hr=1`; +1.0 s cumulative `online:true`, `plc_type:"FX5U"`; stays true at +2.0/+4.0 s; `online_open` op 1 returned rc 0 while the link was already back; `online_close` was refused `REAL_PLC_DISABLED` (compiled out), then `online_open` op 0 and op 1 returned rc 757006359 / 757006364 `hr=1` (recorded; no state change needed); `logon` refused `REAL_PLC_DISABLED`; cleanup sim_stop/close, copy+sample sha unchanged; fresh-host reopen probe inconclusive (wrapper host torn down on `gx.close()`) — evidence for the ~0.5–1.5 s window only; the raw probe's direct `SM403` address is itself invalid (`0x10000032`; Python uses `K4SM400` bit 3) | [data/G36-probe-results.json](experiments/data/G36-probe-results.json) ← `tests/work/live_g36_probe/20261226T213349/results.json`; no receipts |
 | **G36 fix — RESET then immediate read through the same session** | 21:38:35 (`20261226T213835`) | 1.130.0.1 / FX5U / Simulator3 (daemon-owned hidden host) | sample copy `3b6698f5…b262`; script `tools/live_g36_verify.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY` | daemon pid 2168, session `s-9eac57e5901f`, host pid 25640; `remote run` → exit 0 committed, `via=session`, `sim_started=true`, RUN hwnd 13439108; `plc_state` `{sd203:0, sm403:1, sd0:0, mode:"run", consistent:true}`. `remote reset` (1st) → exit 0 committed, RESET hwnd 17305086 bound to window 17564608/pid 20636, receipt steps `preflight`,`gui_reset`, `warnings: []`; **immediate `plc_state` through the same session** → `{sd203:2, sm403:0, sd0:0, mode:"stop", consistent:true}`, `plc_mode` `{"mode":0}`, `is_online` `{online:true, simulation:true, plc_type:"FX5U"}` — G36 read now succeeds. Second reset + immediate `plc_state` → same, `warnings: []`. Session state after both: **`open`**; daemon host pid still 25640 (not retired). Cleanup: `sim_stop` committed receipt, `close` closed session, daemon stopped, `daemon_after: null`, `locks_after: []`, no `Gxw3Host`/`GXW3` process left; copy + sample sha unchanged. Offline `tests/test_g36_reset_reconnect.py` (6; suite 686 OK) covers the read retry window and the read-vs-mutating session classification (the live reset waited for the link). **Not a capability change** | [data/G36-reset-reconnect-live-results.json](experiments/data/G36-reset-reconnect-live-results.json); receipts `receipts/G36-remote-run.json`, `receipts/G36-remote-reset1.json`, `receipts/G36-remote-reset2.json`, `receipts/G36-sim-stop.json`; doc [experiments/G36.md](experiments/G36.md) |
+| **U-16 truly stuck host (M2)** | 22:16:12 (`20261226T221612`) | 1.130.0.1 / FX5U (hidden host, daemon-owned) | sample copy `3b6698f5…b262`; script `tools/live_session_stuck_host.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY`; host suspended via `NtSuspendProcess` (NTSTATUS 0) | **ok=true, 24/24 checks**. Host pid 18344, GX child `GXW3.exe` 27744; `info` with 0.5 s per-call timeout → `HOST_TIMEOUT` exit 124 / `outcome_unknown` / `leave_state {modified:unknown, compiled:unknown}` / `call_id c-33bcab4666`, elapsed 0.639 s; while stuck `ping` 10/10 pong (max 30.4 ms) + `list` 2/2 (max 1.9 ms), inflight showed running then `timed_out: true`; session `unknown`, `host_pid null`, `recovered_after_timeout {method:info, error:HostError}`; old host + GX child gone, close released lock, fresh host pid 2932 reopened and `info` ok; `daemon_after null`, `locks_after []`, copy + sample sha unchanged. | [data/STUCK-HOST-live-results.json](experiments/data/STUCK-HOST-live-results.json) ← `tests/work/live_stuck_host/20261226T221612/results.json`; doc [experiments/U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md); failed first attempt `20261226T221509` (only `ping_while_stuck_answered` false: daemon.json read race, fixed by `read_daemon()` retry) kept as an attempt, not evidence |
+| **U-16 FIFO queue fairness + writer hammering (M2)** | 22:18:45 (`20261226T221845`) | 1.130.0.1 / FX5U (hidden host, daemon-owned) | sample copy `3b6698f5…b262`; script `tools/live_daemon_fairness.py` via `gx3ctl.ps1` + `GX3CTL_ENTRY` | **ok=true, 21/21 checks**. Host pid 30524, GX child 13692. FIFO phase: one `save` writer committed (13.101 s, receipt run `20261226T151852Z-33378c`) + six `info` readers queued behind it (`queued_max 6`, phases `queued ×6 + running`), arrival = exec_order **1..7** (`fifo.ok`), all ok, row `open` after. Writer hammering: three `save` calls started one after another, arrival = exec_order **8, 9, 10**, durations **11.756 / 23.194 / 34.928 s**, all `committed` with distinct run_ids `20261226T151906Z-ebd7cc`, `20261226T151917Z-7ed69d`, `20261226T151929Z-128204`, cold reopen `ok/equal`; 580 pings all pong (max 139.5 ms), queue visible (1 running + 2 queued) then empty; host/GX gone, `daemon_after null`, `locks_after []`, source sha unchanged (copy sha `026fbbc7…821f3e`). | [data/FAIRNESS-live-results.json](experiments/data/FAIRNESS-live-results.json) ← `tests/work/live_daemon_fairness/20261226T221845/results.json`; receipts `receipts/FAIRNESS-fifo-writer-20261226T221845.json`, `FAIRNESS-writer0/1/2-20261226T221845.json`; doc [experiments/U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md); failed first attempt `20261226T221737` (only driver check `writers_cold_reopen_ok` false: read `equal` instead of `diff:"equal"`; receipts were valid) kept as an attempt, not evidence |
 
 ### 1.1 Baseline / incident runs (not evidence for a capability)
 
@@ -81,6 +84,16 @@ Post-fix runs (t16/t28/t34) keep their receipts inside their
 - **Kill-host first attempt** `20261226T175617` — both cases failed
   `host_exited_after_kill: null` (probe race); kept as an attempt, not
   evidence; the passing run is `20261226T175809` (t45/G3).
+- **Stuck-host first attempt** `20261226T221509` — 23/24 checks; only
+  `ping_while_stuck_answered` false because a ping hit the `daemon.json` read
+  race (`HOST_UNAVAILABLE: no session daemon is running`) while the live daemon
+  was rewriting the registry; `read_daemon()` now retries transient reads and
+  the passing run is `20261226T221612`.
+- **Fairness first attempt** `20261226T221737` — 20/21 checks; only
+  `writers_cold_reopen_ok` false because the driver read `cold_reopen.equal`
+  while real receipts carry `cold_reopen.diff: "equal"` (driver-check bug; the
+  three receipts were committed and diff-equal); fixed and the passing run is
+  `20261226T221845`.
 - **`doctor --offline` pre-fix** (audit time ~16:34–16:45) spawned a hidden
   host (defect D2, fixed in t21); the audit disclosure is in
   [ACCEPTANCE-AUDIT-ROUND5.md](experiments/ACCEPTANCE-AUDIT-ROUND5.md) §0.

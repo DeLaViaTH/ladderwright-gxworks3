@@ -480,3 +480,35 @@ Each item records the symptom, the evidence, and what the tool now does.
   20/20 checks; [E0](../experiments/E0.md)); `tests/test_e0_decisions.py` (7)
   covers the decision record, policy text, ui=0/ui=2 forwarding and no-attach
   on open.
+
+## 28. Stuck host, FIFO call queue and daemon.json read race (U-16/M2, t52)
+- **Never close a buffered stream from another thread while a reader is
+  blocked in it.**  On Windows (Python 3.13) the session worker can be blocked
+  in `_stream.readline()` holding the buffered reader's lock; the old
+  `_retire_host` path called `mark_dead()` → `_close_transport()` →
+  `stream.close()` first, which blocks on that buffer lock (a socket-pair test
+  hung; `shutdown()`/`close()` on the reading socket did not wake the blocked
+  reader either).  `Host.abort()` now sets dead/closed, terminates **this
+  object's own host process first** (its socket handles close, waking the
+  reader), waits, reaps recorded GX children by PID, then closes the transport.
+  The daemon prefers `abort()`; never kill by image name.
+- **A queued timeout must not retire a healthy host.**  The caller's wait can
+  expire while its call is still `phase == "queued"` behind a running call.
+  Retiring the host then would kill the healthy in-flight operation.  Only a
+  RUNNING (or boundary "running") timed-out call retires; a queued timeout is
+  skipped/recorded in `skipped_calls` and the running call still completes.
+- **FIFO queue, not an RLock race.**  One worker thread per call racing for
+  `self.lock` is not FIFO.  `_call_queue` + `_call_queue_cond` (bound to
+  `_state_lock`) lets only the arrival-order head take the lock; a successful
+  call response carries top-level `call_id` and monotonic `exec_order`
+  (assigned when the worker becomes running) for callers that need the order.
+- **`daemon.json` read race.**  The daemon atomically rewrites
+  `daemon.json`; a reader can transiently see a sharing violation/invalid read.
+  `read_daemon()` retries (12 × 10 ms) and a single failed read must not become
+  a spurious `HOST_UNAVAILABLE: no session daemon is running`.  The first
+  stuck-host attempt (`20261226T221509`) failed only on this check; fixed.
+- **Evidence:** live stuck host `20261226T221612` (real hidden host suspended
+  with `NtSuspendProcess`, 24/24 checks; [U16-STUCK-FAIRNESS](../experiments/U16-STUCK-FAIRNESS.md));
+  FIFO fairness + 3-writer `20261226T221845` (21/21 checks); tests
+  `test_session_fair_queue.py` (6), `test_host_abort.py` (2),
+  `test_daemon_fairness_tool.py` (4).

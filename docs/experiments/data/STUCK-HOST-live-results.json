@@ -1,0 +1,465 @@
+{
+  "ts": "2026-12-26T22:16:12+07:00",
+  "script": "live_session_stuck_host.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, ui=2)",
+  "call": {
+    "method": "info",
+    "timeout_s": 0.5
+  },
+  "steps": {
+    "gx_before": [
+      {
+        "pid": 30168,
+        "name": "Gxw3Host.exe"
+      }
+    ],
+    "start": {
+      "started": true,
+      "pid": 5084,
+      "port": 4126
+    },
+    "ping": {
+      "pong": true,
+      "pid": 5084,
+      "host_pid": null
+    },
+    "open": {
+      "session_id": "s-6905b3783f8a",
+      "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_stuck_host\\20261226T221612\\project.gx3",
+      "mode": "copy",
+      "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "target": "project",
+      "state": "open",
+      "host_pid": 18344,
+      "owner": {
+        "host_pid": 18344,
+        "daemon_pid": 5084,
+        "created_by": "gx3d"
+      }
+    },
+    "pids": {
+      "host_pid": 18344,
+      "gx_children": [
+        27744
+      ],
+      "gx_names": {
+        "27744": "GXW3.exe"
+      }
+    },
+    "baseline_info": {
+      "ok": true,
+      "plc_type": {
+        "name": "FX5U",
+        "series": 11,
+        "type": 528
+      }
+    },
+    "suspend": {
+      "pid": 18344,
+      "ntstatus": 0,
+      "host_running_after_suspend": true
+    },
+    "stuck_call": {
+      "finished": true,
+      "elapsed_s": 0.639,
+      "error": {
+        "code": "HOST_TIMEOUT",
+        "exit_code": 124,
+        "stage": "session",
+        "message": "HOST_TIMEOUT: host call info did not finish within 0.5s; the session state is unknown — inspect GX Works3; recover before retrying",
+        "details": {
+          "outcome": "outcome_unknown",
+          "leave_state": {
+            "modified": "unknown",
+            "compiled": "unknown"
+          },
+          "method": "info",
+          "session_id": "s-6905b3783f8a",
+          "call_id": "c-33bcab4666",
+          "timeout_s": 0.5,
+          "session_state": "unknown",
+          "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+        }
+      },
+      "exception": null,
+      "data": null
+    },
+    "ping_while_stuck": {
+      "count": 10,
+      "all_pong": true,
+      "max_ms": 30.4,
+      "saw_inflight": true,
+      "saw_timed_out": true,
+      "samples": [
+        {
+          "ms": 2.7,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": []
+        },
+        {
+          "ms": 5.7,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 15.1,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 2.3,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 18.7,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 12.6,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 11.4,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 23.4,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": 18344,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "in_flight",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 30.4,
+          "pong": true,
+          "pid": 5084,
+          "host_pid": null,
+          "inflight": [
+            {
+              "session_id": "s-6905b3783f8a",
+              "state": "unknown",
+              "calls": [
+                {
+                  "method": "info",
+                  "phase": "running",
+                  "timed_out": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "list_while_stuck": {
+      "count": 2,
+      "all_answered": true,
+      "max_ms": 1.9,
+      "states": [
+        "in_flight"
+      ],
+      "samples": [
+        {
+          "ms": 1.9,
+          "state": "in_flight",
+          "host_pid": 18344,
+          "inflight": [
+            [
+              "c-33bcab4666",
+              "running",
+              false
+            ]
+          ]
+        },
+        {
+          "ms": 1.2,
+          "state": "in_flight",
+          "host_pid": 18344,
+          "inflight": [
+            [
+              "c-33bcab4666",
+              "running",
+              false
+            ]
+          ]
+        },
+        {
+          "ms": 1.9,
+          "state": "in_flight",
+          "host_pid": 18344,
+          "inflight": [
+            [
+              "c-33bcab4666",
+              "running",
+              false
+            ]
+          ]
+        },
+        {
+          "ms": 1.2,
+          "state": "in_flight",
+          "host_pid": 18344,
+          "inflight": [
+            [
+              "c-33bcab4666",
+              "running",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "timeout_envelope": {
+      "code": "HOST_TIMEOUT",
+      "exit_code": 124,
+      "stage": "session",
+      "message": "HOST_TIMEOUT: host call info did not finish within 0.5s; the session state is unknown — inspect GX Works3; recover before retrying",
+      "details": {
+        "outcome": "outcome_unknown",
+        "leave_state": {
+          "modified": "unknown",
+          "compiled": "unknown"
+        },
+        "method": "info",
+        "session_id": "s-6905b3783f8a",
+        "call_id": "c-33bcab4666",
+        "timeout_s": 0.5,
+        "session_state": "unknown",
+        "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+      }
+    },
+    "session_after_timeout": {
+      "session_id": "s-6905b3783f8a",
+      "state": "unknown",
+      "host_pid": null,
+      "inflight": null,
+      "recovered_after_timeout": {
+        "method": "info",
+        "at": "2026-12-26T22:16:20+07:00",
+        "error": "HostError",
+        "call_id": "c-33bcab4666"
+      },
+      "skipped_calls": null,
+      "lock_acquired": true
+    },
+    "ping_after": {
+      "pong": true,
+      "host_pid": null,
+      "sessions": 1
+    },
+    "host_after": {
+      "pid": 18344,
+      "running": false
+    },
+    "close": {
+      "closed": [
+        "s-6905b3783f8a"
+      ]
+    },
+    "reopen": {
+      "session_id": "s-17bdab47b5cb",
+      "host_pid": 2932,
+      "fresh_host": true,
+      "info_ok": true
+    },
+    "close_all": {
+      "closed": [
+        "s-17bdab47b5cb"
+      ]
+    },
+    "stop": {
+      "stopped": true,
+      "pid": 5084
+    }
+  },
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "copy_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_stuck_host\\20261226T221612\\project.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "before_pids": [
+    30168
+  ],
+  "daemon_before": null,
+  "host_gone": {
+    "gone": true,
+    "alive": [],
+    "waited_s": 0.0
+  },
+  "gx_gone": {
+    "gone": true,
+    "alive": [],
+    "waited_s": 0.0
+  },
+  "copy_sha_after_timeout": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "new_host_pid": 2932,
+  "daemon_after": null,
+  "locks_after": [],
+  "host_pid_running_after": false,
+  "gx_pids_running_after": [],
+  "gx_after": [
+    {
+      "pid": 30168,
+      "name": "Gxw3Host.exe"
+    }
+  ],
+  "gx_leftover_pids": [],
+  "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "checks": {
+    "daemon_started": true,
+    "open_ok": true,
+    "baseline_info_ok": true,
+    "suspend_ok": true,
+    "call_finished": true,
+    "host_timeout_124": true,
+    "timeout_outcome_unknown": true,
+    "call_id_recorded": true,
+    "ping_while_stuck_answered": true,
+    "ping_saw_timed_out": true,
+    "list_while_stuck_answered": true,
+    "session_state_unknown": true,
+    "row_host_pid_cleared": true,
+    "late_completion_recorded": true,
+    "daemon_ping_no_host": true,
+    "old_host_gone": true,
+    "gx_children_gone": true,
+    "close_released_lock": true,
+    "fresh_host_reopen": true,
+    "copy_unchanged": true,
+    "source_unchanged": true,
+    "daemon_stopped": true,
+    "no_locks_left": true,
+    "no_new_gx_process_left": true
+  },
+  "verdict": {
+    "ok": true,
+    "passed": [
+      "baseline_info_ok",
+      "call_finished",
+      "call_id_recorded",
+      "close_released_lock",
+      "copy_unchanged",
+      "daemon_ping_no_host",
+      "daemon_started",
+      "daemon_stopped",
+      "fresh_host_reopen",
+      "gx_children_gone",
+      "host_timeout_124",
+      "late_completion_recorded",
+      "list_while_stuck_answered",
+      "no_locks_left",
+      "no_new_gx_process_left",
+      "old_host_gone",
+      "open_ok",
+      "ping_saw_timed_out",
+      "ping_while_stuck_answered",
+      "row_host_pid_cleared",
+      "session_state_unknown",
+      "source_unchanged",
+      "suspend_ok",
+      "timeout_outcome_unknown"
+    ],
+    "failed": []
+  }
+}

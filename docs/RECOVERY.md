@@ -72,6 +72,20 @@ takes the global lock, sets the row `closed` and refuses queued calls with
 without touching the project; a running call keeps its wait/timeout semantics,
 and calls on a closed row are `NOT_FOUND`.
 
+**t52 (U-16/M2) additions.**  Calls queue in FIFO arrival order (`_call_queue`;
+the success envelope carries `call_id` and monotonic `exec_order`).  A call
+that times out while still `queued` **does not** retire the host: the healthy
+running call continues, the timed-out call is skipped later, and the session
+reopens when that running call succeeds.  A call that times out while actually
+RUNNING retires the daemon's host (`Host.abort()` terminates the daemon's own
+host process first so a worker blocked in `readline()` wakes, then reaps the
+recorded GX children by PID); live rows show `outcome_unknown` / `HOST_TIMEOUT`
+124 / session `unknown`, `host_pid` cleared, and the late completion is
+recorded as `recovered_after_timeout` (with the error, e.g. `HostError`) while
+the state stays `unknown`.  Recover with `close` (releases the per-project
+lock), then `open` again — the next open creates a fresh host (live
+`20261226T221612`; [U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md)).
+
 **What to do after `outcome_unknown` / `HOST_TIMEOUT`:**
 
 1. **Do not retry the mutation.**  Read the error object and its `receipt`

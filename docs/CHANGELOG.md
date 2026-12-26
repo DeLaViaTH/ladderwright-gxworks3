@@ -9,6 +9,32 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **U-16/M2: truly stuck host timeout + FIFO queue fairness + 3-writer hammering, t52, 2026-12-26:**
+  `gxw3ctl/session.py` now has a FIFO `_call_queue` (`_call_queue_cond`) so only the
+  arrival-order head call takes the global host lock; success responses carry top-level
+  `call_id` and monotonic `exec_order`; a call that timed out while still `queued` no
+  longer retires the healthy host (the running call continues and reopens the session).
+  `gxw3ctl/host.py` adds `Host.abort()`: a cross-thread retire now terminates the daemon's
+  own host process first (so its socket closes and a worker blocked in `readline()` wakes)
+  and only then closes the buffered stream (closing it first could block on the reader's
+  buffer lock).  `read_daemon()` retries transient `daemon.json` reads (atomic replace on
+  Windows).  New live scripts `tools/live_session_stuck_host.py` (real hidden host
+  suspended via `NtSuspendProcess`; `info` 0.5 s timeout → `HOST_TIMEOUT` 124 /
+  `outcome_unknown` / `leave_state` unknown in 0.639 s, `ping` 10/10 max 30.4 ms and
+  `list` 2/2 answerable, session `unknown`, `host_pid` cleared, late
+  `recovered_after_timeout` `HostError`, old host + `GXW3.exe` child gone, close released
+  lock, fresh host reopened `info`; `20261226T221612`, 24/24 checks) and
+  `tools/live_daemon_fairness.py` (one committed `save` 13.101 s + six queued `info`
+  readers executed in arrival/exec_order 1..7; three queued `save` calls in arrival/exec_order
+  8, 9, 10 with durations 11.756 / 23.194 / 34.928 s, all committed, distinct receipts,
+  cold reopen `ok/equal`, 580 pings all pong max 139.5 ms; `20261226T221845`, 21/21 checks).
+  New offline tests `tests/test_session_fair_queue.py` (6), `tests/test_host_abort.py` (2),
+  `tests/test_daemon_fairness_tool.py` (4); suite 693 → **705 tests OK** (11 skipped
+  locally).  First attempts `20261226T221509` (daemon.json read race → `read_daemon`
+  retry) and `20261226T221737` (driver check read `cold_reopen.equal` instead of
+  `diff:"equal"`) are kept as attempts, not evidence.  Caps unchanged; no capability
+  promoted.  Docs: STATUS / VERIFY / PITFALLS / RECOVERY / AGENTS / experiments/
+  U16-STUCK-FAIRNESS.md.
 - **M0 closure — E0d visible-GUI coexistence (G1) + E0b/E0d decision record (G2), t51, 2026-12-26:**
   new live script `tools/live_e0_visible_coexist.py` (`20261226T214941`).  A visible GX Works3 GUI
   project A (`ui=0`, read-only) and a copy-first hidden-host copy B (`ui=2`, different file) ran as

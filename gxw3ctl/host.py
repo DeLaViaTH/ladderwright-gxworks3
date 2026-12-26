@@ -304,6 +304,36 @@ class Host:
         """Public form used by the session daemon to invalidate a cached host."""
         self._mark_dead(reason or "host marked dead")
 
+    def abort(self, reason=None):
+        """Cross-thread retirement: kill our host process first, then close.
+
+        A session worker may be blocked inside ``self._stream.readline()`` while
+        the host never answers; closing that buffered stream from the request
+        thread would block on the reader's buffer lock.  Terminating the host
+        process we spawned closes the peer socket ends and wakes the blocked
+        reader; only then is the stream closed.  Only this object's own process
+        and recorded GX children are terminated (never by image name).
+        """
+        if not self._dead:
+            self._dead = True
+            self._dead_reason = str(reason) if reason else "host aborted"
+        self._closed = True
+        if self._proc is not None:
+            try:
+                if self._proc.poll() is None:
+                    self._proc.kill()
+                self._proc.wait(timeout=5)
+            except (OSError, subprocess.TimeoutExpired):
+                self._stop_process()
+        self.cleanup_children()
+        self._close_transport()
+        if self._log is not None:
+            try:
+                self._log.close()
+            except OSError:
+                pass
+            self._log = None
+
     def _close_transport(self):
         for name in ("_stream", "_sock"):
             obj = getattr(self, name, None)

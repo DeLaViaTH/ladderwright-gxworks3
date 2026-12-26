@@ -98,7 +98,11 @@ As of 2026-12-26.  Short, enforceable rules; the details are in
   `session open --project P --extra SESSION_ID` (read-only open attaches).
   Calls that never ran appear in `skipped_calls`; `recovered_after_timeout` is
   only a timed-out running call's late completion and leaves the row `unknown`
-  until a successful call (PITFALLS §21).
+  until a successful call (PITFALLS §21).  Calls are served FIFO in arrival
+  order (`exec_order` on success); a timeout while still `queued` does NOT
+  retire the host, while a timeout of a RUNNING call retires it (own host/GX
+  PIDs only, via `Host.abort()`); close then open creates a fresh host
+  (PITFALLS §28, live `20261226T221612`/`20261226T221845`).
 
 ## 4. Authoring rules that cost live rounds
 

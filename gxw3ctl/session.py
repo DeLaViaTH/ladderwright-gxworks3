@@ -18,6 +18,7 @@ stale locks which the next start cleans up.
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import socket
@@ -123,15 +124,29 @@ def _pid_alive(pid):
 
 def read_daemon():
     path = daemon_path()
-    if not os.path.isfile(path):
-        return None
-    try:
-        with open(path, encoding="utf-8") as handle:
-            info = json.load(handle)
-    except (OSError, ValueError):
-        return None
-    if not _pid_alive(info.get("pid")):
-        return None
+    # The daemon rewrites daemon.json on every state change (atomic replace).
+    # On Windows a reader can transiently see a sharing violation or an empty
+    # read while the replace is in flight; a single read must not turn that
+    # into a spurious HOST_UNAVAILABLE ("no session daemon is running").
+    info = None
+    for attempt in range(12):
+        if not os.path.isfile(path):
+            if attempt == 11:
+                return None
+            time.sleep(0.01)
+            continue
+        try:
+            with open(path, encoding="utf-8") as handle:
+                candidate = json.load(handle)
+        except (OSError, ValueError):
+            if attempt == 11:
+                return None
+            time.sleep(0.01)
+            continue
+        if isinstance(candidate, dict) and _pid_alive(candidate.get("pid")):
+            info = candidate
+            break
+        time.sleep(0.01)
     return info
 
 
@@ -204,6 +219,16 @@ class SessionDaemon:
         # Guards the per-session state machine and the per-call ``inflight``
         # map.  Held only for brief bookkeeping (never while a host op runs).
         self._state_lock = threading.RLock()
+        # FIFO ticket order of queued/running calls (call_id at the head is the
+        # only worker allowed to take ``self.lock``).  A plain RLock acquisition
+        # is not FIFO: under heavy contention a long queue could starve a writer.
+        # The queue is protected by ``_call_queue_cond`` (bound to
+        # ``_state_lock``); the head is removed when its worker finishes.
+        self._call_queue = collections.deque()
+        self._call_queue_cond = threading.Condition(self._state_lock)
+        # Monotonic execution order of calls that actually reached the host
+        # (assigned under _state_lock when a worker becomes the running call).
+        self._exec_seq = 0
         self.last_activity = time.time()
         self.gx = None
         # The Host/GxWorks3 this daemon created (GxWorks3(host=host) does not
@@ -258,23 +283,37 @@ class SessionDaemon:
                     continue
                 row["state"] = "unknown"
                 row["host_pid"] = None
-        try:
-            mark = getattr(host, "mark_dead", None)
-            if callable(mark):
-                mark(self.host_dead_reason)
-        except Exception:  # noqa: BLE001 - best effort
-            pass
+        aborted = False
+        abort = getattr(host, "abort", None)
+        if callable(abort):
+            try:
+                # Real Host: kill this daemon's process FIRST so its socket
+                # closes and a worker blocked in readline() wakes; closing the
+                # buffered stream from this thread first would deadlock on the
+                # reader's buffer lock when the host truly never returns.
+                abort(self.host_dead_reason)
+                aborted = True
+            except Exception:  # noqa: BLE001 - fall through to the best-effort path
+                pass
+        if not aborted:
+            try:
+                mark = getattr(host, "mark_dead", None)
+                if callable(mark):
+                    mark(self.host_dead_reason)
+            except Exception:  # noqa: BLE001 - best effort
+                pass
         try:
             if old_gx is not None:
                 old_gx.close()
         except Exception:  # noqa: BLE001 - always close the old host
             pass
-        try:
-            close = getattr(host, "close", None)
-            if callable(close):
-                close()
-        except Exception:  # noqa: BLE001 - best effort
-            pass
+        if not aborted:
+            try:
+                close = getattr(host, "close", None)
+                if callable(close):
+                    close()
+            except Exception:  # noqa: BLE001 - best effort
+                pass
         self._write_registry()
         return True
 
@@ -738,52 +777,68 @@ class SessionDaemon:
 
     def _run_call(self, row, project, method, kwargs, entry, box, done):
         call_id = entry["call_id"]
-        with self.lock:
-            with self._state_lock:
-                current = self._inflight_entry(row, call_id)
-                skip_reason = None
-                if current is None:
-                    skip_reason = "gone"
-                elif row.get("closed"):
-                    skip_reason = "closed"
-                elif current.get("timed_out"):
-                    skip_reason = "timeout"
+        try:
+            # FIFO ticket order: the call_id at the head of ``_call_queue`` is
+            # the only worker allowed to take the global host lock.  The
+            # queue includes the running call until its worker finishes, so a
+            # later call can never overtake it by winning an unfair RLock race.
+            with self._call_queue_cond:
+                while self._call_queue and self._call_queue[0] != call_id:
+                    self._call_queue_cond.wait(0.25)
+            with self.lock:
+                with self._state_lock:
+                    current = self._inflight_entry(row, call_id)
+                    skip_reason = None
+                    if current is None:
+                        skip_reason = "gone"
+                    elif row.get("closed"):
+                        skip_reason = "closed"
+                    elif current.get("timed_out"):
+                        skip_reason = "timeout"
+                    if skip_reason is not None:
+                        if current is not None:
+                            self._pop_inflight(row, call_id)
+                        self._record_skip(row, current if current is not None else entry,
+                                          skip_reason)
+                        if skip_reason in ("closed", "gone"):
+                            box["error"] = Gx3Error(
+                                "SESSION_ERROR",
+                                "session %s is closed or the call %s is no longer "
+                                "tracked; the call was not executed"
+                                % (row.get("session_id"), method),
+                                stage="session", exit_code=EXIT_FAILURE,
+                                details={"session_id": row.get("session_id"),
+                                         "method": method, "call_id": call_id,
+                                         "reason": "session_closed"
+                                         if skip_reason == "closed" else "not_tracked",
+                                         "executed": False})
+                    else:
+                        current["phase"] = "running"
+                        current["running_at"] = state.now_iso()
+                        self._exec_seq += 1
+                        current["exec_order"] = self._exec_seq
+                    self._write_registry()
                 if skip_reason is not None:
-                    if current is not None:
-                        self._pop_inflight(row, call_id)
-                    self._record_skip(row, current if current is not None else entry,
-                                      skip_reason)
-                    if skip_reason in ("closed", "gone"):
-                        box["error"] = Gx3Error(
-                            "SESSION_ERROR",
-                            "session %s is closed or the call %s is no longer "
-                            "tracked; the call was not executed"
-                            % (row.get("session_id"), method),
-                            stage="session", exit_code=EXIT_FAILURE,
-                            details={"session_id": row.get("session_id"),
-                                     "method": method, "call_id": call_id,
-                                     "reason": "session_closed"
-                                     if skip_reason == "closed" else "not_tracked",
-                                     "executed": False})
-                else:
-                    current["phase"] = "running"
-                    current["running_at"] = state.now_iso()
-                self._write_registry()
-            if skip_reason is not None:
-                done.set()
-                return
-            try:
-                box["result"] = getattr(project, method)(**kwargs)
-            except BaseException as exc:  # noqa: BLE001 - re-raised in caller
-                box["error"] = exc
-            with self._state_lock:
-                current = self._pop_inflight(row, call_id)
-                if current is not None and current.get("timed_out"):
-                    # late completion: record it, but the state stays "unknown"
-                    # (or whatever a later successful call has set).
-                    self._record_recovery(row, current, error=box.get("error"))
-                self._write_registry()
-        done.set()
+                    return
+                try:
+                    box["result"] = getattr(project, method)(**kwargs)
+                except BaseException as exc:  # noqa: BLE001 - re-raised in caller
+                    box["error"] = exc
+                with self._state_lock:
+                    current = self._pop_inflight(row, call_id)
+                    if current is not None and current.get("timed_out"):
+                        # late completion: record it, but the state stays "unknown"
+                        # (or whatever a later successful call has set).
+                        self._record_recovery(row, current, error=box.get("error"))
+                    self._write_registry()
+        finally:
+            with self._call_queue_cond:
+                try:
+                    self._call_queue.remove(call_id)
+                except ValueError:
+                    pass
+                self._call_queue_cond.notify_all()
+            done.set()
 
     def _handle_call(self, req):
         session_id = req.get("session_id")
@@ -827,22 +882,42 @@ class SessionDaemon:
                 inflight = {}
                 row["inflight"] = inflight
             inflight[call_id] = entry
+            # Enqueue before the worker can look at the queue; arrival order
+            # here is the FIFO service order under ``_run_call``.
+            self._call_queue.append(call_id)
             if row.get("state") == "open":
                 row["state"] = "in_flight"
+            self._call_queue_cond.notify_all()
             self._write_registry()
         worker = threading.Thread(
             target=self._run_call,
             args=(row, project, method, kwargs, entry, box, done),
             name="gx3d-op-" + str(method), daemon=True)
-        worker.start()
+        try:
+            worker.start()
+        except Exception:
+            # a worker that never started must not sit at the queue head
+            with self._call_queue_cond:
+                try:
+                    self._call_queue.remove(call_id)
+                except ValueError:
+                    pass
+                self._call_queue_cond.notify_all()
+            with self._state_lock:
+                self._pop_inflight(row, call_id)
+                self._write_registry()
+            done.set()
+            raise
         finished = done.wait(timeout)
         timed_out = False
+        timed_out_phase = None
         retire_reason = None
         with self._state_lock:
             current = self._inflight_entry(row, call_id)
             closed = bool(row.get("closed"))
             if not finished and current is not None:
                 # still queued/running: mark only THIS call timed out
+                timed_out_phase = current.get("phase")
                 current["timed_out"] = True
                 current["timed_out_at"] = state.now_iso()
                 if not closed:
@@ -862,6 +937,7 @@ class SessionDaemon:
                 # field belongs to the late completion of a timed-out running
                 # call (t42 / R1 residual race).
                 box_error = box.get("error") if "error" in box else None
+                timed_out_phase = entry.get("phase")
                 if entry.get("phase") == "running":
                     if not closed:
                         row["state"] = "unknown"
@@ -926,7 +1002,13 @@ class SessionDaemon:
                 # a successful call is the only way back to "open"
                 self._settle_after_completion(row, success=True)
             self._write_registry()
-        if retire_reason is None and timed_out:
+        # A call that timed out while still QUEUED never reached the host: the
+        # running call it was waiting behind is unaffected, so the host must
+        # NOT be retired (retiring it would kill that healthy in-flight
+        # operation).  Only a timed-out RUNNING (or boundary "running") call
+        # may have left the host in an unknown state and retires it.
+        if (retire_reason is None and timed_out
+                and timed_out_phase != "queued"):
             retire_reason = "host call %s timed out" % method
         if retire_reason is not None:
             # Outside _state_lock: closing the old host may block briefly while
@@ -950,7 +1032,8 @@ class SessionDaemon:
             # worker may set the skip error (SESSION_ERROR) later than the
             # caller's wait expiry
             raise box.get("error")
-        out = {"ok": True, "data": _jsonable(box.get("result"))}
+        out = {"ok": True, "data": _jsonable(box.get("result")),
+               "call_id": call_id, "exec_order": entry.get("exec_order")}
         # Button clicks return the clicked button hwnd only; the committed
         # receipt path is reported alongside so a routing client (CLI remote)
         # can point at the receipt without inventing one.
