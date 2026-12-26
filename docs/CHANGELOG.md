@@ -23,7 +23,9 @@ documentation changes alone.
   decisions are recorded in `registry/decisions.json` + `gxw3ctl/policy.py` (`registry.load_decisions`
   / `check_decisions`; new `tests/test_e0_decisions.py`, 7 tests: decision record, policy text,
   negative checks, green evidence data, `ui` forwarding default 2 / explicit 0, open does not attach).
-  Suite 686 → **693 tests** (11 skipped locally; 693-test CI run recorded after it completes).
+  Suite 686 → **693 tests** (11 skipped locally; green offline CI
+  [run 51964353413](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51964353413)
+  on `86530b1`, both `windows-latest` and `ubuntu-latest` jobs completed successfully).
   M0 milestone marked PASS with the existing disclosed M0-live #5 mid-save sha-change literal-reading
   nuance; caps unchanged (8 verified / 26 partial / 20 unverified / 2 blocked); no capability promoted.
   Docs: STATUS / UNSUPPORTED / VERIFY / E0 / README / PITFALLS §27.

@@ -326,15 +326,15 @@ E4b's schema dump is `tests/work/e4b_schema.json` (raw, not copied).
     `offline-ci` run on `windows-latest` is the current count; quote it with its date and commit/run.
     `& '.venv\Scripts\python.exe' -m unittest discover -s tests -t .`
     → **Ran 693 tests, `OK`** on Windows 11, measured 2026-12-26 after the t51 M0-closure tests (local run:
-    11 skipped because the sample archive exists on this machine; the latest green `offline-ci` run
-    before these tests is on `8e43acf`
-    [run 51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053):
-    686 tests, 12 skipped on `windows-latest`, 28 skipped on `ubuntu-latest`; the 693-test CI run is
-    reported in [CHANGELOG.md](CHANGELOG.md) / the commit once green).
+    11 skipped because the sample archive exists on this machine; green `offline-ci`
+    [run 51964353413](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51964353413)
+    on `86530b1` completed successfully on both `windows-latest` and `ubuntu-latest`; the 7 new tests are
+    platform-neutral, so the skip counts are unchanged from the 686-test run above — 12 on `windows-latest`
+    and 28 on `ubuntu-latest`).
 
     | Snapshot (2026-12-26) | Tests | Note |
     |---|---|---|
-    | after M0 closure (t51) | **693** (11 skipped locally; CI pending) | current — +7 `test_e0_decisions.py` |
+    | after M0 closure (t51) | **693** (11 skipped locally; green CI 51964353413 both runners) | current — +7 `test_e0_decisions.py` |
     | after G36 fix | **686** (11 skipped locally; 12 Windows CI / 28 ubuntu) | +6 `test_g36_reset_reconnect.py` |
     | after platform guards | **680** (11 skipped locally; 28 on ubuntu) | +5: `test_platform_guards.py` (2), host pin guard (2), split Windows-only drive-letter `run_dir` test (1) |
     | after remote routing fix (P0d) | 675 (11 skipped locally) | +5 `test_remote_session_route.py` |

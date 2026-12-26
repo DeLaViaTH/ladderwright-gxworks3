@@ -244,7 +244,7 @@ failure semantics in [docs/RECOVERY.md](docs/RECOVERY.md); hard limits in
 ## Verify it yourself (offline, no GX Works3 needed)
 
 ```powershell
-.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 693 tests local (11 skipped, 2026-12-26); latest green CI is authoritative
+.\.venv\Scripts\python.exe -W ignore -m unittest discover -s tests -t .   # 693 tests local (11 skipped, 2026-12-26); CI green run 51964353413 (latest green CI is authoritative)
 .\.venv\Scripts\python.exe tools\check_docs.py                            # README/commands/registry drift
 .\.venv\Scripts\python.exe -m gxw3ctl caps --check                        # registry + evidence hashes
 .\.venv\Scripts\python.exe -W ignore tools\evidence_sweep.py              # seed-shuffled, leak-checked probes
@@ -292,10 +292,12 @@ snapshots in `docs/experiments/` were likewise produced by a separate AI auditor
   `upload` remain callable for the simulator path, and a local agent can launch or patch its own host
   ([Trust boundary](#trust-boundary)). Do not use on a workstation connected to a real PLC.
 - **Test count is a snapshot:** 693 tests local / 11 skipped (2026-12-26; +7 `test_e0_decisions.py` since
-  the 686-test G36 pass; the last green CI before these tests is
-  [51962593053](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51962593053) on `8e43acf`,
-  686 tests / 12 skipped Windows / 28 skipped Ubuntu); older docs say 686, 680, 675, 670, 663, 622 or 576
-  because they were written before later test additions. See [docs/STATUS.md](docs/STATUS.md) §11.
+  the 686-test G36 pass); green CI
+  [51964353413](https://github.com/DeLaViaTH/ladderwright-gxworks3/actions/runs/51964353413) on `86530b1`
+  completed successfully on both `windows-latest` and `ubuntu-latest` (the 7 new tests are platform-neutral;
+  the 686-test CI before them was 12 skipped Windows / 28 skipped Ubuntu on `8e43acf` run 51962593053).
+  Older docs say 686, 680, 675, 670, 663, 622 or 576 because they were written before later test additions.
+  See [docs/STATUS.md](docs/STATUS.md) §11.
 - **No external human review or third-party trial is recorded yet.**
 
 ## Built with AI
