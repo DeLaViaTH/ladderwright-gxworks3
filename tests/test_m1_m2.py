@@ -744,14 +744,18 @@ class McpTwoStepTest(unittest.TestCase):
         # a bare run_id is resolved to the run directory path
         self.assertTrue(kw["run_dir"].replace("\\", "/").endswith("/run-1"), kw["run_dir"])
         self.assertNotIn("dry_run", kw)
-        # an absolute run_dir path from the preview is passed through unchanged
+        self.assertEqual(applied["structuredContent"]["data"]["outcome"], "committed")
+
+    @unittest.skipUnless(os.name == "nt",
+                         "drive-letter run_dir paths are absolute only on Windows")
+    def test_windows_absolute_run_dir_is_passed_through_unchanged(self):
+        client = self.Client()
         mcp_server.call_tool(
             "write_st", {"session_id": "s1", "pou": "P", "code": "X",
                          "token": "tok-1", "run_dir": "D:/state/runs/run-9"},
             client=client)
         self.assertEqual(client.requests[-1]["kwargs"]["run_dir"],
                          "D:/state/runs/run-9")
-        self.assertEqual(applied["structuredContent"]["data"]["outcome"], "committed")
 
     def test_token_without_run_dir_and_uncommitted_apply_are_refused(self):
         client = self.Client(apply_outcome="preview")

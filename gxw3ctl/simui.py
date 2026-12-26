@@ -11,6 +11,11 @@ Target binding: a click either names an explicit window handle or a process id;
 when more than one simulator window matches and no pid was given the call is
 refused as ambiguous.  The bound window's title and pid are re-checked before
 the click, and the chosen button label must exist, be visible and be enabled.
+
+The module imports on non-Windows hosts: the Win32 binding is created only when
+``os.name == "nt"`` and its absence is reported as ``GUI_TARGET_MISMATCH``
+rather than an import-time ``AttributeError`` (the offline suite imports this
+module everywhere; tests install a fake backend with ``set_backend``).
 """
 from __future__ import annotations
 
