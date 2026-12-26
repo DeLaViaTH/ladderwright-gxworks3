@@ -1,0 +1,179 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T165017Z-aea8f8",
+  "ts": "2026-12-26T23:50:30+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "42b5aa2ec23a6427d400f810dbce659e04066e13d312296ccd2dab7a3339ee7f"
+  },
+  "op": "save_as",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\saved_as_target.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226t234536\\saved_as_target.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+  },
+  "after": {
+    "file_sha256": "cce655cbd7abb00b7adf4549dc27ea87e30600eb94bd2a19da44db66cf07a133",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "c43a6bcff7ae64f4385386d7b342c2399c2423ca468b6c1dad9cb5785dcee21a"
+  },
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save_as",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "dd7b0da7004d7f535d8a1c02cd255b5e939d5339e22f88dbb5f53c121e3e6594",
+    "diff": "equal",
+    "canonical_sha256": "a9d5db3a2a0471b56c216d93319a521aeea5cfe1f5e461362aa23eedf111038a",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_progress_stdb",
+    "ok": true,
+    "sha256": "cce655cbd7abb00b7adf4549dc27ea87e30600eb94bd2a19da44db66cf07a133",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_progress_stdb",
+      "sha256": "cce655cbd7abb00b7adf4549dc27ea87e30600eb94bd2a19da44db66cf07a133",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "CapSweepSavedAs",
+      "progress_errors": 0,
+      "progress_warnings": 0,
+      "stdb_count": 0
+    }
+  },
+  "backup": {
+    "lkg": true,
+    "lkg_path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\15e3b039a62f\\last_known_good\\saved_as_target.20261226T165030767314Z.cce655cb.gx3"
+  },
+  "artifacts": {
+    "export_after": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\save_as\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 12.937,
+  "canonical_sha256": "a9d5db3a2a0471b56c216d93319a521aeea5cfe1f5e461362aa23eedf111038a"
+}

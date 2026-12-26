@@ -251,12 +251,21 @@ change was not applied" and do not retry in a loop.
   restart reported `recovered.stale_daemon` pid 10940 +
   `recovered.orphan_sessions` with the session summary and cleaned the stale
   lock ([SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md)).
-- **Orphan sessions are reported, not resumed.**  The old host/GX child may
-  still be alive after the daemon dies (the live run found the old host alive
-  right after the kill; it was gone by cleanup).  Stop the recorded host PID /
-  its GX child if they are still running, then `session start` again.  Check
-  `session status` / `session list`; `daemon_after=null` and an empty
-  `locks_after` are the clean end state.
+- **Orphan host/session re-attach (t54, live `20261226T234203`).**  The
+  daemon's host is a reconnectable listener; `daemon.json` carries
+  `host_endpoint` and per-session `host_project_id`.  After the daemon dies,
+  the host keeps listening; the next `session start` **re-attaches** the same
+  host and sessions (state `open`, lock re-acquired, `call info` works).  A
+  session that was mid-call is adopted as `unknown` with `reattached_inflight`
+  — do not retry blindly; re-read the file/sha and call `info` (a successful
+  call returns it to `open`).  Older/connect-mode hosts, dead host pids, missing
+  endpoints or a foreign live lock are only reported; the endpoint is cleaned
+  up by recorded PID.  Check `session status` / `session list`;
+  `daemon_after=null` and an empty `locks_after` are the clean end state.
+- **Host-only kill** is detected immediately by host-process liveness polling
+  (live: `OUTCOME_UNKNOWN` exit 1 in 0.078 s; GX child reaped), not only
+  host-tree death.  If the host process is gone, the daemon retires it; do not
+  reuse the old session state.
 
 ## 7. Simulator / GUI refusals
 

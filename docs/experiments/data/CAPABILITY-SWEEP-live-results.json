@@ -1,0 +1,2032 @@
+{
+  "ts": "2026-12-26T23:45:36+07:00",
+  "engine": "GX Works3 1.130.0.1 / FX5U (+GX Simulator3 for simulator scenarios)",
+  "script": "live_capability_sweep.py",
+  "run": "20261226T234536",
+  "work": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536",
+  "seed": 20261226,
+  "order": [
+    "change_cpu",
+    "delete",
+    "rename",
+    "plcformat",
+    "session",
+    "two_stage",
+    "mcp",
+    "policy",
+    "ladder",
+    "attach",
+    "save_as",
+    "host",
+    "rebuild",
+    "sim",
+    "author",
+    "publish",
+    "save",
+    "model",
+    "read",
+    "comments",
+    "evidence"
+  ],
+  "expected_caps": [
+    "build.rebuild",
+    "caps.registry_check",
+    "catalog",
+    "device.read",
+    "device.write",
+    "device_comments.model",
+    "device_comments.write",
+    "evidence.sweep",
+    "export.object_xml",
+    "export.xml",
+    "gx3.fingerprint",
+    "gx3.reader",
+    "hardware.read",
+    "host.openif",
+    "import.xml",
+    "ladder.authoring",
+    "ladder.fb_call",
+    "ladder.rung_model",
+    "mcp.server",
+    "model.apply",
+    "monitor.all_pou",
+    "monitor.read_typed",
+    "object.change_plc_type",
+    "object.comments_read",
+    "object.delete",
+    "object.rename",
+    "online.set_run_status",
+    "online.status",
+    "plc_format.export",
+    "plc_format.import",
+    "preview.backup.statehash",
+    "project.attach",
+    "project.close",
+    "project.info",
+    "project.open",
+    "project.save",
+    "project.save_as",
+    "project.verify",
+    "receipts.audit",
+    "safety.policy",
+    "session.daemon",
+    "sim.buttons",
+    "sim.lifecycle",
+    "sim.run_stop_reset",
+    "slmp.real",
+    "st.authoring",
+    "token.binding",
+    "transaction.publish",
+    "transfer.download_files",
+    "transfer.download_sim",
+    "transfer.real_plc",
+    "transfer.upload_sim",
+    "two_stage_fb",
+    "validator.rules_v2",
+    "validators.offline",
+    "xmldiff.offline"
+  ],
+  "scenarios": {
+    "change_cpu": {
+      "caps": {
+        "object.change_plc_type": {
+          "ok": true,
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "change_plc_type",
+            "save",
+            "cold_reopen"
+          ]
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "change_plc_type",
+          "save",
+          "cold_reopen"
+        ],
+        "plc_type": {
+          "name": "FX5U",
+          "series": 11,
+          "type": 528
+        },
+        "cold_ok": true,
+        "receipt_valid": true,
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164543Z-23b030\\receipt.json",
+        "diff_summary": {
+          "equal": true,
+          "added": [],
+          "removed": [],
+          "changed": [],
+          "areas": {
+            "pous": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "comments": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "labels": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "sdts": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "tasks": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            },
+            "settings": {
+              "added": 0,
+              "removed": 0,
+              "changed": 0
+            }
+          },
+          "changed_areas": []
+        }
+      },
+      "seconds": 59.2
+    },
+    "delete": {
+      "caps": {
+        "object.delete": {
+          "ok": false,
+          "unsupported": true,
+          "error": {
+            "code": "GX_APP_ERROR",
+            "message": "GX_APP_ERROR: delete_object (0x00001902): DeleteProjectViewObject returned a MELSOFT application error (0x1902); live 1.130/FX5U sweep 20261226T232659: an imported ST FB could not be deleted (object types 1/8 gave 0x1902, others 0x1001); object.delete is not usable on this build [0x00001902] — restart GX Works3; do not rely on delete-object on 1.130/FX5U",
+            "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164700Z-3af75a\\receipt.json"
+          }
+        }
+      },
+      "details": {
+        "add_outcome": "committed",
+        "before_pous": [
+          "FB_DelCap",
+          "ProgPou"
+        ],
+        "error": {
+          "code": "GX_APP_ERROR",
+          "message": "GX_APP_ERROR: delete_object (0x00001902): DeleteProjectViewObject returned a MELSOFT application error (0x1902); live 1.130/FX5U sweep 20261226T232659: an imported ST FB could not be deleted (object types 1/8 gave 0x1902, others 0x1001); object.delete is not usable on this build [0x00001902] — restart GX Works3; do not rely on delete-object on 1.130/FX5U",
+          "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164700Z-3af75a\\receipt.json"
+        },
+        "unsupported": true,
+        "evidence": "live 1.130/FX5U: DeleteProjectViewObject on an imported ST FB returned rc=0x1902 for object_type 1/8 and 0x1001 for the other tested types; the POU stayed present"
+      },
+      "seconds": 27.2
+    },
+    "rename": {
+      "caps": {
+        "object.rename": {
+          "ok": false,
+          "unsupported": true,
+          "error": {
+            "code": "OUTCOME_UNKNOWN",
+            "message": "OUTCOME_UNKNOWN: host failed during export_after: export_xml failed: rc=0x00001901 hr=0x00000001 — do not auto-retry; inspect the file sha and run recover",
+            "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164709Z-368bad\\receipt.json"
+          }
+        }
+      },
+      "details": {
+        "error": {
+          "code": "OUTCOME_UNKNOWN",
+          "message": "OUTCOME_UNKNOWN: host failed during export_after: export_xml failed: rc=0x00001901 hr=0x00000001 — do not auto-retry; inspect the file sha and run recover",
+          "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164709Z-368bad\\receipt.json"
+        },
+        "unsupported": true,
+        "evidence": "live 1.130/FX5U: RenameObject returned rc=0, then ExportProjectXml returned rc=0x1901 (MELSOFT application error) in both the hidden (ui=2) and visible (ui=0) modes; save did not restore export"
+      },
+      "seconds": 10.5
+    },
+    "plcformat": {
+      "caps": {
+        "plc_format.export": {
+          "ok": true,
+          "result": {
+            "count": 9,
+            "folder": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\plcformat_export"
+          },
+          "files": [
+            "00000001.SYP",
+            "COMMENT.DCM",
+            "CPU.PRM",
+            "GLBLINF.IFG",
+            "MAIN.PRG",
+            "MEMCARD.PRM",
+            "SYSTEM.PRM",
+            "SourceInfo.CAB",
+            "UNIT.PRM"
+          ]
+        },
+        "plc_format.import": {
+          "ok": true,
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "import_plc_format",
+            "save",
+            "cold_reopen"
+          ]
+        }
+      },
+      "details": {
+        "export": {
+          "result": {
+            "count": 9,
+            "folder": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\plcformat_export"
+          },
+          "files": [
+            "00000001.SYP",
+            "COMMENT.DCM",
+            "CPU.PRM",
+            "GLBLINF.IFG",
+            "MAIN.PRG",
+            "MEMCARD.PRM",
+            "SYSTEM.PRM",
+            "SourceInfo.CAB",
+            "UNIT.PRM"
+          ],
+          "root_entries": [
+            "$MELPRJ$"
+          ],
+          "plc_files": {
+            "error": "GxError: plc_file_list failed: rc=0x0180840b hr=0x00000001",
+            "code": null
+          }
+        },
+        "import": {
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "import_plc_format",
+            "save",
+            "cold_reopen"
+          ],
+          "folder": "D:\\Deepseek\\ladderwright\\tests\\work\\e0\\plcformat",
+          "receipt_valid": true,
+          "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164804Z-bb0095\\receipt.json",
+          "diff_summary": {
+            "equal": true,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "areas": {
+              "pous": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "comments": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "labels": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "sdts": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "tasks": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              },
+              "settings": {
+                "added": 0,
+                "removed": 0,
+                "changed": 0
+              }
+            },
+            "changed_areas": []
+          }
+        }
+      },
+      "seconds": 68.8
+    },
+    "session": {
+      "caps": {
+        "session.daemon": {
+          "ok": true
+        }
+      },
+      "details": {
+        "started": true,
+        "pid": 17260,
+        "session_id": "s-03f884650427",
+        "host_pid": 5332,
+        "listed": [
+          "s-03f884650427"
+        ],
+        "called": true,
+        "closed": [
+          "s-03f884650427"
+        ],
+        "stopped": true,
+        "lock_after": false,
+        "daemon_after": null,
+        "host_alive_after": false
+      },
+      "seconds": 11.3
+    },
+    "two_stage": {
+      "caps": {
+        "two_stage_fb": {
+          "ok": true
+        },
+        "ladder.fb_call": {
+          "ok": true
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "stage1_outcome": "committed",
+        "stage2_outcome": "committed",
+        "stage1_cold_ok": true,
+        "stage2_cold_ok": true,
+        "has_fbcall": true,
+        "pous": [
+          "FB_Cap2",
+          "ProgPou"
+        ],
+        "receipts": {
+          "declaration": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\two_stage\\declaration\\receipt.json",
+          "caller": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\two_stage\\caller\\receipt.json"
+        },
+        "run_dirs": {
+          "declaration": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\two_stage\\declaration",
+          "caller": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\two_stage\\caller"
+        }
+      },
+      "seconds": 43.8
+    },
+    "mcp": {
+      "caps": {
+        "mcp.server": {
+          "ok": true,
+          "tool_count": 24
+        }
+      },
+      "details": {
+        "returncode": 0,
+        "responses": [
+          1,
+          2
+        ],
+        "tool_count": 24,
+        "tools": [
+          "add_ladder_pou",
+          "add_st_pou",
+          "apply_model",
+          "apply_xml",
+          "comments_apply",
+          "download",
+          "export_xml",
+          "ping",
+          "plc_reset",
+          "plc_run",
+          "plc_stop",
+          "project_close",
+          "project_info",
+          "project_open",
+          "read_devices",
+          "read_ladder",
+          "read_st",
+          "save",
+          "sessions_list",
+          "sim_start",
+          "sim_stop",
+          "write_devices",
+          "write_ladder",
+          "write_st"
+        ],
+        "stderr_tail": "[mcp] response 1\n[mcp] response 2\n"
+      },
+      "seconds": 0.2
+    },
+    "policy": {
+      "caps": {
+        "transfer.real_plc": {
+          "ok": true,
+          "codes": {
+            "upload_project": "REAL_PLC_DISABLED",
+            "set_run_status": "REAL_PLC_DISABLED",
+            "set_status_mode": "REAL_PLC_DISABLED",
+            "online_open": "REAL_PLC_DISABLED",
+            "online_close": "REAL_PLC_DISABLED",
+            "logon": "REAL_PLC_DISABLED",
+            "is_simulating_before_download": false,
+            "download_no_sim": "REAL_PLC_DISABLED",
+            "upload_no_sim": "REAL_PLC_DISABLED"
+          }
+        },
+        "online.set_run_status": {
+          "ok": true,
+          "codes": {
+            "set_run_status": "REAL_PLC_DISABLED",
+            "set_status_mode": "REAL_PLC_DISABLED",
+            "online_open": "REAL_PLC_DISABLED",
+            "online_close": "REAL_PLC_DISABLED",
+            "logon": "REAL_PLC_DISABLED"
+          }
+        },
+        "slmp.real": {
+          "ok": true,
+          "codes": {
+            "slmp_remote": "REAL_PLC_DISABLED",
+            "slmp_read": "REAL_PLC_DISABLED",
+            "slmp_write": "REAL_PLC_DISABLED",
+            "gui_fallback": "GUI_FALLBACK_REQUIRED",
+            "save_attached": "ATTACH_NOT_ALLOWED",
+            "publish_no_consent": "POLICY_REFUSED"
+          }
+        },
+        "safety.policy": {
+          "ok": true,
+          "levels": {
+            "upload_project": "C4",
+            "download": "C3",
+            "write_devices": "C3",
+            "publish": "C2",
+            "restore": "C2",
+            "save": "C1",
+            "export_xml": "C0",
+            "read_ladder": "C0",
+            "rename_object": "C2",
+            "slmp_remote": "C4"
+          },
+          "refusals": {
+            "slmp_remote": "REAL_PLC_DISABLED",
+            "slmp_read": "REAL_PLC_DISABLED",
+            "slmp_write": "REAL_PLC_DISABLED",
+            "gui_fallback": "GUI_FALLBACK_REQUIRED",
+            "save_attached": "ATTACH_NOT_ALLOWED",
+            "publish_no_consent": "POLICY_REFUSED"
+          },
+          "readonly_refusal": "READONLY_PROJECT"
+        }
+      },
+      "details": {
+        "codes": {
+          "upload_project": "REAL_PLC_DISABLED",
+          "set_run_status": "REAL_PLC_DISABLED",
+          "set_status_mode": "REAL_PLC_DISABLED",
+          "online_open": "REAL_PLC_DISABLED",
+          "online_close": "REAL_PLC_DISABLED",
+          "logon": "REAL_PLC_DISABLED",
+          "is_simulating_before_download": false,
+          "download_no_sim": "REAL_PLC_DISABLED",
+          "upload_no_sim": "REAL_PLC_DISABLED"
+        },
+        "policy_codes": {
+          "slmp_remote": "REAL_PLC_DISABLED",
+          "slmp_read": "REAL_PLC_DISABLED",
+          "slmp_write": "REAL_PLC_DISABLED",
+          "gui_fallback": "GUI_FALLBACK_REQUIRED",
+          "save_attached": "ATTACH_NOT_ALLOWED",
+          "publish_no_consent": "POLICY_REFUSED"
+        },
+        "levels": {
+          "upload_project": "C4",
+          "download": "C3",
+          "write_devices": "C3",
+          "publish": "C2",
+          "restore": "C2",
+          "save": "C1",
+          "export_xml": "C0",
+          "read_ladder": "C0",
+          "rename_object": "C2",
+          "slmp_remote": "C4"
+        },
+        "readonly_refusal": "READONLY_PROJECT"
+      },
+      "seconds": 17.7
+    },
+    "ladder": {
+      "caps": {
+        "ladder.authoring": {
+          "ok": true,
+          "outcome": "committed",
+          "cold_ok": true
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "import",
+          "rebuild",
+          "verify",
+          "save",
+          "cold_reopen"
+        ],
+        "readback": [
+          ";* CAP SWEEP: comment before first rung",
+          "LD X0",
+          "OUT M0",
+          ";* CAP SWEEP: comment before second rung",
+          "LD X1",
+          "OUT M1",
+          "END"
+        ],
+        "expected": [
+          ";* CAP SWEEP: comment before first rung",
+          "LD X0",
+          "OUT M0",
+          ";* CAP SWEEP: comment before second rung",
+          "LD X1",
+          "OUT M1",
+          "END"
+        ],
+        "cold_ok": true,
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\ladder\\receipt.json"
+      },
+      "seconds": 26.8
+    },
+    "attach": {
+      "caps": {
+        "project.attach": {
+          "ok": true
+        }
+      },
+      "details": {
+        "attached": true,
+        "readonly": true,
+        "pous": [
+          "ProgPou"
+        ],
+        "plc_type": {
+          "name": "FX5U",
+          "series": 11,
+          "type": 528
+        },
+        "visible_cleanup": {
+          "host_gone": true,
+          "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+        }
+      },
+      "seconds": 8.8
+    },
+    "save_as": {
+      "caps": {
+        "project.save_as": {
+          "ok": true,
+          "steps": [
+            "preflight",
+            "save_as",
+            "cold_reopen"
+          ],
+          "target_exists": true,
+          "cold_ok": true
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "save_as",
+          "cold_reopen"
+        ],
+        "target": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\saved_as_target.gx3",
+        "target_sha": "cce655cbd7abb00b7adf4549dc27ea87e30600eb94bd2a19da44db66cf07a133",
+        "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\saved_as_target.gx3",
+        "cold_ok": true
+      },
+      "seconds": 22.2
+    },
+    "host": {
+      "caps": {
+        "host.openif": {
+          "ok": true
+        },
+        "catalog": {
+          "ok": true
+        }
+      },
+      "details": {
+        "info": {
+          "openif_version": 35,
+          "dll": "D:\\Program\\MELSOFT\\GPPW3\\GXW3Call.dll",
+          "bits": 32
+        },
+        "catalog_series": 5,
+        "fx5u_in_catalog": true,
+        "find_cpu": {
+          "series": 11,
+          "series_name": "FX5CPU",
+          "cpu": 528,
+          "name": "FX5U"
+        },
+        "languages": 5
+      },
+      "seconds": 5.9
+    },
+    "rebuild": {
+      "caps": {
+        "build.rebuild": {
+          "ok": true,
+          "rebuild_data": {
+            "errors": 0,
+            "warnings": 0,
+            "check_warnings": 0
+          },
+          "steps": [
+            "preflight",
+            "rebuild",
+            "save",
+            "cold_reopen"
+          ],
+          "errors": 0
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "rebuild",
+          "save",
+          "cold_reopen"
+        ],
+        "rebuild": {
+          "errors": 0,
+          "warnings": 0,
+          "check_warnings": 0
+        },
+        "cold_ok": true,
+        "receipt_valid": true,
+        "rebuild_step": {
+          "name": "rebuild",
+          "level": "C1",
+          "decision": "allowed",
+          "rc": 0,
+          "ok": true
+        }
+      },
+      "seconds": 23.8
+    },
+    "sim": {
+      "caps": {
+        "device.read": {
+          "ok": true
+        },
+        "device.write": {
+          "ok": true,
+          "readback": {
+            "X0": 1
+          },
+          "read_after": [
+            1
+          ]
+        },
+        "monitor.read_typed": {
+          "ok": true,
+          "values": {
+            "D0": 0,
+            "M0": 0,
+            "D0:32": 0
+          }
+        },
+        "monitor.all_pou": {
+          "ok": false,
+          "unsupported": true,
+          "reason": "live 1.130/FX5U: monitor_all / monitor_pou returned rc=0x1a03 for action 0/1/2 even with online_open and a RUN simulator; monitor.read_typed (device reads) works",
+          "results": {
+            "monitor_all_error": {
+              "code": null,
+              "rc": 6659,
+              "message": "monitor_all failed: rc=0x00001a03 hr=0x00000001"
+            },
+            "monitor_pou_error": {
+              "code": null,
+              "rc": 6659,
+              "message": "monitor_pou failed: rc=0x00001a03 hr=0x00000001"
+            }
+          }
+        },
+        "sim.lifecycle": {
+          "ok": true
+        },
+        "sim.buttons": {
+          "ok": true
+        },
+        "sim.run_stop_reset": {
+          "ok": true,
+          "run_hwnd": 20711914,
+          "stop_hwnd": 26544822,
+          "reset_hwnd": 16125842,
+          "state_after_reset": {
+            "sd203": 2,
+            "sm403": 0,
+            "sd0": 0,
+            "mode": "stop",
+            "run": false,
+            "stop": true,
+            "pause": false,
+            "consistent": true,
+            "error": false
+          }
+        },
+        "transfer.download_sim": {
+          "ok": true,
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "gui_stop",
+            "download"
+          ]
+        },
+        "transfer.upload_sim": {
+          "ok": true,
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "upload"
+          ]
+        },
+        "transfer.download_files": {
+          "ok": true,
+          "files": 9,
+          "plc_files": 6
+        },
+        "online.status": {
+          "ok": true,
+          "status": {
+            "online": {
+              "online": true,
+              "simulation": true,
+              "plc_type": "FX5U",
+              "session_status": 1
+            },
+            "mode_rc": 0,
+            "mode": 0,
+            "run_status_rc": 738430977,
+            "run_status": null,
+            "sim_buttons": {
+              "STOP": true,
+              "RUN": true,
+              "RESET": true
+            }
+          }
+        }
+      },
+      "details": {
+        "sim_start": {
+          "started": true,
+          "simulating": true,
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_start\\receipt.json"
+        },
+        "read_devices": {
+          "devices": [
+            "X0",
+            "M0",
+            "SD0",
+            "SD203",
+            "SM403"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "write_devices": {
+          "outcome": "committed",
+          "readback": {
+            "X0": 1
+          },
+          "read_after": [
+            1
+          ],
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_write\\receipt.json"
+        },
+        "run": {
+          "hwnd": 20711914,
+          "plc_state": {
+            "sd203": 0,
+            "sm403": 1,
+            "sd0": 0,
+            "mode": "run",
+            "run": true,
+            "stop": false,
+            "pause": false,
+            "consistent": true,
+            "error": false
+          },
+          "status": {
+            "online": {
+              "online": true,
+              "simulation": true,
+              "plc_type": "FX5U",
+              "session_status": 1
+            },
+            "mode_rc": 0,
+            "mode": 0,
+            "run_status_rc": 738430977,
+            "run_status": null,
+            "sim_buttons": {
+              "STOP": true,
+              "RUN": true,
+              "RESET": true
+            }
+          },
+          "is_online": {
+            "online": true,
+            "simulation": true,
+            "plc_type": "FX5U",
+            "session_status": 1
+          },
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_run\\receipt.json"
+        },
+        "monitor_read": {
+          "D0": 0,
+          "M0": 0,
+          "D0:32": 0
+        },
+        "monitor": {
+          "monitor_all_error": {
+            "code": null,
+            "rc": 6659,
+            "message": "monitor_all failed: rc=0x00001a03 hr=0x00000001"
+          },
+          "monitor_pou_error": {
+            "code": null,
+            "rc": 6659,
+            "message": "monitor_pou failed: rc=0x00001a03 hr=0x00000001"
+          }
+        },
+        "download_files": {
+          "files": 9,
+          "plc_files": 6,
+          "first": [
+            {
+              "file_type": 7,
+              "name": "SYSTEM",
+              "drive_no": 4,
+              "password": "",
+              "size": 184
+            },
+            {
+              "file_type": 8,
+              "name": "CPU",
+              "drive_no": 4,
+              "password": "",
+              "size": 792
+            }
+          ]
+        },
+        "download": {
+          "outcome": "committed",
+          "checks": [
+            {
+              "name": "preflight_ok",
+              "want": true,
+              "got": true,
+              "ok": true,
+              "gating": true
+            },
+            {
+              "name": "gui_action_stop",
+              "want": true,
+              "got": true,
+              "ok": true,
+              "gating": true
+            },
+            {
+              "name": "download_rc",
+              "want": 0,
+              "got": 0,
+              "ok": true,
+              "gating": true
+            }
+          ],
+          "steps": [
+            "preflight",
+            "gui_stop",
+            "download"
+          ],
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_download\\receipt.json"
+        },
+        "upload": {
+          "outcome": "committed",
+          "steps": [
+            "preflight",
+            "upload"
+          ],
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_upload\\receipt.json"
+        },
+        "stop_reset": {
+          "stop_hwnd": 26544822,
+          "reset_hwnd": 16125842,
+          "state_after_reset": {
+            "sd203": 2,
+            "sm403": 0,
+            "sd0": 0,
+            "mode": "stop",
+            "run": false,
+            "stop": true,
+            "pause": false,
+            "consistent": true,
+            "error": false
+          }
+        },
+        "sim_stop": {
+          "stopped": true,
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\sim_stop2\\receipt.json"
+        },
+        "buttons": {
+          "STOP": {
+            "hwnd": 26544822,
+            "enabled": true,
+            "visible": true
+          },
+          "RUN": {
+            "hwnd": 20711914,
+            "enabled": true,
+            "visible": true
+          },
+          "RESET": {
+            "hwnd": 16125842,
+            "enabled": true,
+            "visible": true
+          }
+        }
+      },
+      "seconds": 41.5
+    },
+    "author": {
+      "caps": {
+        "preview.backup.statehash": {
+          "ok": true
+        },
+        "token.binding": {
+          "ok": true,
+          "replay_code": null,
+          "applied_at": 1798303928.462545,
+          "consumed_at": 1798303912.3331096,
+          "state_hash_matches": true
+        },
+        "st.authoring": {
+          "ok": true
+        },
+        "import.xml": {
+          "ok": true,
+          "steps": [
+            "preflight",
+            "import",
+            "rebuild",
+            "verify",
+            "save",
+            "cold_reopen"
+          ]
+        },
+        "build.rebuild": {
+          "ok": true,
+          "steps": [
+            "preflight",
+            "import",
+            "rebuild",
+            "verify",
+            "save",
+            "cold_reopen"
+          ]
+        },
+        "project.save": {
+          "ok": true,
+          "cold_reopen_ok": true
+        },
+        "receipts.audit": {
+          "ok": true,
+          "audit_records": 1
+        }
+      },
+      "details": {
+        "preview": {
+          "outcome": "preview",
+          "token_present": true,
+          "file_unchanged": true,
+          "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\author\\preview_receipt.json",
+          "preview_keys": [
+            "before_file_sha256",
+            "changes_summary",
+            "created_at",
+            "dry_run",
+            "flags",
+            "no_change",
+            "op",
+            "payload_sha256",
+            "run_id",
+            "target_canonical_path",
+            "validations"
+          ]
+        },
+        "token_binding": {
+          "file": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\author\\token.json",
+          "state_hash_matches": true
+        },
+        "backup": {
+          "meta": {
+            "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\7231088c203d\\rolling\\author.20261226T165150728151Z.3b6698f5.gx3",
+            "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+            "size": 506403,
+            "lkg": false,
+            "kind": "rolling"
+          },
+          "exists": true
+        },
+        "apply": {
+          "outcome": "committed",
+          "run_dir": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\author",
+          "steps": [
+            "preflight",
+            "import",
+            "rebuild",
+            "verify",
+            "save",
+            "cold_reopen"
+          ],
+          "cold_reopen_ok": true,
+          "receipt_valid": true,
+          "receipt_outcome": "committed",
+          "search_results": {
+            "has_import_step": true,
+            "has_rebuild_step": true,
+            "has_save_step": true
+          }
+        },
+        "replay": {
+          "code": null
+        },
+        "token_after": {
+          "applied_at": 1798303928.462545,
+          "consumed_at": 1798303912.3331096
+        },
+        "readback": "LampOut := LampIn;",
+        "audit_records_for_run": 1,
+        "copy_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+        "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+      },
+      "seconds": 26.7
+    },
+    "publish": {
+      "caps": {
+        "transaction.publish": {
+          "ok": true,
+          "outcome": "committed",
+          "target_changed": true
+        }
+      },
+      "details": {
+        "apply_outcome": "committed",
+        "apply_receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\publish_src_apply\\receipt.json",
+        "target_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+        "outcome": "committed",
+        "steps": [
+          "verify_run",
+          "backup_original",
+          "atomic_replace",
+          "hash_check"
+        ],
+        "target_after": "04ee8ff5345f0df5d4b94b8fa81f99baab5801ca86f3e19ef4dbf5b7734c7e8b",
+        "target_changed": true,
+        "receipt_valid": true,
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\publish_publish\\receipt.json",
+        "backup": {
+          "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\fa464f460d42\\rolling\\publish_target.20261226T165248738329Z.3b6698f5.gx3",
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "size": 506403,
+          "lkg": false,
+          "kind": "rolling"
+        }
+      },
+      "seconds": 37.6
+    },
+    "save": {
+      "caps": {
+        "project.save": {
+          "ok": true,
+          "steps": [
+            "preflight",
+            "save",
+            "cold_reopen"
+          ]
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "save",
+          "cold_reopen"
+        ],
+        "cold_ok": true,
+        "save": {}
+      },
+      "seconds": 22.0
+    },
+    "model": {
+      "caps": {
+        "model.apply": {
+          "ok": true,
+          "outcome": "committed"
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "import",
+          "rebuild",
+          "verify",
+          "save",
+          "cold_reopen"
+        ],
+        "pous": [
+          "FB_ModelCap",
+          "ProgPou"
+        ],
+        "cold_ok": true,
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\model\\receipt.json"
+      },
+      "seconds": 26.7
+    },
+    "read": {
+      "caps": {
+        "project.open": {
+          "ok": true,
+          "flags": {
+            "compiled": true,
+            "modified": false
+          }
+        },
+        "project.close": {
+          "ok": true,
+          "closed_flag": true,
+          "call_after_close": "refused",
+          "error": "project is closed"
+        },
+        "project.info": {
+          "ok": true
+        },
+        "export.xml": {
+          "ok": true,
+          "canonical_sha256": "b2ec8630c17aca3471d69b0e7d5187e505dd4cbbd7581b9493dea4022a33e725",
+          "export_chars": 715449
+        },
+        "export.object_xml": {
+          "ok": true,
+          "result": {
+            "errors": 0
+          },
+          "object_file": true
+        },
+        "project.verify": {
+          "ok": true,
+          "result": {
+            "identical": true
+          }
+        },
+        "hardware.read": {
+          "ok": true,
+          "kind": "fx5",
+          "slots": 1
+        },
+        "object.comments_read": {
+          "ok": false,
+          "unsupported": true,
+          "reason": "GetLabelDeviceComment host op failed for the tested argument shapes (rc 0x1001 with empty context, 0x5202 with a POU context); device-comment reads are covered through export/model (device_comments.model)",
+          "comments": {
+            "error": "GxError: comments failed: rc=0x00001001 hr=0x00000001",
+            "code": null
+          }
+        },
+        "validators.offline": {
+          "ok": true,
+          "errors": 0,
+          "warnings": 0,
+          "findings": 0
+        },
+        "xmldiff.offline": {
+          "ok": true,
+          "canonical_sha256": "b2ec8630c17aca3471d69b0e7d5187e505dd4cbbd7581b9493dea4022a33e725"
+        },
+        "device_comments.model": {
+          "ok": true,
+          "devices": 2919
+        },
+        "validator.rules_v2": {
+          "ok": true,
+          "rules": 29,
+          "errors": true
+        },
+        "ladder.rung_model": {
+          "ok": true,
+          "rungs": 23,
+          "instructions": 62
+        },
+        "caps.registry_check": {
+          "ok": true,
+          "problems": 0,
+          "summary": {
+            "total": 56,
+            "by_status": {
+              "verified": 8,
+              "partial": 26,
+              "unverified": 20,
+              "blocked": 2,
+              "planned": 0
+            },
+            "by_kind": {
+              "operation": 42,
+              "probe": 14,
+              "negative": 0,
+              "scenario": 0
+            }
+          }
+        },
+        "gx3.fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb",
+          "unit": "FX5U"
+        },
+        "gx3.reader": {
+          "ok": true,
+          "members": 83,
+          "blocks": 23,
+          "label_rows": 18,
+          "comments": 2919
+        }
+      },
+      "details": {
+        "pous": [
+          "ProgPou"
+        ],
+        "rows": 62,
+        "first_rows": [
+          {
+            "step": 0,
+            "content": "LD X1"
+          },
+          {
+            "step": 2,
+            "content": "OUT Y3"
+          }
+        ],
+        "last_rows": [
+          {
+            "step": 160,
+            "content": "RST M1"
+          },
+          {
+            "step": 162,
+            "content": "END"
+          }
+        ],
+        "comments": 2919,
+        "verify": {
+          "identical": true
+        },
+        "object_data": {
+          "errors": 0
+        },
+        "close": {
+          "closed_flag": true,
+          "call_after_close": "refused",
+          "error": "project is closed"
+        },
+        "report": {
+          "ok": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "fingerprint": {
+          "ok": true,
+          "level": "zip_config_progress_stdb"
+        },
+        "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+        "copy_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+      },
+      "seconds": 22.7
+    },
+    "comments": {
+      "caps": {
+        "device_comments.write": {
+          "ok": true,
+          "readback": null,
+          "readback_error": "GxError: comments failed: rc=0x00001001 hr=0x00000001"
+        }
+      },
+      "details": {
+        "outcome": "committed",
+        "steps": [
+          "preflight",
+          "import",
+          "rebuild",
+          "verify",
+          "save",
+          "cold_reopen"
+        ],
+        "readback": null,
+        "readback_error": "GxError: comments failed: rc=0x00001001 hr=0x00000001",
+        "flat_d100": "CAP SWEEP COMMENT",
+        "flat_sm0": null,
+        "cold_ok": true,
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\comments\\receipt.json",
+        "comments_summary": {
+          "added": [
+            "D100"
+          ],
+          "removed": [
+            "SM0"
+          ],
+          "changed": [],
+          "count_before": 2919,
+          "count_after": 2919
+        }
+      },
+      "seconds": 25.4
+    },
+    "evidence": {
+      "caps": {
+        "evidence.sweep": {
+          "ok": true
+        }
+      },
+      "details": {
+        "returncode": 0,
+        "ok": true,
+        "same_order_identical": true,
+        "leak_free": true,
+        "order": [
+          "validator.rules_v2",
+          "xmldiff.offline",
+          "preview.backup.statehash",
+          "caps.registry_check",
+          "gx3.reader",
+          "safety.policy",
+          "token.binding",
+          "ladder.rung_model",
+          "receipts.audit",
+          "device_comments.model",
+          "validators.offline",
+          "gx3.fingerprint"
+        ],
+        "receipt": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\evidence_state\\runs\\20261226T165425Z-f7af30\\receipt.json",
+        "stderr_tail": ""
+      },
+      "seconds": 0.4
+    }
+  },
+  "caps": {
+    "build.rebuild": {
+      "ok": true,
+      "rebuild_data": {
+        "errors": 0,
+        "warnings": 0,
+        "check_warnings": 0
+      },
+      "steps": [
+        "preflight",
+        "rebuild",
+        "save",
+        "cold_reopen"
+      ],
+      "errors": 0,
+      "scenario": "rebuild",
+      "status": "passed"
+    },
+    "caps.registry_check": {
+      "ok": true,
+      "problems": 0,
+      "summary": {
+        "total": 56,
+        "by_status": {
+          "verified": 8,
+          "partial": 26,
+          "unverified": 20,
+          "blocked": 2,
+          "planned": 0
+        },
+        "by_kind": {
+          "operation": 42,
+          "probe": 14,
+          "negative": 0,
+          "scenario": 0
+        }
+      },
+      "scenario": "read",
+      "status": "passed"
+    },
+    "catalog": {
+      "ok": true,
+      "scenario": "host",
+      "status": "passed"
+    },
+    "device.read": {
+      "ok": true,
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "device.write": {
+      "ok": true,
+      "readback": {
+        "X0": 1
+      },
+      "read_after": [
+        1
+      ],
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "device_comments.model": {
+      "ok": true,
+      "devices": 2919,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "device_comments.write": {
+      "ok": true,
+      "readback": null,
+      "readback_error": "GxError: comments failed: rc=0x00001001 hr=0x00000001",
+      "scenario": "comments",
+      "status": "passed"
+    },
+    "evidence.sweep": {
+      "ok": true,
+      "scenario": "evidence",
+      "status": "passed"
+    },
+    "export.object_xml": {
+      "ok": true,
+      "result": {
+        "errors": 0
+      },
+      "object_file": true,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "export.xml": {
+      "ok": true,
+      "canonical_sha256": "b2ec8630c17aca3471d69b0e7d5187e505dd4cbbd7581b9493dea4022a33e725",
+      "export_chars": 715449,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "gx3.fingerprint": {
+      "ok": true,
+      "level": "zip_config_progress_stdb",
+      "unit": "FX5U",
+      "scenario": "read",
+      "status": "passed"
+    },
+    "gx3.reader": {
+      "ok": true,
+      "members": 83,
+      "blocks": 23,
+      "label_rows": 18,
+      "comments": 2919,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "hardware.read": {
+      "ok": true,
+      "kind": "fx5",
+      "slots": 1,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "host.openif": {
+      "ok": true,
+      "scenario": "host",
+      "status": "passed"
+    },
+    "import.xml": {
+      "ok": true,
+      "steps": [
+        "preflight",
+        "import",
+        "rebuild",
+        "verify",
+        "save",
+        "cold_reopen"
+      ],
+      "scenario": "author",
+      "status": "passed"
+    },
+    "ladder.authoring": {
+      "ok": true,
+      "outcome": "committed",
+      "cold_ok": true,
+      "scenario": "ladder",
+      "status": "passed"
+    },
+    "ladder.fb_call": {
+      "ok": true,
+      "scenario": "two_stage",
+      "status": "passed"
+    },
+    "ladder.rung_model": {
+      "ok": true,
+      "rungs": 23,
+      "instructions": 62,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "mcp.server": {
+      "ok": true,
+      "tool_count": 24,
+      "scenario": "mcp",
+      "status": "passed"
+    },
+    "model.apply": {
+      "ok": true,
+      "outcome": "committed",
+      "scenario": "model",
+      "status": "passed"
+    },
+    "monitor.all_pou": {
+      "ok": false,
+      "unsupported": true,
+      "reason": "live 1.130/FX5U: monitor_all / monitor_pou returned rc=0x1a03 for action 0/1/2 even with online_open and a RUN simulator; monitor.read_typed (device reads) works",
+      "results": {
+        "monitor_all_error": {
+          "code": null,
+          "rc": 6659,
+          "message": "monitor_all failed: rc=0x00001a03 hr=0x00000001"
+        },
+        "monitor_pou_error": {
+          "code": null,
+          "rc": 6659,
+          "message": "monitor_pou failed: rc=0x00001a03 hr=0x00000001"
+        }
+      },
+      "scenario": "sim",
+      "status": "unsupported"
+    },
+    "monitor.read_typed": {
+      "ok": true,
+      "values": {
+        "D0": 0,
+        "M0": 0,
+        "D0:32": 0
+      },
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "object.change_plc_type": {
+      "ok": true,
+      "outcome": "committed",
+      "steps": [
+        "preflight",
+        "change_plc_type",
+        "save",
+        "cold_reopen"
+      ],
+      "scenario": "change_cpu",
+      "status": "passed"
+    },
+    "object.comments_read": {
+      "ok": false,
+      "unsupported": true,
+      "reason": "GetLabelDeviceComment host op failed for the tested argument shapes (rc 0x1001 with empty context, 0x5202 with a POU context); device-comment reads are covered through export/model (device_comments.model)",
+      "comments": {
+        "error": "GxError: comments failed: rc=0x00001001 hr=0x00000001",
+        "code": null
+      },
+      "scenario": "read",
+      "status": "unsupported"
+    },
+    "object.delete": {
+      "ok": false,
+      "unsupported": true,
+      "error": {
+        "code": "GX_APP_ERROR",
+        "message": "GX_APP_ERROR: delete_object (0x00001902): DeleteProjectViewObject returned a MELSOFT application error (0x1902); live 1.130/FX5U sweep 20261226T232659: an imported ST FB could not be deleted (object types 1/8 gave 0x1902, others 0x1001); object.delete is not usable on this build [0x00001902] — restart GX Works3; do not rely on delete-object on 1.130/FX5U",
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164700Z-3af75a\\receipt.json"
+      },
+      "scenario": "delete",
+      "status": "unsupported"
+    },
+    "object.rename": {
+      "ok": false,
+      "unsupported": true,
+      "error": {
+        "code": "OUTCOME_UNKNOWN",
+        "message": "OUTCOME_UNKNOWN: host failed during export_after: export_xml failed: rc=0x00001901 hr=0x00000001 — do not auto-retry; inspect the file sha and run recover",
+        "receipt": "C:\\Users\\natch\\AppData\\Local\\gx3host\\runs\\20261226T164709Z-368bad\\receipt.json"
+      },
+      "scenario": "rename",
+      "status": "unsupported"
+    },
+    "online.set_run_status": {
+      "ok": true,
+      "codes": {
+        "set_run_status": "REAL_PLC_DISABLED",
+        "set_status_mode": "REAL_PLC_DISABLED",
+        "online_open": "REAL_PLC_DISABLED",
+        "online_close": "REAL_PLC_DISABLED",
+        "logon": "REAL_PLC_DISABLED"
+      },
+      "scenario": "policy",
+      "status": "passed"
+    },
+    "online.status": {
+      "ok": true,
+      "status": "passed",
+      "scenario": "sim"
+    },
+    "plc_format.export": {
+      "ok": true,
+      "result": {
+        "count": 9,
+        "folder": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\plcformat_export"
+      },
+      "files": [
+        "00000001.SYP",
+        "COMMENT.DCM",
+        "CPU.PRM",
+        "GLBLINF.IFG",
+        "MAIN.PRG",
+        "MEMCARD.PRM",
+        "SYSTEM.PRM",
+        "SourceInfo.CAB",
+        "UNIT.PRM"
+      ],
+      "scenario": "plcformat",
+      "status": "passed"
+    },
+    "plc_format.import": {
+      "ok": true,
+      "outcome": "committed",
+      "steps": [
+        "preflight",
+        "import_plc_format",
+        "save",
+        "cold_reopen"
+      ],
+      "scenario": "plcformat",
+      "status": "passed"
+    },
+    "preview.backup.statehash": {
+      "ok": true,
+      "scenario": "author",
+      "status": "passed"
+    },
+    "project.attach": {
+      "ok": true,
+      "scenario": "attach",
+      "status": "passed"
+    },
+    "project.close": {
+      "ok": true,
+      "closed_flag": true,
+      "call_after_close": "refused",
+      "error": "project is closed",
+      "scenario": "read",
+      "status": "passed"
+    },
+    "project.info": {
+      "ok": true,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "project.open": {
+      "ok": true,
+      "flags": {
+        "compiled": true,
+        "modified": false
+      },
+      "scenario": "read",
+      "status": "passed"
+    },
+    "project.save": {
+      "ok": true,
+      "cold_reopen_ok": true,
+      "scenario": "author",
+      "status": "passed"
+    },
+    "project.save_as": {
+      "ok": true,
+      "steps": [
+        "preflight",
+        "save_as",
+        "cold_reopen"
+      ],
+      "target_exists": true,
+      "cold_ok": true,
+      "scenario": "save_as",
+      "status": "passed"
+    },
+    "project.verify": {
+      "ok": true,
+      "result": {
+        "identical": true
+      },
+      "scenario": "read",
+      "status": "passed"
+    },
+    "receipts.audit": {
+      "ok": true,
+      "audit_records": 1,
+      "scenario": "author",
+      "status": "passed"
+    },
+    "safety.policy": {
+      "ok": true,
+      "levels": {
+        "upload_project": "C4",
+        "download": "C3",
+        "write_devices": "C3",
+        "publish": "C2",
+        "restore": "C2",
+        "save": "C1",
+        "export_xml": "C0",
+        "read_ladder": "C0",
+        "rename_object": "C2",
+        "slmp_remote": "C4"
+      },
+      "refusals": {
+        "slmp_remote": "REAL_PLC_DISABLED",
+        "slmp_read": "REAL_PLC_DISABLED",
+        "slmp_write": "REAL_PLC_DISABLED",
+        "gui_fallback": "GUI_FALLBACK_REQUIRED",
+        "save_attached": "ATTACH_NOT_ALLOWED",
+        "publish_no_consent": "POLICY_REFUSED"
+      },
+      "readonly_refusal": "READONLY_PROJECT",
+      "scenario": "policy",
+      "status": "passed"
+    },
+    "session.daemon": {
+      "ok": true,
+      "scenario": "session",
+      "status": "passed"
+    },
+    "sim.buttons": {
+      "ok": true,
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "sim.lifecycle": {
+      "ok": true,
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "sim.run_stop_reset": {
+      "ok": true,
+      "run_hwnd": 20711914,
+      "stop_hwnd": 26544822,
+      "reset_hwnd": 16125842,
+      "state_after_reset": {
+        "sd203": 2,
+        "sm403": 0,
+        "sd0": 0,
+        "mode": "stop",
+        "run": false,
+        "stop": true,
+        "pause": false,
+        "consistent": true,
+        "error": false
+      },
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "slmp.real": {
+      "ok": true,
+      "codes": {
+        "slmp_remote": "REAL_PLC_DISABLED",
+        "slmp_read": "REAL_PLC_DISABLED",
+        "slmp_write": "REAL_PLC_DISABLED",
+        "gui_fallback": "GUI_FALLBACK_REQUIRED",
+        "save_attached": "ATTACH_NOT_ALLOWED",
+        "publish_no_consent": "POLICY_REFUSED"
+      },
+      "scenario": "policy",
+      "status": "passed"
+    },
+    "st.authoring": {
+      "ok": true,
+      "scenario": "author",
+      "status": "passed"
+    },
+    "token.binding": {
+      "ok": true,
+      "replay_code": null,
+      "applied_at": 1798303928.462545,
+      "consumed_at": 1798303912.3331096,
+      "state_hash_matches": true,
+      "scenario": "author",
+      "status": "passed"
+    },
+    "transaction.publish": {
+      "ok": true,
+      "outcome": "committed",
+      "target_changed": true,
+      "scenario": "publish",
+      "status": "passed"
+    },
+    "transfer.download_files": {
+      "ok": true,
+      "files": 9,
+      "plc_files": 6,
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "transfer.download_sim": {
+      "ok": true,
+      "outcome": "committed",
+      "steps": [
+        "preflight",
+        "gui_stop",
+        "download"
+      ],
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "transfer.real_plc": {
+      "ok": true,
+      "codes": {
+        "upload_project": "REAL_PLC_DISABLED",
+        "set_run_status": "REAL_PLC_DISABLED",
+        "set_status_mode": "REAL_PLC_DISABLED",
+        "online_open": "REAL_PLC_DISABLED",
+        "online_close": "REAL_PLC_DISABLED",
+        "logon": "REAL_PLC_DISABLED",
+        "is_simulating_before_download": false,
+        "download_no_sim": "REAL_PLC_DISABLED",
+        "upload_no_sim": "REAL_PLC_DISABLED"
+      },
+      "scenario": "policy",
+      "status": "passed"
+    },
+    "transfer.upload_sim": {
+      "ok": true,
+      "outcome": "committed",
+      "steps": [
+        "preflight",
+        "upload"
+      ],
+      "scenario": "sim",
+      "status": "passed"
+    },
+    "two_stage_fb": {
+      "ok": true,
+      "scenario": "two_stage",
+      "status": "passed"
+    },
+    "validator.rules_v2": {
+      "ok": true,
+      "rules": 29,
+      "errors": true,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "validators.offline": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0,
+      "scenario": "read",
+      "status": "passed"
+    },
+    "xmldiff.offline": {
+      "ok": true,
+      "canonical_sha256": "b2ec8630c17aca3471d69b0e7d5187e505dd4cbbd7581b9493dea4022a33e725",
+      "scenario": "read",
+      "status": "passed"
+    }
+  },
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "registry_sha_before": "c20a74a080f8649ce0be867d7870b2e10ddbb5ee7655661ea45b08ed41397c41",
+  "limits": "live scenarios on fresh copies of the sample; mutating operations only on work copies; blocked C4/SLMP caps are checked by policy refusal; no real PLC; no capability is promoted (no registry edit)",
+  "finished": "2026-12-26T23:54:26+07:00",
+  "elapsed_s": 529.6,
+  "covered": 56,
+  "passed_count": 52,
+  "passed": [
+    "build.rebuild",
+    "caps.registry_check",
+    "catalog",
+    "device.read",
+    "device.write",
+    "device_comments.model",
+    "device_comments.write",
+    "evidence.sweep",
+    "export.object_xml",
+    "export.xml",
+    "gx3.fingerprint",
+    "gx3.reader",
+    "hardware.read",
+    "host.openif",
+    "import.xml",
+    "ladder.authoring",
+    "ladder.fb_call",
+    "ladder.rung_model",
+    "mcp.server",
+    "model.apply",
+    "monitor.read_typed",
+    "object.change_plc_type",
+    "online.set_run_status",
+    "online.status",
+    "plc_format.export",
+    "plc_format.import",
+    "preview.backup.statehash",
+    "project.attach",
+    "project.close",
+    "project.info",
+    "project.open",
+    "project.save",
+    "project.save_as",
+    "project.verify",
+    "receipts.audit",
+    "safety.policy",
+    "session.daemon",
+    "sim.buttons",
+    "sim.lifecycle",
+    "sim.run_stop_reset",
+    "slmp.real",
+    "st.authoring",
+    "token.binding",
+    "transaction.publish",
+    "transfer.download_files",
+    "transfer.download_sim",
+    "transfer.real_plc",
+    "transfer.upload_sim",
+    "two_stage_fb",
+    "validator.rules_v2",
+    "validators.offline",
+    "xmldiff.offline"
+  ],
+  "unsupported": [
+    "monitor.all_pou",
+    "object.comments_read",
+    "object.delete",
+    "object.rename"
+  ],
+  "failed_caps": [],
+  "expected_count": 56,
+  "all_caps_ok": true,
+  "cleanup": {
+    "host_pid": 22020,
+    "host_alive_after": false,
+    "children": [
+      4636,
+      23456,
+      5544,
+      23984,
+      29368,
+      9456,
+      17800,
+      21776,
+      24488,
+      5720,
+      7340,
+      21352,
+      24672,
+      2932,
+      5680,
+      21608,
+      30552,
+      24420,
+      25636
+    ],
+    "children_alive_after": [],
+    "locks_left": [],
+    "daemon_after": null,
+    "source_unchanged": true,
+    "registry_unchanged": true
+  },
+  "cleanup_ok": true,
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "registry_sha_after": "c20a74a080f8649ce0be867d7870b2e10ddbb5ee7655661ea45b08ed41397c41",
+  "verdict": {
+    "ok": true,
+    "all_caps_ok": true,
+    "cleanup_ok": true,
+    "failed_caps": [],
+    "unsupported_caps": [
+      "monitor.all_pou",
+      "object.comments_read",
+      "object.delete",
+      "object.rename"
+    ],
+    "note": "unsupported = exercised live and found not usable on 1.130/FX5U (recorded as negative evidence, not promoted); blocked caps (real PLC/SLMP) pass via policy refusal"
+  },
+  "promotion": "none: registry/capabilities.json unchanged"
+}

@@ -9,6 +9,20 @@ documentation changes alone.
 
 ## Unreleased — post-publication (2026-12-26)
 
+- **M2 residual closure pass, t54, 2026-12-26:** host-only kill fast detection
+  (`Host` transport select + process-liveness polling; live 0.078 s
+  `OUTCOME_UNKNOWN`), reconnectable `--reaccept` host mode (host survives an
+  abrupt client reset), daemon adoption of the orphan host + sessions
+  (`host_endpoint`/`host_project_id` in `daemon.json`, lock re-acquire, inflight
+  → `unknown`, token-stripped `stale_daemon`), `Project.verify` temp report
+  path (0x1001 fix), error catalog `GX_APP_ERROR` for 0x1901/0x1902, and
+  `tools/live_capability_sweep.py` covering **all 56 registry capabilities**
+  (live `20261226T234536`: 52 passed, 4 unsupported on 1.130 —
+  `object.rename`, `object.delete`, `object.comments_read`,
+  `monitor.all_pou`).  Live: host-orphan `20261226T234203` 40/40, CLI modes
+  `20261226T234228` 50/50; offline suite **728 tests OK**; host rebuilt and
+  re-pinned (`42b5aa2e…`); registry unchanged (no promotion).  See
+  [experiments/M2-RESIDUALS-LIVE.md](experiments/M2-RESIDUALS-LIVE.md).
 - **M1–M2 closure pass, t53, 2026-12-26:** seven live runs closed the remaining M1/M2 live
   gaps and exposed three real defects.
   * **Generated payload determinism:** every real GX export stamps a new

@@ -261,14 +261,14 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   `PROJECT_LOCKED`; re-attach with `session open --project P --extra
   SESSION_ID`, read-only open attaches; `close` sets the row `closed` and
   refuses queued calls (`SESSION_ERROR`, `reason=session_closed`, `executed=False`).
-- The timeout was **not driven against a truly stuck host that never
-  returns**: the live runs used a tiny timeout on real ops that completed late
-  (round-4 `20261226T160519`, post-fix contention `20261226T170305`, MCP
-  `20261226T171217`; [SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md),
-  [VERIFY](VERIFY.md) §1).  Writer contention is live-evidenced only as **two
-  writers serialised** plus a second-writer `PROJECT_LOCKED` (t28, 13/13
-  gates); the 6 concurrent clients in round 4 were readers (`info`) only;
-  high writer contention / queue fairness is not benchmarked.
+- A truly stuck host was driven live in t52 (`20261226T221612`, 24/24: real
+  hidden host suspended with `NtSuspendProcess`; `info` timeout 0.5 s →
+  `HOST_TIMEOUT` 124 / `outcome_unknown` while `ping`/`list` stayed
+  answerable; late `recovered_after_timeout`, host + GX child gone).  FIFO
+  fairness / 3-writer hammering `20261226T221845` (21/21) and 24-reader
+  fairness `20261226T225300` (21/21; queued_max 24, exec_order 1..25) were
+  benchmarked live; [U16-STUCK-FAIRNESS.md](experiments/U16-STUCK-FAIRNESS.md),
+  [M1M2-CLOSURE.md](experiments/M1M2-CLOSURE.md).
 - Session ids are target-bound; a wrong mode/path is `SESSION_TARGET_MISMATCH`;
   a session never carries a real PLC target.  `save_as`'s `path` must match
   the session's canonical path.
@@ -292,10 +292,43 @@ workstation connected to a real PLC.**  See README "Trust boundary".
   `session_id`: after a write session is open, a second MCP `project_open` gets
   `PROJECT_LOCKED` — `project_close` first or reuse the `session_id` from the
   first `project_open`.
-- Orphan sessions on restart are **reported** (`recovered.stale_daemon`,
-  `recovered.orphan_sessions`) and stale locks are cleaned; the orphan host is
-  not re-attached or resumed ([SESSION-TIMEOUT-LIVE.md](experiments/SESSION-TIMEOUT-LIVE.md)).
+- Orphan host/session on restart (t54, live `20261226T234203`): the daemon's
+  host runs as a reconnectable `--reaccept` listener; `daemon.json` records the
+  host endpoint and each session's `host_project_id`, and the next daemon
+  **re-attaches** the still-open host + sessions (same host pid/session, state
+  `open`, writer lock re-acquired, `call info` works).  A session that had an
+  in-flight call is adopted as `unknown` with the old calls in
+  `reattached_inflight` (never replayed).  An orphan from a connect-mode/older
+  host, a dead pid, a missing endpoint or a foreign live lock is only
+  **reported** (`recovered.stale_daemon`, `orphan_sessions`); the endpoint is
+  shut down/terminated by recorded PID.  The host launch token is stored in the
+  same-user `daemon.json` (accident guard, not a security boundary); tokens are
+  stripped from `recovered.stale_daemon`.
+- A host-only kill is detected by host-process liveness polling (live: 0.078 s,
+  `OUTCOME_UNKNOWN` exit 1, GX child reaped); a real timeout still maps to
+  `HOST_TIMEOUT` 124.
 - No remote/HTTP/SSH MCP, no multi-user daemon, no relay.
+
+## 6.x Live unsupported findings on 1.130/FX5U (capability sweep t54)
+
+These are exercised live and found **not usable** on GX Works3 1.130.0.1 /
+FX5U (raw [CAPABILITY-SWEEP-live-results.json](experiments/data/CAPABILITY-SWEEP-live-results.json),
+[M2-RESIDUALS-LIVE.md](experiments/M2-RESIDUALS-LIVE.md)); they stay
+non-verified and are not promoted:
+
+- **`object.rename`** — `RenameObject` object_type 1 returns rc 0, then every
+  `ExportProjectXml` in that session returns `0x1901` (MELSOFT application
+  error, "Please restart.") in hidden (ui=2) and visible (ui=0) modes; save
+  does not restore export. The pipeline ends `OUTCOME_UNKNOWN` before save
+  (file unchanged).
+- **`object.delete`** — `DeleteProjectViewObject` on an imported ST FB returns
+  `0x1902` for object_type 1/8 and `0x1001` for others; the POU remains.
+- **`object.comments_read`** — `GetLabelDeviceComment` (host `comments`) fails
+  with the tested argument shapes (`0x1001` empty context, `0x5202` with a POU
+  context); device-comment reads via export/model work (`device_comments.model`).
+- **`monitor.all_pou`** — `MonitorAll`/`MonitorPOU` return rc `0x1a03` for
+  actions 0/1/2, even with `online_open` and a RUN simulator; `monitor_read` /
+  `read_typed` (device reads) work.
 
 ## 7. Explicitly out of scope
 

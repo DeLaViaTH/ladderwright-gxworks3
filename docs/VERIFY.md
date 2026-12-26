@@ -153,6 +153,36 @@ t53 added 15 receipts (U15 2, POSTSAVE 1, FAIRNESS24 4, TOKEN 3, G21 3, MCPDSH 2
 Offline tests cover these paths; they are not live evidence until recorded in
 this table with raw data and receipts.
 
+### 1.x t54 — M2 residuals and 56-capability live sweep (2026-12-26 23:42–23:54)
+
+- **Host-only kill + orphan re-attach** `20261226T234203` (GX 1.130.0.1 / FX5U
+  hidden, `--reaccept` host): 40/40 checks — only `Gxw3Host.exe` killed (GX
+  child alive) → next `info` `OUTCOME_UNKNOWN` exit 1 in 0.078 s with a 20 s
+  timeout, row `unknown`, ping `host_pid` null, child reaped, file unchanged;
+  daemon killed only → host stayed listening, new daemon re-attached the same
+  host pid 28212 and session `s-365b639e17b1` state `open` with
+  `host_project_id` restored, `call info` ok, close released lock, stop reaped
+  host + GX child, tokens stripped.  Raw
+  [data/HOST-ORPHAN-live-results.json](experiments/data/HOST-ORPHAN-live-results.json).
+- **CLI direct / daemon modes** `20261226T234228`: 50/50 checks — no daemon:
+  info/verify/read-ladder ok, a failing read-ladder after open exits 2
+  structured with no leftover process/lock/daemon; with daemon via CLI
+  `session start/open/list/status/close/stop` work, direct commands on another
+  copy work while the daemon session stays intact, reading the daemon-locked
+  copy is refused `PROJECT_LOCKED_BY_USER`, close releases the lock, stop reaps
+  host/GX.  Raw
+  [data/CLI-MODES-live-results.json](experiments/data/CLI-MODES-live-results.json).
+- **Live capability sweep** `20261226T234536` (seed 20261226): **56/56 registry
+  capabilities covered, 52 passed, 4 unsupported on 1.130** (`object.rename`,
+  `object.delete`, `object.comments_read`, `monitor.all_pou`), cleanup ok,
+  registry/source sha unchanged, no promotion.  Raw
+  [data/CAPABILITY-SWEEP-live-results.json](experiments/data/CAPABILITY-SWEEP-live-results.json);
+  20 committed receipts copied as `experiments/receipts/CAPSWEEP-*.json`;
+  report [M2-RESIDUALS-LIVE.md](experiments/M2-RESIDUALS-LIVE.md).
+- Probes (not evidence): `probe_sweep_failures 20261226T233505`,
+  `probe_visible_ops 20261226T233856` — verify needs a non-empty report path;
+  rename/delete/comments/monitor shapes documented in the report.
+
 ## 2. Verified capabilities and their evidence
 
 From `registry/evidence/*.json` (checked by `gxw3ctl caps --check`; 8 of 56

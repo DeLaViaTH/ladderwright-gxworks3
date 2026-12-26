@@ -105,21 +105,34 @@ def locks_dir():
 
 
 def _pid_alive(pid):
+    """True only for a live process (GetExitCodeProcess == STILL_ACTIVE).
+
+    OpenProcess alone keeps returning a valid handle for a terminated process
+    whose handle is still held by a parent, so liveness must check the exit
+    code; otherwise a dead daemon could be treated as running.
+    """
     if not pid:
         return False
     try:
-        import ctypes
-        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
-        if not handle:
-            return False
-        ctypes.windll.kernel32.CloseHandle(handle)
+        if os.name == "nt":
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.OpenProcess(0x1000, False, int(pid))
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_ulong(0)
+                if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return False
+                return code.value == 259  # STILL_ACTIVE
+            finally:
+                kernel32.CloseHandle(handle)
+        os.kill(int(pid), 0)
         return True
+    except (OSError, ValueError, TypeError):
+        return False
     except Exception:  # noqa: BLE001
-        try:
-            os.kill(int(pid), 0)
-            return True
-        except OSError:
-            return False
+        return False
 
 
 def read_daemon():
@@ -239,6 +252,10 @@ class SessionDaemon:
         self.port = None
         self._running = True
         self.host_pid = None
+        # {"pid", "port", "token"} of the reconnectable listening host owned by
+        # this daemon; persisted in daemon.json so a restarted daemon can
+        # re-attach the still-open host after an abrupt daemon death.
+        self.host_endpoint = None
         self.started_at = None
         self.recovered = None
 
@@ -276,6 +293,7 @@ class SessionDaemon:
         self.gx = None
         self.host = None
         self.host_pid = None
+        self.host_endpoint = None
         self.host_dead_reason = str(reason) if reason else "host failed"
         with self._state_lock:
             for row in self.sessions.values():
@@ -325,11 +343,18 @@ class SessionDaemon:
             kwargs = {}
             if self.host_exe:
                 kwargs["exe"] = self.host_exe
+            # The daemon's own host listens on a loopback port and accepts a
+            # fresh authenticated client after its current client disconnects
+            # (--reaccept).  The endpoint is recorded in daemon.json so the next
+            # daemon can re-attach the host and its open projects after an
+            # abrupt daemon death.
+            portfile = os.path.join(sessions_dir(), "host_%d.port" % os.getpid())
             from .host import Host
-            host = Host(**kwargs)
+            host = Host(serve=True, portfile=portfile, **kwargs)
             self.host = host
             self.gx = GxWorks3(host=host)
             self.host_pid = host.pid
+            self.host_endpoint = getattr(host, "endpoint", None)
             self.host_dead_reason = None
         return self.gx
 
@@ -355,6 +380,7 @@ class SessionDaemon:
         """
         rows = []
         for sid, row in list(self.sessions.items()):
+            project = row.get("project")
             item = {"session_id": sid,
                     "project_path": row.get("project_path"),
                     "canonical_path": row.get("canonical_path"),
@@ -362,7 +388,14 @@ class SessionDaemon:
                     "mode": row.get("mode"),
                     "readonly": row.get("readonly"),
                     "started_at": row.get("started_at"),
-                    "host_pid": row.get("host_pid")}
+                    "host_pid": row.get("host_pid"),
+                    "lock_acquired": row.get("lock_acquired"),
+                    # The host's project-handle id is what a restarted daemon
+                    # needs to re-attach this open project in the live host.
+                    "host_project_id": getattr(project, "id", None),
+                    "attached": bool(getattr(project, "attached", False)),
+                    "sim_owner": bool(getattr(project, "_sim_owner", False)),
+                    "target": row.get("target")}
             inflight = row.get("inflight")
             if isinstance(inflight, dict) and inflight:
                 item["inflight"] = {cid: dict(call)
@@ -385,6 +418,7 @@ class SessionDaemon:
             info = {"schema": SCHEMA, "port": self.port, "pid": os.getpid(),
                     "token": self.token, "started_at": self.started_at,
                     "idle_timeout": self.idle_timeout, "host_pid": self.host_pid,
+                    "host_endpoint": self.host_endpoint,
                     "recovered": self.recovered,
                     "sessions": sessions}
             try:
@@ -1095,8 +1129,10 @@ class SessionDaemon:
     def serve(self):
         import secrets
         self.token = secrets.token_urlsafe(24)
+        raw_previous = self._raw_previous_registry()
         stale_locks = cleanup_stale_locks()
-        previous = self._previous_registry()
+        previous = (self._sanitize_previous(raw_previous)
+                    if raw_previous is not None else None)
         self.server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self.server.bind(("127.0.0.1", 0))
@@ -1107,6 +1143,13 @@ class SessionDaemon:
                      "orphan_sessions": (previous or {}).get("sessions") or []}
         self.started_at = state.now_iso()
         self.recovered = recovered
+        # Re-attach the previous daemon's still-open listening host (if any)
+        # BEFORE writing our registry, so the adopted session ids and host pid
+        # are what new clients see.  This is an adoption of an open host +
+        # its projects, not a replay of the dead daemon's queued calls.
+        reattached = self._try_reattach_host(raw_previous)
+        if reattached:
+            recovered["host_reattach"] = reattached
         self._write_registry()
         try:
             while self._running:
@@ -1125,8 +1168,8 @@ class SessionDaemon:
             self._shutdown()
 
     @staticmethod
-    def _previous_registry():
-        """The previous daemon.json content if it looks like a crashed daemon."""
+    def _raw_previous_registry():
+        """Raw previous daemon.json content if it looks like a crashed daemon."""
         path = daemon_path()
         if not os.path.isfile(path):
             return None
@@ -1137,8 +1180,180 @@ class SessionDaemon:
             return {"unreadable": True}
         if _pid_alive(info.get("pid")):
             return None
-        info.pop("token", None)
         return info
+
+    @staticmethod
+    def _sanitize_previous(info):
+        """The previous registry without daemon/host tokens (for recovery output)."""
+        if not isinstance(info, dict):
+            return info
+        safe = json.loads(json.dumps(info))
+        safe.pop("token", None)
+        endpoint = safe.get("host_endpoint")
+        if isinstance(endpoint, dict):
+            endpoint.pop("token", None)
+        return safe
+
+    @classmethod
+    def _previous_registry(cls):
+        """The previous daemon.json content if it looks like a crashed daemon."""
+        raw = cls._raw_previous_registry()
+        return cls._sanitize_previous(raw) if raw is not None else None
+
+    @staticmethod
+    def _close_orphan_endpoint(ep):
+        """Best effort cleanup of an orphan listening host we do not adopt."""
+        pid = ep.get("pid")
+        try:
+            from .host import Host
+            host = Host(port=int(ep["port"]), token=ep.get("token"),
+                        adopted_pid=int(pid) if pid else None, use_env_port=False)
+        except Exception as exc:  # noqa: BLE001
+            from .host import _child_pids, _pid_running, _terminate_pid
+            if pid and _pid_running(pid):
+                children = [child for child, _name in _child_pids(pid)]
+                cleaned = bool(_terminate_pid(pid))
+                for child in children:
+                    if _pid_running(child):
+                        _terminate_pid(child)
+                return {"terminated": cleaned}
+            return {"terminated": False, "error": str(exc)[:200]}
+        try:
+            host.close()
+        except Exception:  # noqa: BLE001
+            pass
+        return {"shutdown_sent": True}
+
+    def _try_reattach_host(self, raw):
+        """Re-attach the previous daemon's open host and sessions (if safe).
+
+        The previous daemon's host runs in listening ``--reaccept`` mode and
+        keeps the COM project handles open while the daemon is dead.  When the
+        host pid is still alive and the recorded sessions carry their
+        ``host_project_id``, the new daemon connects to that host, rebuilds
+        the ``Project`` handles, re-acquires writer locks (the stale locks were
+        removed by ``cleanup_stale_locks``) and adopts the sessions.  A session
+        that had an in-flight call is adopted as ``unknown`` (its caller is
+        gone and the op may or may not have reached GX); its queued/running
+        call entries are kept in ``reattached_inflight`` for inspection.
+        """
+        if not isinstance(raw, dict):
+            return None
+        ep = raw.get("host_endpoint")
+        if not isinstance(ep, dict):
+            return None
+        pid = ep.get("pid")
+        port = ep.get("port")
+        token = ep.get("token")
+        if not (pid and port and token):
+            return None
+        if not _pid_alive(pid):
+            return {"reattached": False, "host_pid": pid,
+                    "reason": "orphan host pid is not running"}
+        rows = raw.get("sessions") or []
+        rows = [row for row in rows if isinstance(row, dict)]
+        if not rows:
+            cleaned = self._close_orphan_endpoint(ep)
+            return {"reattached": False, "host_pid": pid,
+                    "reason": "no orphan sessions", "cleaned": cleaned}
+        for row in rows:
+            if not row.get("session_id") or not row.get("host_project_id"):
+                cleaned = self._close_orphan_endpoint(ep)
+                return {"reattached": False, "host_pid": pid,
+                        "reason": "orphan session lacks host_project_id",
+                        "cleaned": cleaned}
+            path = row.get("project_path")
+            canonical = row.get("canonical_path")
+            if not path or not canonical or state.canonical_path(path) != canonical:
+                cleaned = self._close_orphan_endpoint(ep)
+                return {"reattached": False, "host_pid": pid,
+                        "reason": "orphan session path mismatch",
+                        "cleaned": cleaned}
+        from .api import GxWorks3, Project
+        try:
+            from .host import Host
+            host = Host(port=int(port), token=token, adopted_pid=int(pid),
+                        use_env_port=False)
+            gx = GxWorks3(host=host)
+        except Exception as exc:  # noqa: BLE001
+            return {"reattached": False, "host_pid": pid,
+                    "reason": "connect failed: %s: %s"
+                              % (type(exc).__name__, str(exc)[:300])}
+        adopted_rows = {}
+        acquired = []
+        try:
+            for row in rows:
+                sid = row["session_id"]
+                readonly = bool(row.get("readonly"))
+                attached = bool(row.get("attached", False))
+                target = row.get("target") or "project"
+                project = Project(host, row["host_project_id"],
+                                  row.get("project_path"), attached=attached,
+                                  readonly=readonly, session=gx)
+                project._sim_owner = bool(row.get("sim_owner", False)) or \
+                    target == "simulator"
+                lock_acquired = False
+                if (not readonly) or row.get("lock_acquired"):
+                    # The dead daemon's stale lock was removed; a writer
+                    # session owns its per-project lock again after adoption.
+                    acquire_lock(row["project_path"], sid)
+                    lock_acquired = True
+                    acquired.append((sid, row["project_path"]))
+                inflight = row.get("inflight")
+                if not isinstance(inflight, dict):
+                    inflight = {}
+                sha = row.get("sha256")
+                if not sha and os.path.isfile(row["project_path"]):
+                    sha = state.sha256_file(row["project_path"])
+                new_row = {
+                    "session_id": sid,
+                    "project_path": row["project_path"],
+                    "canonical_path": row["canonical_path"],
+                    "sha256": sha,
+                    "mode": row.get("mode") or ("readonly" if readonly else "copy"),
+                    "owner": {"host_pid": int(pid), "daemon_pid": os.getpid(),
+                              "created_by": "gx3d-reattach"},
+                    "host_pid": int(pid),
+                    "target": target,
+                    "target_binding": {"mode": target,
+                                       "path": row["canonical_path"],
+                                       "real_plc": False},
+                    "started_at": row.get("started_at") or state.now_iso(),
+                    "state": "unknown" if inflight else "open",
+                    "readonly": readonly,
+                    "attached": attached,
+                    "lock_acquired": lock_acquired,
+                    "project": project,
+                    "reattached_at": state.now_iso(),
+                }
+                if inflight:
+                    new_row["reattached_inflight"] = {
+                        cid: dict(call) for cid, call in inflight.items()}
+                adopted_rows[sid] = new_row
+        except Exception as exc:  # noqa: BLE001
+            for _sid, path in acquired:
+                release_lock(path)
+            for row in adopted_rows.values():
+                try:
+                    row["project"].close()
+                except Exception:  # noqa: BLE001
+                    pass
+            try:
+                host.close()
+            except Exception:  # noqa: BLE001
+                pass
+            return {"reattached": False, "host_pid": pid,
+                    "reason": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+        self.host = host
+        self.gx = gx
+        self.host_pid = int(pid)
+        self.host_endpoint = {"pid": int(pid), "port": int(port), "token": token}
+        with self._state_lock:
+            self.sessions.update(adopted_rows)
+        return {"reattached": True, "host_pid": int(pid), "port": int(port),
+                "sessions": sorted(adopted_rows),
+                "states": {sid: row["state"]
+                           for sid, row in adopted_rows.items()}}
 
     def _serve_conn(self, conn):
         response = self._serve_client(conn)

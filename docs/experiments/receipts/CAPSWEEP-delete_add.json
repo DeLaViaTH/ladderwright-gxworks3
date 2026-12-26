@@ -1,0 +1,337 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T164643Z-9b3ac9",
+  "ts": "2026-12-26T23:46:59+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "42b5aa2ec23a6427d400f810dbce659e04066e13d312296ccd2dab7a3339ee7f"
+  },
+  "op": "add_st_pou",
+  "level": "C1",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\delete.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226t234536\\delete.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "186d78db77c7bd6c2de89321635e514557a4181350f352ea36b47488a7aeae70"
+  },
+  "after": {
+    "file_sha256": "1b50ab6d48f19408a29cf1811730786a495cc2783ec09684fe623ff07dd46be0",
+    "flags": {
+      "compiled": true,
+      "modified": false
+    },
+    "state_hash": "320279449e6e4cebf3196d6bf30a59b20ddcbf77bb332cf4cc67dab2c3e47662"
+  },
+  "payload": {
+    "kind": "xml",
+    "sha256": "f3d973bdfd8f03a4ce5a601fdf4aa4ef0ec3f0813e3acfe8c5d3ffb92dafef80",
+    "bytes": 4170,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "payload_validator_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "import_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_errors",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "rebuild_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "check_warnings",
+      "want": 0,
+      "got": 0,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "content_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "pou_FB_DelCap_present",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "body_FB_DelCap_st",
+      "want": "LampOut := LampIn;",
+      "got": "LampOut := LampIn;",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "body_FB_DelCap_nonempty",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "labels_FB_DelCap_present",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_exists",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "saved_file_changed",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": false
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "offline_fingerprint",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {
+    "equal": false,
+    "added": [
+      "pou:FB_DelCap",
+      "project:projectFolders"
+    ],
+    "removed": [],
+    "changed": [],
+    "areas": {
+      "pous": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      },
+      "comments": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "labels": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "sdts": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "tasks": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "settings": {
+        "added": 1,
+        "removed": 0,
+        "changed": 0
+      }
+    },
+    "changed_areas": [
+      "pous",
+      "settings"
+    ]
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "import",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0
+    },
+    {
+      "name": "rebuild",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "check_warnings": 0
+    },
+    {
+      "name": "verify",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "save",
+      "level": "C1",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "cold_reopen",
+      "level": "C0",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "92d435b167370936ac4195a1da3eb5fd8fe87e2299623587605cb7121f138df9",
+    "diff": "equal",
+    "canonical_sha256": "acc736c87ce5228956e24c93091441c0c93ec4a2e9c465cc8f5fe4e8845c0727",
+    "diff_summary": {
+      "equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "areas": {
+        "pous": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "comments": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "labels": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "sdts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "tasks": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        },
+        "settings": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "changed_areas": []
+    },
+    "errors": []
+  },
+  "offline_verify": {
+    "level": "zip_config_stdb",
+    "ok": true,
+    "sha256": "1b50ab6d48f19408a29cf1811730786a495cc2783ec09684fe623ff07dd46be0",
+    "fingerprint": {
+      "ok": true,
+      "level": "zip_config_stdb",
+      "sha256": "1b50ab6d48f19408a29cf1811730786a495cc2783ec09684fe623ff07dd46be0",
+      "unit": "FX5U",
+      "unit_id": "528",
+      "title": "Coffe",
+      "progress_errors": null,
+      "progress_warnings": null,
+      "stdb_count": 1
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\917e387ab788\\rolling\\delete.20261226T164642232762Z.3b6698f5.gx3",
+    "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "size": 506403,
+    "lkg": true,
+    "kind": "rolling",
+    "lkg_path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\917e387ab788\\last_known_good\\delete.20261226T164659854426Z.1b50ab6d.gx3"
+  },
+  "artifacts": {
+    "export_before": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\delete_add\\export_before.xml",
+    "payload": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\delete_add\\payload.xml",
+    "export_after": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\delete_add\\export_after.xml"
+  },
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": false,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 16.307,
+  "persisted": true,
+  "canonical_sha256": "acc736c87ce5228956e24c93091441c0c93ec4a2e9c465cc8f5fe4e8845c0727"
+}

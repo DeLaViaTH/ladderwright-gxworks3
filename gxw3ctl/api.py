@@ -560,13 +560,32 @@ class Project:
         return result
 
     def verify(self, other_path, report_dir="", source_header="", destination_header=""):
-        return self._call(
-            "verify",
-            other_path=os.path.abspath(other_path),
-            report_dir=report_dir,
-            source_header=source_header,
-            destination_header=destination_header,
-        )
+        """Compare the project against another project file (read-only).
+
+        GX Works3 1.130's ``SimpleVerifyProject`` returns rc 0x1001 when the
+        report path is empty (live probe 20261226T233505: an empty report path
+        fails, a temp file path succeeds with ``identical`` true).  The default
+        empty ``report_dir`` therefore uses a temporary report file which is
+        removed after the call; pass an explicit path to keep the report.
+        """
+        other = os.path.abspath(other_path)
+        if report_dir:
+            return self._call(
+                "verify",
+                other_path=other,
+                report_dir=report_dir,
+                source_header=source_header,
+                destination_header=destination_header,
+            )
+        with tempfile.TemporaryDirectory(prefix="gxw3_verify_") as td:
+            report = os.path.join(td, "verify_report.txt")
+            return self._call(
+                "verify",
+                other_path=other,
+                report_dir=report,
+                source_header=source_header,
+                destination_header=destination_header,
+            )
 
     def error_message(self, code):
         return self._call("error_message", code=int(code)).get("message")

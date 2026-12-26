@@ -1,0 +1,1112 @@
+{
+  "ts": "2026-12-26T23:42:28+07:00",
+  "script": "live_cli_modes.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host; isolated GX3_STATE_DIR)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "state_dir": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\state",
+  "steps": {
+    "p1_info": {
+      "args": [
+        "info",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_info.gx3"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "info",
+        "data": {
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "pous": [
+            "ProgPou"
+          ],
+          "global_labels": [
+            "Global"
+          ],
+          "sdts": []
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": "",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [],
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "daemon_after": null
+    },
+    "p1_verify": {
+      "args": [
+        "verify",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_verify_a.gx3",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_verify_b.gx3"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "verify",
+        "data": {
+          "identical": true
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": "",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [],
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "daemon_after": null
+    },
+    "p1_read_ladder": {
+      "args": [
+        "read-ladder",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_read.gx3",
+        "ProgPou"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "read-ladder",
+        "data": {
+          "kind": "program",
+          "statements": [
+            {
+              "type": "rung",
+              "instructions": [
+                "LD X1",
+                "OUT Y3"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD M1",
+                "MPS",
+                "ANI T2",
+                "OUT Y5",
+                "MRD"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T1",
+                "ANI T2",
+                "LD T13",
+                "ANI T14",
+                "ORB",
+                "ANB",
+                "OUT Y12",
+                "MPP",
+                "OUT T1 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T1",
+                "OUT T2 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T2",
+                "OUT T3 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T3",
+                "OUT T4 K50"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T4",
+                "OUT T5 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T5",
+                "OUT T6 K70"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T6",
+                "OUT T7 K30"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T7",
+                "OUT T8 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T8",
+                "OUT T9 K15"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T9",
+                "OUT T10 K25"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T10",
+                "OUT T11 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T11",
+                "OUT T12 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T12",
+                "OUT T13 K40"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T13",
+                "OUT T14 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T14",
+                "OUT T15 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T3",
+                "ANI T4",
+                "OUT Y6"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T5",
+                "ANI T6",
+                "OUT Y4"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T7",
+                "ANI T8",
+                "OUT Y2"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T9",
+                "ANI T10",
+                "OUT Y1"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T11",
+                "ANI T12",
+                "OUT Y0"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T15",
+                "RST M1",
+                "END"
+              ]
+            }
+          ],
+          "rungs": 23,
+          "comments": 0,
+          "pou": "ProgPou",
+          "flat": false
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": "   LD T11\n    OUT T12 K20\n    LD T12\n    OUT T13 K40\n    LD T13\n    OUT T14 K10\n    LD T14\n    OUT T15 K10\n    LD T3\n    ANI T4\n    OUT Y6\n    LD T5\n    ANI T6\n    OUT Y4\n    LD T7\n    ANI T8\n    OUT Y2\n    LD T9\n    ANI T10\n    OUT Y1\n    LD T11\n    ANI T12\n    OUT Y0\n    LD T15\n    RST M1\n    END\n",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [],
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "daemon_after": null
+    },
+    "p1_fail_after_open": {
+      "args": [
+        "read-ladder",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_read.gx3",
+        "NoSuchPou"
+      ],
+      "returncode": 2,
+      "envelope": {
+        "ok": false,
+        "command": "read-ladder",
+        "data": {},
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": {
+          "code": "INVALID_INPUT",
+          "gx_code": null,
+          "stage": "input",
+          "message": "KeyError: 'POU not found in XML: NoSuchPou'",
+          "remediation": "fix the arguments and retry",
+          "retriable": false,
+          "details": {}
+        }
+      },
+      "error": {
+        "code": "INVALID_INPUT",
+        "gx_code": null,
+        "stage": "input",
+        "message": "KeyError: 'POU not found in XML: NoSuchPou'",
+        "remediation": "fix the arguments and retry",
+        "retriable": false,
+        "details": {}
+      },
+      "stderr_tail": "",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [],
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "daemon_after": null
+    },
+    "p2_session_start": {
+      "args": [
+        "session",
+        "start"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "started": true,
+          "pid": 25112,
+          "port": 10687,
+          "log": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\state\\sessions\\daemon.log",
+          "launcher_pid": 848,
+          "recovered": {
+            "stale_daemon": null,
+            "stale_locks": [],
+            "orphan_sessions": []
+          }
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    },
+    "p2_session_open": {
+      "args": [
+        "session",
+        "open",
+        "--project",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "session_id": "s-30e8e20dc010",
+          "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+          "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226t234228\\cli_daemon.gx3",
+          "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+          "mode": "copy",
+          "owner": {
+            "host_pid": 26300,
+            "daemon_pid": 25112,
+            "created_by": "gx3d"
+          },
+          "host_pid": 26300,
+          "target": "project",
+          "target_binding": {
+            "mode": "project",
+            "path": "d:\\deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226t234228\\cli_daemon.gx3",
+            "real_plc": false
+          },
+          "started_at": "2026-12-26T23:44:40+07:00",
+          "state": "open",
+          "readonly": false,
+          "lock_acquired": true
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    },
+    "p2_session_list": {
+      "args": [
+        "session",
+        "list"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "sessions": [
+            {
+              "session_id": "s-30e8e20dc010",
+              "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+              "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226t234228\\cli_daemon.gx3",
+              "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+              "mode": "copy",
+              "owner": {
+                "host_pid": 26300,
+                "daemon_pid": 25112,
+                "created_by": "gx3d"
+              },
+              "host_pid": 26300,
+              "target": "project",
+              "target_binding": {
+                "mode": "project",
+                "path": "d:\\deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226t234228\\cli_daemon.gx3",
+                "real_plc": false
+              },
+              "started_at": "2026-12-26T23:44:40+07:00",
+              "state": "open",
+              "readonly": false,
+              "lock_acquired": true
+            }
+          ]
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    },
+    "p2_session_status": {
+      "args": [
+        "session",
+        "status"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "daemon": {
+            "schema": "gx3.session/1",
+            "port": 10687,
+            "pid": 25112,
+            "token": "b4KD_f4Pua9ov4e7MzT3JeFnMjBwb3l9",
+            "started_at": "2026-12-26T23:44:33+07:00",
+            "idle_timeout": 900.0,
+            "host_pid": 26300,
+            "host_endpoint": {
+              "pid": 26300,
+              "port": 10691,
+              "token": "CxYX-vPP__LnwyBorfHQtGXcJLhw9XD_"
+            },
+            "recovered": {
+              "stale_daemon": null,
+              "stale_locks": [],
+              "orphan_sessions": []
+            },
+            "sessions": [
+              {
+                "session_id": "s-30e8e20dc010",
+                "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+                "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226t234228\\cli_daemon.gx3",
+                "state": "open",
+                "mode": "copy",
+                "readonly": false,
+                "started_at": "2026-12-26T23:44:40+07:00",
+                "host_pid": 26300,
+                "lock_acquired": true,
+                "host_project_id": "2856000000000000540e77010000000000000000000000000100000000000000",
+                "attached": false,
+                "sim_owner": false,
+                "target": "project"
+              }
+            ]
+          },
+          "ping": {
+            "pong": true,
+            "pid": 25112,
+            "sessions": 1,
+            "host_pid": 26300,
+            "idle_timeout": 900.0,
+            "inflight": []
+          }
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    },
+    "p2_direct_info": {
+      "args": [
+        "info",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_info.gx3"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "info",
+        "data": {
+          "plc_type": {
+            "name": "FX5U",
+            "series": 11,
+            "type": 528
+          },
+          "flags": {
+            "compiled": true,
+            "modified": false
+          },
+          "pous": [
+            "ProgPou"
+          ],
+          "global_labels": [
+            "Global"
+          ],
+          "sdts": []
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": "",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [
+        "bedb0d35ad7ea14c.lock"
+      ],
+      "daemon_ping": true
+    },
+    "p2_direct_read_ladder": {
+      "args": [
+        "read-ladder",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_read.gx3",
+        "ProgPou"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "read-ladder",
+        "data": {
+          "kind": "program",
+          "statements": [
+            {
+              "type": "rung",
+              "instructions": [
+                "LD X1",
+                "OUT Y3"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD M1",
+                "MPS",
+                "ANI T2",
+                "OUT Y5",
+                "MRD"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T1",
+                "ANI T2",
+                "LD T13",
+                "ANI T14",
+                "ORB",
+                "ANB",
+                "OUT Y12",
+                "MPP",
+                "OUT T1 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T1",
+                "OUT T2 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T2",
+                "OUT T3 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T3",
+                "OUT T4 K50"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T4",
+                "OUT T5 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T5",
+                "OUT T6 K70"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T6",
+                "OUT T7 K30"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T7",
+                "OUT T8 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T8",
+                "OUT T9 K15"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T9",
+                "OUT T10 K25"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T10",
+                "OUT T11 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T11",
+                "OUT T12 K20"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T12",
+                "OUT T13 K40"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T13",
+                "OUT T14 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T14",
+                "OUT T15 K10"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T3",
+                "ANI T4",
+                "OUT Y6"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T5",
+                "ANI T6",
+                "OUT Y4"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T7",
+                "ANI T8",
+                "OUT Y2"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T9",
+                "ANI T10",
+                "OUT Y1"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T11",
+                "ANI T12",
+                "OUT Y0"
+              ]
+            },
+            {
+              "type": "rung",
+              "instructions": [
+                "LD T15",
+                "RST M1",
+                "END"
+              ]
+            }
+          ],
+          "rungs": 23,
+          "comments": 0,
+          "pou": "ProgPou",
+          "flat": false
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": "   LD T11\n    OUT T12 K20\n    LD T12\n    OUT T13 K40\n    LD T13\n    OUT T14 K10\n    LD T14\n    OUT T15 K10\n    LD T3\n    ANI T4\n    OUT Y6\n    LD T5\n    ANI T6\n    OUT Y4\n    LD T7\n    ANI T8\n    OUT Y2\n    LD T9\n    ANI T10\n    OUT Y1\n    LD T11\n    ANI T12\n    OUT Y0\n    LD T15\n    RST M1\n    END\n",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [
+        "bedb0d35ad7ea14c.lock"
+      ],
+      "daemon_ping": true
+    },
+    "p2_direct_fail_after_open": {
+      "args": [
+        "read-ladder",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_read.gx3",
+        "NoSuchPou"
+      ],
+      "returncode": 2,
+      "envelope": {
+        "ok": false,
+        "command": "read-ladder",
+        "data": {},
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": {
+          "code": "INVALID_INPUT",
+          "gx_code": null,
+          "stage": "input",
+          "message": "KeyError: 'POU not found in XML: NoSuchPou'",
+          "remediation": "fix the arguments and retry",
+          "retriable": false,
+          "details": {}
+        }
+      },
+      "error": {
+        "code": "INVALID_INPUT",
+        "gx_code": null,
+        "stage": "input",
+        "message": "KeyError: 'POU not found in XML: NoSuchPou'",
+        "remediation": "fix the arguments and retry",
+        "retriable": false,
+        "details": {}
+      },
+      "stderr_tail": "",
+      "processes_gone": true,
+      "leftover_processes": [],
+      "locks_after": [
+        "bedb0d35ad7ea14c.lock"
+      ],
+      "daemon_ping": true
+    },
+    "p2_direct_locked_copy": {
+      "args": [
+        "info",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+      ],
+      "returncode": 2,
+      "envelope": {
+        "ok": false,
+        "command": "info",
+        "data": {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": null,
+        "error": {
+          "code": "PROJECT_LOCKED_BY_USER",
+          "gx_code": null,
+          "stage": "preflight",
+          "message": "project is locked by another process: D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+          "remediation": "close the GUI project, or work on a copy",
+          "retriable": false,
+          "details": {
+            "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+          }
+        }
+      },
+      "error": {
+        "code": "PROJECT_LOCKED_BY_USER",
+        "gx_code": null,
+        "stage": "preflight",
+        "message": "project is locked by another process: D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+        "remediation": "close the GUI project, or work on a copy",
+        "retriable": false,
+        "details": {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+        }
+      },
+      "stderr_tail": ""
+    },
+    "p2_session_close": {
+      "args": [
+        "session",
+        "close",
+        "--project",
+        "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "closed": [
+            "s-30e8e20dc010"
+          ]
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    },
+    "p2_session_stop": {
+      "args": [
+        "session",
+        "stop"
+      ],
+      "returncode": 0,
+      "envelope": {
+        "ok": true,
+        "command": "session",
+        "data": {
+          "outcome": "committed",
+          "stopped": true,
+          "pid": 25112
+        },
+        "checks": [],
+        "warnings": [],
+        "steps": [],
+        "receipt": {
+          "run_id": null,
+          "path": null
+        },
+        "error": null
+      },
+      "error": {},
+      "stderr_tail": ""
+    }
+  },
+  "checks": {
+    "p1_info_exit": true,
+    "p1_info_no_leftover_process": true,
+    "p1_info_no_lock": true,
+    "p1_info_no_daemon_started": true,
+    "p1_verify_exit": true,
+    "p1_verify_no_leftover_process": true,
+    "p1_verify_no_lock": true,
+    "p1_verify_no_daemon_started": true,
+    "p1_read_ladder_exit": true,
+    "p1_read_ladder_no_leftover_process": true,
+    "p1_read_ladder_no_lock": true,
+    "p1_read_ladder_no_daemon_started": true,
+    "p1_fail_after_open_exit": true,
+    "p1_fail_after_open_no_leftover_process": true,
+    "p1_fail_after_open_no_lock": true,
+    "p1_fail_after_open_no_daemon_started": true,
+    "p1_fail_after_open_structured_error": true,
+    "p1_clean_locks": true,
+    "p1_no_daemon_created": true,
+    "p2_session_start_ok": true,
+    "p2_session_open_ok": true,
+    "p2_lock_held": true,
+    "p2_session_list_ok": true,
+    "p2_session_status_ok": true,
+    "p2_direct_info_exit": true,
+    "p2_direct_info_no_new_process": true,
+    "p2_direct_info_daemon_untouched": true,
+    "p2_direct_info_daemon_lock_kept": true,
+    "p2_direct_read_ladder_exit": true,
+    "p2_direct_read_ladder_no_new_process": true,
+    "p2_direct_read_ladder_daemon_untouched": true,
+    "p2_direct_read_ladder_daemon_lock_kept": true,
+    "p2_direct_fail_after_open_exit": true,
+    "p2_direct_fail_after_open_no_new_process": true,
+    "p2_direct_fail_after_open_daemon_untouched": true,
+    "p2_direct_fail_after_open_daemon_lock_kept": true,
+    "p2_locked_copy_refused": true,
+    "p2_session_close_ok": true,
+    "p2_lock_released": true,
+    "p2_session_stop_ok": true,
+    "p2_daemon_stopped": true,
+    "p2_host_stopped": true,
+    "p2_gx_children_gone": true,
+    "p2_no_lock_left": true,
+    "p2_no_process_left": true,
+    "p2_file_unchanged": true,
+    "source_unchanged": true,
+    "clean_daemon": true,
+    "clean_locks": true,
+    "clean_processes": true
+  },
+  "baseline_processes": [
+    [
+      5616,
+      "gxw3host.exe"
+    ]
+  ],
+  "baseline_locks": [],
+  "phase1_daemon_before": null,
+  "phase1_locks_before": [],
+  "fail_after_open_code": "INVALID_INPUT",
+  "phase1_locks_after": [],
+  "phase1_daemon_after": null,
+  "p2_daemon": {
+    "pid": 25112,
+    "port": 10687
+  },
+  "p2_open": {
+    "session_id": "s-30e8e20dc010",
+    "host_pid": 26300,
+    "lock_exists": true,
+    "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+  },
+  "p2_host_children": [
+    22056
+  ],
+  "p2_locked_copy_runs": {
+    "args": [
+      "info",
+      "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+    ],
+    "returncode": 2,
+    "envelope": {
+      "ok": false,
+      "command": "info",
+      "data": {
+        "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+      },
+      "checks": [],
+      "warnings": [],
+      "steps": [],
+      "receipt": null,
+      "error": {
+        "code": "PROJECT_LOCKED_BY_USER",
+        "gx_code": null,
+        "stage": "preflight",
+        "message": "project is locked by another process: D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+        "remediation": "close the GUI project, or work on a copy",
+        "retriable": false,
+        "details": {
+          "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+        }
+      }
+    },
+    "error": {
+      "code": "PROJECT_LOCKED_BY_USER",
+      "gx_code": null,
+      "stage": "preflight",
+      "message": "project is locked by another process: D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3",
+      "remediation": "close the GUI project, or work on a copy",
+      "retriable": false,
+      "details": {
+        "path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_cli_modes\\20261226T234228\\cli_daemon.gx3"
+      }
+    },
+    "stderr_tail": ""
+  },
+  "p2_cleanup": {
+    "daemon_pid": 25112,
+    "daemon_pid_alive": false,
+    "daemon_after": null,
+    "host_pid": 26300,
+    "host_pid_alive": false,
+    "gx_children": [
+      22056
+    ],
+    "gx_children_alive": [],
+    "locks": [],
+    "processes_gone": true,
+    "leftover_processes": [],
+    "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+  },
+  "source_sha_after": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "daemon_after": null,
+  "locks_after": [],
+  "processes_after": [],
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "clean_daemon",
+      "clean_locks",
+      "clean_processes",
+      "p1_clean_locks",
+      "p1_fail_after_open_exit",
+      "p1_fail_after_open_no_daemon_started",
+      "p1_fail_after_open_no_leftover_process",
+      "p1_fail_after_open_no_lock",
+      "p1_fail_after_open_structured_error",
+      "p1_info_exit",
+      "p1_info_no_daemon_started",
+      "p1_info_no_leftover_process",
+      "p1_info_no_lock",
+      "p1_no_daemon_created",
+      "p1_read_ladder_exit",
+      "p1_read_ladder_no_daemon_started",
+      "p1_read_ladder_no_leftover_process",
+      "p1_read_ladder_no_lock",
+      "p1_verify_exit",
+      "p1_verify_no_daemon_started",
+      "p1_verify_no_leftover_process",
+      "p1_verify_no_lock",
+      "p2_daemon_stopped",
+      "p2_direct_fail_after_open_daemon_lock_kept",
+      "p2_direct_fail_after_open_daemon_untouched",
+      "p2_direct_fail_after_open_exit",
+      "p2_direct_fail_after_open_no_new_process",
+      "p2_direct_info_daemon_lock_kept",
+      "p2_direct_info_daemon_untouched",
+      "p2_direct_info_exit",
+      "p2_direct_info_no_new_process",
+      "p2_direct_read_ladder_daemon_lock_kept",
+      "p2_direct_read_ladder_daemon_untouched",
+      "p2_direct_read_ladder_exit",
+      "p2_direct_read_ladder_no_new_process",
+      "p2_file_unchanged",
+      "p2_gx_children_gone",
+      "p2_host_stopped",
+      "p2_lock_held",
+      "p2_lock_released",
+      "p2_locked_copy_refused",
+      "p2_no_lock_left",
+      "p2_no_process_left",
+      "p2_session_close_ok",
+      "p2_session_list_ok",
+      "p2_session_open_ok",
+      "p2_session_start_ok",
+      "p2_session_status_ok",
+      "p2_session_stop_ok",
+      "source_unchanged"
+    ]
+  },
+  "finished": "2026-12-26T23:45:26+07:00"
+}

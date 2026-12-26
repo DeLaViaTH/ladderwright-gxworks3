@@ -1,0 +1,141 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T165248Z-df8d98",
+  "ts": "2026-12-26T23:52:48+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1
+  },
+  "op": "publish",
+  "level": "C2",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\publish_target.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226t234536\\publish_target.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "exists": true,
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "state_hash": null,
+    "size": 506403
+  },
+  "after": {
+    "exists": true,
+    "file_sha256": "04ee8ff5345f0df5d4b94b8fa81f99baab5801ca86f3e19ef4dbf5b7734c7e8b",
+    "state_hash": null,
+    "size": 540508
+  },
+  "payload": {
+    "kind": "publish",
+    "sha256": "04ee8ff5345f0df5d4b94b8fa81f99baab5801ca86f3e19ef4dbf5b7734c7e8b",
+    "bytes": 540508,
+    "no_change": false
+  },
+  "checks": [
+    {
+      "name": "run_outcome",
+      "want": "committed",
+      "got": "committed",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "cold_reopen",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "reverify_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "backup_sha",
+      "want": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "got": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "published_sha",
+      "want": "04ee8ff5345f0df5d4b94b8fa81f99baab5801ca86f3e19ef4dbf5b7734c7e8b",
+      "got": "04ee8ff5345f0df5d4b94b8fa81f99baab5801ca86f3e19ef4dbf5b7734c7e8b",
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "verify_run",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "backup_original",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "atomic_replace",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "hash_check",
+      "level": "C2",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    }
+  ],
+  "cold_reopen": {
+    "ok": true,
+    "export_sha256": "15ae33b4919b6b6bdea5f6403e58335d20754f60ff02c7e2fb6f342d58fc6b73",
+    "diff": null,
+    "canonical_sha256": "42ece7eac84f1f757081a19fa48a0d81e7364c1fb44d4cdeedf8d7e692f756f3",
+    "diff_summary": null,
+    "errors": []
+  },
+  "offline_verify": null,
+  "backup": {
+    "path": "C:\\Users\\natch\\AppData\\Local\\gx3host\\backups\\fa464f460d42\\rolling\\publish_target.20261226T165248738329Z.3b6698f5.gx3",
+    "sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "size": 506403,
+    "lkg": false,
+    "kind": "rolling"
+  },
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.015,
+  "published_from_run": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\runs\\publish_src_apply"
+}

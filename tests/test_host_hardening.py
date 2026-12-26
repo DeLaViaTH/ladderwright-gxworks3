@@ -147,6 +147,18 @@ class HostSourceHardeningTest(unittest.TestCase):
         self.assertIn("host authentication required", self.source)
         self.assertIn('hop == "hello"', self.source)
 
+    def test_reaccept_listen_loop_is_present_for_orphan_reattach(self):
+        self.assertIn("--reaccept", self.source)
+        self.assertIn("--reaccept requires --listen", self.source)
+        self.assertIn("ServeClient", self.source)
+        self.assertIn('while (true)', self.source)
+
+    def test_reaccept_tolerates_an_abrupt_client_disconnect(self):
+        # a killed daemon can surface as IOException/reset instead of EOF; the
+        # orphan host must keep listening instead of exiting (live 20261226T234046)
+        self.assertIn("if (!reaccept) throw;", self.source)
+        self.assertIn("A client that disconnects abruptly", self.source)
+
     def test_wrapper_passes_a_per_launch_token_and_hellos_on_shutdown(self):
         self.assertIn("--listen', $portFile, '--token', $token", self.wrapper)
         self.assertIn("$env:GXW3HOST_TOKEN = $token", self.wrapper)

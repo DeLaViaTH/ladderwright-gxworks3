@@ -210,8 +210,25 @@ GX_CATALOG = {
                             "poll is_simulating; reuse the owned simulator"),
     ("download", 0x1800): ("GX_MEMCARD_IN_LIST", "download list contains the MEMCARD entry",
                            "filter file_type 11 / drive 2 from the list"),
-    ("export", 0x1901): ("GX_EXPORT_WARNING", "ExportProjectXml returned a code but the file may be valid",
-                         "check the exported file before failing"),
+    ("export", 0x1901): ("GX_EXPORT_WARNING",
+                         "ExportProjectXml returned a MELSOFT application error "
+                         "(error_message 0x1901: 'A MELSOFT application error has occurred. "
+                         "Please restart.'); live 1.130/FX5U after a failed import state (E2c) "
+                         "and after RenameObject (capability sweep 20261226T232659) the file was "
+                         "not usable/absent",
+                         "restart GX Works3 / reopen a fresh hidden host; do not reuse the "
+                         "in-memory project state"),
+    ("*", 0x1901): ("GX_APP_ERROR",
+                    "MELSOFT application error (restart), code 0x1901",
+                    "restart GX Works3 / reopen a fresh hidden host"),
+    ("delete_object", 0x1902): ("GX_APP_ERROR",
+                                 "DeleteProjectViewObject returned a MELSOFT application error "
+                                 "(0x1902); live 1.130/FX5U sweep 20261226T232659: an imported "
+                                 "ST FB could not be deleted (object types 1/8 gave 0x1902, others "
+                                 "0x1001); object.delete is not usable on this build",
+                                 "restart GX Works3; do not rely on delete-object on 1.130/FX5U"),
+    ("*", 0x1902): ("GX_APP_ERROR", "MELSOFT application error (restart), code 0x1902",
+                    "restart GX Works3 / reopen a fresh hidden host"),
     ("import", 0x1903): ("GX_IMPORT_FAILED", "import failed (hr=0x1903). On 1.130/FX5U the live "
                          "trigger was a malformed payload (comment inside a rung); E1 showed a fresh "
                          "project WITHOUT PRM imports a valid payload with 0 errors",

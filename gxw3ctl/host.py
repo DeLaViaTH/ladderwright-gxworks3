@@ -1,6 +1,6 @@
 """Client for the x86 GX Works3 Open Interface host (Gxw3Host.exe).
 
-Two ways to reach a host:
+Ways to reach a host:
   * the host already listens on a loopback port (``GXW3HOST_PORT`` or ``port=``);
     a listening host started by ``gx3ctl.ps1`` additionally requires a
     per-launch handshake token, read from ``GXW3HOST_TOKEN`` and sent as the
@@ -10,21 +10,33 @@ Two ways to reach a host:
   * this process starts a host itself (needs a medium-integrity process and an
     ASCII exe path, because the hidden GX Works3 starts with that token/path);
     the host connects back to a private listener owned by this client, so no
-    handshake token is involved.
+    handshake token is involved;
+  * ``serve=True`` starts the host in the listening mode with ``--reaccept``:
+    the host stays reachable on a loopback port recorded in a port file and
+    accepts a new authenticated client after its current client disconnects.
+    The session daemon uses this mode so a restarted daemon can re-attach the
+    still-open host after an abrupt daemon death.
 
-Every request has a per-operation socket timeout.  A dead host or an I/O error
-raises :class:`HostError` (or :class:`Gx3Error` for timeout) — callers must not
-auto-retry a mutating call after that (outcome unknown).  ``close()`` shuts the
-host down gracefully and only falls back to killing the process *this object
-spawned* (never by image name).
+Every request has a per-operation deadline.  The transport reads with
+``select`` in short slices and polls the host process between slices, so a
+host process that dies while one of its GX children still holds the inherited
+socket is detected immediately (``HostError``) instead of waiting for the full
+per-op timeout.  A dead host or an I/O error raises :class:`HostError` (or
+:class:`Gx3Error` for a real timeout) — callers must not auto-retry a mutating
+call after that (outcome unknown).  ``close()`` shuts the host down gracefully
+and only falls back to killing the process *this object spawned* or adopted
+(never by image name).
 """
 from __future__ import annotations
 
 import json
 import os
+import select
+import secrets
 import shutil
 import socket
 import subprocess
+import tempfile
 import time
 
 from .errors import EXIT_HOST_UNREACHABLE, EXIT_TIMEOUT, Gx3Error
@@ -33,6 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_HOST_EXE = os.path.join(ROOT, "bin", "Gxw3Host.exe")
 INSTALL_DIR = os.path.join(os.environ.get("LOCALAPPDATA", ROOT), "gx3host")
 LOG_ROTATE_BYTES = 5 * 1024 * 1024
+POLL_SLICE = 0.05
 
 DEFAULT_TIMEOUTS = {
     "open": 90.0, "create": 90.0, "close": 60.0, "save": 180.0, "save_as": 180.0,
@@ -165,6 +178,32 @@ def _terminate_pid(pid, timeout=5.0):
         return False
 
 
+def _pid_running(pid):
+    """True only for a live process (GetExitCodeProcess == STILL_ACTIVE)."""
+    if not pid:
+        return False
+    try:
+        if os.name == "nt":
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.OpenProcess(0x1000, False, int(pid))
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_ulong(0)
+                if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return False
+                return code.value == 259
+            finally:
+                kernel32.CloseHandle(handle)
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _open_log(path):
     try:
         if os.path.isfile(path) and os.path.getsize(path) > LOG_ROTATE_BYTES:
@@ -181,38 +220,51 @@ def _open_log(path):
 
 class Host:
     def __init__(self, exe=None, log=None, startup_timeout=30.0, port=None,
-                 use_env_port=True):
+                 use_env_port=True, token=None, serve=False, portfile=None,
+                 adopted_pid=None):
         self._listener = None
         self._proc = None
         self._log = None
         self._closed = False
-        # A timeout / I/O error permanently breaks the rwb stream (CPython
-        # SocketIO latches after the first recv timeout), so a failed transport
-        # is retired instead of reused: ``_dead`` is separate from ``_closed``
-        # so close() can still reap the process and its GX children.
+        # A timeout / I/O error permanently breaks the transport: ``_dead`` is
+        # separate from ``_closed`` so close() can still reap the process and
+        # its GX children.
         self._dead = False
         self._dead_reason = None
         self._external = False
+        self._adopted = False
+        self._external_pid = None
         self.gx_children = []
         self.exe = None
         self.host_sha256 = None
         self.connected_via_port = None
         self.timeout = DEFAULT_TIMEOUT
-        if port is None and use_env_port:
+        self.port = None
+        self.token = None
+        self.portfile = None
+        self._buffer = b""
+        self._sock = None
+        self._stream = None
+        if port is None and use_env_port and not serve:
             env_port = os.environ.get("GXW3HOST_PORT")
             if env_port:
                 port = int(env_port)
-        if port is not None:
+        if port is not None and not serve:
+            # External port: a wrapper-owned host, or an adopted orphan host
+            # (``adopted_pid`` restores close()/abort() ownership of that host).
             self._external = True
+            if adopted_pid is not None:
+                self._adopted = True
+                self._external_pid = int(adopted_pid)
+            self.port = int(port)
             self.connected_via_port = int(port)
             try:
                 self._sock = socket.create_connection(("127.0.0.1", int(port)),
                                                       timeout=startup_timeout)
             except OSError as exc:
                 raise HostUnreachable("cannot connect to host port %s: %s" % (port, exc))
-            self._sock.settimeout(op_timeout("ping"))
-            self._stream = self._sock.makefile("rwb")
-            token = os.environ.get("GXW3HOST_TOKEN")
+            self._sock.settimeout(None)
+            token = token if token is not None else os.environ.get("GXW3HOST_TOKEN")
             if token:
                 self._authenticate(token, startup_timeout)
             return
@@ -226,12 +278,53 @@ class Host:
             self.host_sha256 = _sha256(exe)
         except OSError:
             self.host_sha256 = None
+        self.log_path = log or os.environ.get("GX3_HOST_LOG") or os.path.join(ROOT, "host.log")
+        self._log = _open_log(self.log_path)
+        if serve:
+            # Listening host that accepts a new authenticated client after its
+            # current client disconnects, so an orphan host can be re-attached.
+            self.token = token or secrets.token_urlsafe(24)
+            if portfile:
+                self.portfile = portfile
+            else:
+                fd, self.portfile = tempfile.mkstemp(prefix="gx3host_", suffix=".port")
+                os.close(fd)
+                try:
+                    os.remove(self.portfile)
+                except OSError:
+                    pass
+            self._proc = subprocess.Popen(
+                [exe, "--listen", self.portfile, "--token", self.token,
+                 "--reaccept"],
+                stdin=subprocess.DEVNULL,
+                stdout=self._log,
+                stderr=self._log,
+            )
+            listen_port = self._wait_portfile(startup_timeout)
+            try:
+                self._sock = socket.create_connection(("127.0.0.1", listen_port),
+                                                      timeout=startup_timeout)
+            except OSError as exc:
+                self._stop_process()
+                raise HostUnreachable(
+                    "cannot connect to listening host port %s: %s"
+                    % (listen_port, exc))
+            self.port = listen_port
+            self.connected_via_port = listen_port
+            self._sock.settimeout(None)
+            try:
+                self._authenticate(self.token, startup_timeout)
+            except Exception:
+                self._close_transport()
+                self._stop_process()
+                raise
+            self._remove_portfile()
+            return
+
         self._listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._listener.bind(("127.0.0.1", 0))
         self._listener.listen(1)
         listen_port = self._listener.getsockname()[1]
-        self.log_path = log or os.environ.get("GX3_HOST_LOG") or os.path.join(ROOT, "host.log")
-        self._log = _open_log(self.log_path)
         # The hidden GX process inherits these handles; a file is safe, a pipe is not.
         self._proc = subprocess.Popen(
             [exe, "--connect", str(listen_port)],
@@ -254,30 +347,116 @@ class Host:
         finally:
             self._listener.close()
             self._listener = None
-        self._sock.settimeout(op_timeout("ping"))
-        self._stream = self._sock.makefile("rwb")
+        self._sock.settimeout(None)
+
+    # -- transport -----------------------------------------------------------
+    def _wait_portfile(self, timeout):
+        deadline = time.monotonic() + float(timeout)
+        while time.monotonic() < deadline:
+            if self._proc is not None and self._proc.poll() is not None:
+                raise HostUnreachable("listening host exited before announcing its port")
+            try:
+                with open(self.portfile, encoding="utf-8") as handle:
+                    text = handle.read().strip()
+                if text:
+                    return int(text)
+            except (OSError, ValueError):
+                pass
+            time.sleep(0.05)
+        self._stop_process()
+        raise HostUnreachable("listening host did not announce its port within %.0fs"
+                              % timeout)
+
+    def _remove_portfile(self):
+        portfile = getattr(self, "portfile", None)
+        if portfile:
+            try:
+                os.remove(portfile)
+            except OSError:
+                pass
+            self.portfile = None
+
+    def _process_exit_reason(self, op):
+        """A reason string when the host process is gone, else None."""
+        if self._proc is not None:
+            if self._proc.poll() is not None:
+                return ("host process exited during %s (pid %s)"
+                        % (op, self._proc.pid))
+        elif self._external_pid:
+            if not _pid_running(self._external_pid):
+                return ("host process exited during %s (pid %s)"
+                        % (op, self._external_pid))
+        return None
+
+    def _send_request(self, req, wait):
+        data = json.dumps(req, ensure_ascii=False).encode("utf-8") + b"\n"
+        self._sock.settimeout(wait)
+        self._sock.sendall(data)
+        self._sock.settimeout(None)
+
+    def _read_line(self, wait, op):
+        """Read one newline-terminated UTF-8 line before the deadline.
+
+        Reads via ``select`` + ``recv`` in short slices and checks host process
+        liveness between slices (a host-only kill can leave the inherited
+        socket open in a GX child; the process check still notices at once).
+        """
+        deadline = time.monotonic() + float(wait)
+        sock = self._sock
+        while True:
+            index = self._buffer.find(b"\n")
+            if index >= 0:
+                line = self._buffer[:index + 1]
+                self._buffer = self._buffer[index + 1:]
+                return line
+            reason = self._process_exit_reason(op)
+            if reason:
+                raise HostError(reason)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise socket.timeout("timed out waiting for %s" % op)
+            try:
+                ready, _w, _x = select.select([sock], [], [],
+                                              min(POLL_SLICE, remaining))
+            except (OSError, ValueError) as exc:
+                raise HostError("host socket error during %s: %s" % (op, exc))
+            if not ready:
+                continue
+            try:
+                chunk = sock.recv(65536)
+            except OSError as exc:
+                raise HostError("host I/O error during %s: %s" % (op, exc))
+            if not chunk:
+                raise HostError("host exited during %s" % op)
+            self._buffer += chunk
 
     def _authenticate(self, token, timeout):
-        """Send the hello handshake a listening gx3ctl.ps1 host requires."""
+        """Send the hello handshake a listening host requires."""
         try:
-            self._sock.settimeout(float(timeout))
-            self._stream.write(
-                json.dumps({"op": "hello", "token": token}).encode("utf-8") + b"\n")
-            self._stream.flush()
-            line = self._stream.readline()
+            self._send_request({"op": "hello", "token": token}, float(timeout))
+            line = self._read_line(float(timeout), "hello")
             resp = json.loads(line.decode("utf-8")) if line else None
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, HostError) as exc:
             self._close_transport()
             raise HostUnreachable("host hello handshake failed: %s" % exc)
         if not isinstance(resp, dict) or not resp.get("ok"):
             self._close_transport()
             detail = resp.get("error") if isinstance(resp, dict) else "no response"
             raise HostUnreachable("host rejected the launch token: %s" % detail)
-        self._sock.settimeout(op_timeout("ping"))
 
     @property
     def pid(self):
-        return self._proc.pid if self._proc is not None else None
+        return self._proc.pid if self._proc is not None else self._external_pid
+
+    @property
+    def endpoint(self):
+        """Connection descriptor for adopting this host after a daemon crash."""
+        if not (self.port and self.token):
+            return None
+        pid = self.pid
+        if not pid:
+            return None
+        return {"pid": int(pid), "port": int(self.port), "token": self.token}
 
     @property
     def closed(self):
@@ -307,12 +486,12 @@ class Host:
     def abort(self, reason=None):
         """Cross-thread retirement: kill our host process first, then close.
 
-        A session worker may be blocked inside ``self._stream.readline()`` while
-        the host never answers; closing that buffered stream from the request
-        thread would block on the reader's buffer lock.  Terminating the host
-        process we spawned closes the peer socket ends and wakes the blocked
-        reader; only then is the stream closed.  Only this object's own process
-        and recorded GX children are terminated (never by image name).
+        A session worker may be blocked while the host never answers; closing
+        the stream from the request thread could block on the reader's buffer
+        lock.  Terminating the host process we spawned closes the peer socket
+        ends and wakes the blocked reader (with the slice reader it also ends
+        the wait at once).  Only this object's own process and recorded GX
+        children are terminated (never by image name).
         """
         if not self._dead:
             self._dead = True
@@ -325,14 +504,29 @@ class Host:
                 self._proc.wait(timeout=5)
             except (OSError, subprocess.TimeoutExpired):
                 self._stop_process()
+        elif self._adopted and self._external_pid:
+            self._terminate_adopted()
         self.cleanup_children()
         self._close_transport()
+        self._remove_portfile()
         if self._log is not None:
             try:
                 self._log.close()
             except OSError:
                 pass
             self._log = None
+
+    def _terminate_adopted(self):
+        """Terminate the adopted host process (and its GX children) by PID."""
+        pid = self._external_pid
+        if not pid:
+            return
+        children = [(p, name) for p, name in _child_pids(pid)]
+        if _pid_running(pid):
+            _terminate_pid(pid)
+        for child_pid, name in children:
+            if _pid_running(child_pid):
+                _terminate_pid(child_pid)
 
     def _close_transport(self):
         for name in ("_stream", "_sock"):
@@ -358,7 +552,8 @@ class Host:
 
         A timeout or broken stream retires the host permanently: the request
         may have been executed by the host, but this client will never reuse
-        the latched stream (a later call raises immediately without writing).
+        a broken transport (a later call raises immediately without writing).
+        A dead host process is detected during the wait (host-only kill).
         """
         if self._closed:
             raise HostError("host is closed")
@@ -368,16 +563,17 @@ class Host:
         req.update(fields)
         wait = op_timeout(op, timeout)
         try:
-            self._sock.settimeout(wait)
-            self._stream.write(json.dumps(req, ensure_ascii=False).encode("utf-8") + b"\n")
-            self._stream.flush()
-            line = self._stream.readline()
+            self._send_request(req, wait)
+            line = self._read_line(wait, op)
         except socket.timeout:
             self._mark_dead("timeout during %s after %.0fs" % (op, wait))
             raise Gx3Error("HOST_TIMEOUT", "%s timed out after %.0fs" % (op, wait),
                            stage="host", exit_code=EXIT_TIMEOUT,
                            details={"op": op, "timeout_s": wait,
                                     "outcome_unknown_possible": True})
+        except HostError as exc:
+            self._mark_dead(str(exc))
+            raise
         except OSError as exc:
             self._mark_dead("I/O error during %s: %s" % (op, exc))
             raise HostError("host I/O error during %s: %s" % (op, exc))
@@ -412,29 +608,54 @@ class Host:
     def ping(self, timeout=10.0):
         return self.call("ping", timeout=timeout).get("data") or {}
 
+    def _shutdown_request(self, timeout):
+        """Ask the host to exit gracefully (only meaningful for hosts we own)."""
+        try:
+            self._send_request({"op": "shutdown"}, timeout)
+            self._read_line(timeout, "shutdown")
+            return True
+        except (OSError, HostError, ValueError):
+            return False
+
+    def _wait_pid_exit(self, pid, timeout):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if not _pid_running(pid):
+                return True
+            time.sleep(0.1)
+        return not _pid_running(pid)
+
     def close(self):
         if self._closed:
             return
         self._closed = True
-        if not self._external and not self._dead:
+        owns_connection = (not self._external) or self._adopted
+        if owns_connection and not self._dead:
             try:
-                self._sock.settimeout(op_timeout("shutdown"))
-                self._stream.write(b'{"op": "shutdown"}\n')
-                self._stream.flush()
-                self._stream.readline()
-            except (OSError, Gx3Error, ValueError):
+                self._shutdown_request(op_timeout("shutdown"))
+            except Exception:  # noqa: BLE001
                 pass
         self._close_transport()
-        if self._proc is not None:
+        if self._proc is not None and not getattr(self, "_external", False):
             try:
                 # A dead transport is not waited on for the full graceful period.
                 self._proc.wait(timeout=5 if self._dead else 30)
             except subprocess.TimeoutExpired:
                 # kill only the host process this object spawned (never by image name)
                 self._stop_process()
+        elif self._adopted and self._external_pid:
+            if not self._wait_pid_exit(self._external_pid, 5.0 if self._dead else 15.0):
+                # shutdown did not end the adopted host: terminate it by PID
+                # (and its GX children) so a re-attached host cannot be leaked.
+                self._terminate_adopted()
         self.cleanup_children()
+        self._remove_portfile()
         if self._log is not None:
-            self._log.close()
+            try:
+                self._log.close()
+            except OSError:
+                pass
+            self._log = None
 
     def snapshot_children(self):
         """Remember GX child PIDs of the host process we spawned."""
@@ -460,7 +681,7 @@ class Host:
             self.snapshot_children()
         killed = []
         for pid, name in list(self.gx_children):
-            if _pid_alive(pid):
+            if _pid_running(pid):
                 if _terminate_pid(pid):
                     killed.append({"pid": pid, "name": name})
                 else:
@@ -469,15 +690,7 @@ class Host:
 
 
 def _pid_alive(pid):
-    try:
-        import ctypes
-        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
-        if not handle:
-            return False
-        ctypes.windll.kernel32.CloseHandle(handle)
-        return True
-    except Exception:  # noqa: BLE001
-        return False
+    return _pid_running(pid)
 
 
 __all__ = ["Host", "HostError", "HostUnreachable", "GxError", "op_timeout",

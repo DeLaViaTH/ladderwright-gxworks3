@@ -1,0 +1,249 @@
+{
+  "ts": "2026-12-26T23:42:03+07:00",
+  "script": "live_host_orphan.py",
+  "engine": "GX Works3 1.130.0.1 / FX5U (hidden host, connection mode --reaccept)",
+  "source": "D:\\Deepseek\\ladderwright\\tests\\archive\\sample_FX5U.gx3",
+  "steps": {
+    "a_start": {
+      "started": true,
+      "pid": 25432,
+      "port": 7640
+    },
+    "a_open": {
+      "session_id": "s-858d73a57390",
+      "host_pid": 16416,
+      "daemon_pid": 25432,
+      "host_endpoint_present": true,
+      "endpoint_port": 7647,
+      "daemon_json_has_token": true,
+      "host_token_present": true,
+      "lock_exists": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "a_children": [
+      21368
+    ],
+    "a_host_kill": {
+      "killed_host": true,
+      "host_gone": true,
+      "child_alive_after_host_kill": true,
+      "call_error": {
+        "code": "OUTCOME_UNKNOWN",
+        "exit_code": 1,
+        "stage": "host",
+        "message": "OUTCOME_UNKNOWN: host call info failed: HostError: host process exited during plc_type (pid 16416) — do not auto-retry; inspect the file sha and run recover",
+        "details": {
+          "outcome": "outcome_unknown",
+          "leave_state": {
+            "modified": "unknown",
+            "compiled": "unknown"
+          },
+          "method": "info",
+          "session_id": "s-858d73a57390",
+          "call_id": "c-115611e50a",
+          "session_state": "unknown",
+          "error_type": "HostError",
+          "remediation": "do not retry blindly; re-read the file, compare its sha256 with the last known value and inspect the run receipt before another mutation"
+        }
+      },
+      "call_elapsed_s": 0.078,
+      "row": {
+        "session_id": "s-858d73a57390",
+        "state": "unknown",
+        "host_pid": null,
+        "readonly": false,
+        "lock_acquired": true
+      },
+      "ping": {
+        "pong": true,
+        "host_pid": null,
+        "sessions": 1
+      },
+      "children_gone": true,
+      "lock_still_held": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "a_close": {
+      "closed": [
+        "s-858d73a57390"
+      ],
+      "lock_after_close": false,
+      "stopped": true,
+      "daemon_gone": true,
+      "daemon_after": null
+    },
+    "b_start_open": {
+      "daemon_pid": 28500,
+      "session_id": "s-365b639e17b1",
+      "host_pid": 28212,
+      "host_children": [
+        11280
+      ],
+      "host_endpoint_present": true,
+      "host_port": 7696,
+      "host_token_present": true,
+      "lock_exists": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "b_daemon_killed": {
+      "killed_daemon": true,
+      "daemon_gone": true,
+      "host_still_alive": true,
+      "lock_still_exists": true,
+      "daemon_json_still_exists": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+      "read_daemon": null
+    },
+    "b_restart": {
+      "started": {
+        "started": true,
+        "pid": 5912,
+        "port": 7720
+      },
+      "recovered_keys": [
+        "host_reattach",
+        "orphan_sessions",
+        "stale_daemon",
+        "stale_locks"
+      ],
+      "host_reattach": {
+        "reattached": true,
+        "host_pid": 28212,
+        "port": 7696,
+        "sessions": [
+          "s-365b639e17b1"
+        ],
+        "states": {
+          "s-365b639e17b1": "open"
+        }
+      },
+      "stale_daemon_has_token": false,
+      "stale_endpoint_token_present": false,
+      "registry_host_pid": 28212,
+      "registry_host_endpoint_present": true,
+      "registry_session": {
+        "session_id": "s-365b639e17b1",
+        "state": "open",
+        "host_pid": 28212,
+        "mode": "copy",
+        "host_project_id": "102c000000000000a80339010000000000000000000000000100000000000000",
+        "lock_acquired": true
+      },
+      "lock_exists": true,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "b_call": {
+      "info_ok": true,
+      "info_error": null,
+      "row": {
+        "session_id": "s-365b639e17b1",
+        "state": "open",
+        "host_pid": 28212
+      },
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    },
+    "b_close_stop": {
+      "closed": [
+        "s-365b639e17b1"
+      ],
+      "lock_after_close": false,
+      "stopped": true,
+      "host_gone": true,
+      "children_gone": true,
+      "daemon_after": null,
+      "copy_sha": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262"
+    }
+  },
+  "checks": {
+    "a_host_only_kill_returned_ok": true,
+    "a_child_alive_after_host_kill": true,
+    "a_call_outcome_unknown": true,
+    "a_call_exit1": true,
+    "a_call_fast": true,
+    "a_row_unknown": true,
+    "a_row_host_pid_cleared": true,
+    "a_ping_host_pid_cleared": true,
+    "a_children_reaped": true,
+    "a_lock_kept_while_open": true,
+    "a_file_unchanged": true,
+    "a_source_unchanged": true,
+    "a_close_released_lock": true,
+    "a_closed_session": true,
+    "a_daemon_stopped": true,
+    "b_daemon_killed": true,
+    "b_host_survived_daemon_kill": true,
+    "b_lock_survived": true,
+    "b_restart_reattached": true,
+    "b_reattach_same_host_pid": true,
+    "b_reattach_session_listed": true,
+    "b_reattach_state_open": true,
+    "b_registry_host_pid_same": true,
+    "b_registry_session_present": true,
+    "b_registry_host_project_id": true,
+    "b_lock_reacquired": true,
+    "b_stale_daemon_token_stripped": true,
+    "b_call_info_after_reattach": true,
+    "b_row_open_after_call": true,
+    "b_file_unchanged": true,
+    "b_source_unchanged": true,
+    "b_close_released_lock": true,
+    "b_closed_session": true,
+    "b_host_exited_after_stop": true,
+    "b_children_exited": true,
+    "b_daemon_gone": true,
+    "b_copy_unchanged_end": true,
+    "b_source_unchanged_end": true,
+    "clean_daemon": true,
+    "clean_locks": true
+  },
+  "source_sha_before": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+  "locks_after": [],
+  "daemon_after": null,
+  "verdict": {
+    "ok": true,
+    "failed": [],
+    "passed": [
+      "a_call_exit1",
+      "a_call_fast",
+      "a_call_outcome_unknown",
+      "a_child_alive_after_host_kill",
+      "a_children_reaped",
+      "a_close_released_lock",
+      "a_closed_session",
+      "a_daemon_stopped",
+      "a_file_unchanged",
+      "a_host_only_kill_returned_ok",
+      "a_lock_kept_while_open",
+      "a_ping_host_pid_cleared",
+      "a_row_host_pid_cleared",
+      "a_row_unknown",
+      "a_source_unchanged",
+      "b_call_info_after_reattach",
+      "b_children_exited",
+      "b_close_released_lock",
+      "b_closed_session",
+      "b_copy_unchanged_end",
+      "b_daemon_gone",
+      "b_daemon_killed",
+      "b_file_unchanged",
+      "b_host_exited_after_stop",
+      "b_host_survived_daemon_kill",
+      "b_lock_reacquired",
+      "b_lock_survived",
+      "b_reattach_same_host_pid",
+      "b_reattach_session_listed",
+      "b_reattach_state_open",
+      "b_registry_host_pid_same",
+      "b_registry_host_project_id",
+      "b_registry_session_present",
+      "b_restart_reattached",
+      "b_row_open_after_call",
+      "b_source_unchanged",
+      "b_source_unchanged_end",
+      "b_stale_daemon_token_stripped",
+      "clean_daemon",
+      "clean_locks"
+    ]
+  },
+  "finished": "2026-12-26T23:42:25+07:00"
+}

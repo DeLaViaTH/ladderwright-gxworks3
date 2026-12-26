@@ -513,6 +513,38 @@ Each item records the symptom, the evidence, and what the tool now does.
   `test_session_fair_queue.py` (6), `test_host_abort.py` (2),
   `test_daemon_fairness_tool.py` (4).
 
+## 30. Host liveness, reconnectable host, and GX 1.130 app-error codes (M2 residuals, t54)
+
+- **Host-only kill vs socket inheritance.** The hidden GX child inherits the
+  host's socket, so killing only `Gxw3Host.exe` can leave the TCP connection
+  open.  `Host` now reads with `select` in short slices and polls host-process
+  liveness (`Popen.poll` / `GetExitCodeProcess`); live `20261226T234203`:
+  `OUTCOME_UNKNOWN` exit 1 in 0.078 s with a 20 s per-call timeout.  A real
+  timeout still maps to `HOST_TIMEOUT` 124 and retires the transport.
+- **Orphan host must survive a client reset.** The daemon's host runs
+  `--reaccept` (listens on a loopback port, hello token per connection).  When
+  the daemon is killed, the host's `StreamReader.ReadLine` can throw
+  `IOException`/reset instead of returning EOF; the reaccept loop must catch
+  that per client and keep accepting (otherwise the orphan host dies and the
+  new daemon gets `WinError 10054` during hello — live `20261226T234046`).
+  `daemon.json` carries `host_endpoint {pid, port, token}` and
+  `host_project_id`; the next daemon adopts the still-open host/sessions
+  (same pid, state `open`, lock re-acquired, `call info` ok); an in-flight
+  call adopts as `unknown` with `reattached_inflight`.  `stale_daemon` strips
+  the tokens.  Host pin updated (`registry/host.json`, sha256 `42b5aa2e…`).
+- **`SimpleVerifyProject` needs a non-empty report path.** On 1.130 an empty
+  report path returns rc `0x1001`; a temp file path succeeds with
+  `{"identical": true}` (probe `20261226T233505`).  `Project.verify` now uses a
+  temporary report file when `report_dir` is empty.
+- **0x1901/0x1902 are MELSOFT application errors** (`error_message`: "A
+  MELSOFT application error has occurred. Please restart.").  Live: after
+  `RenameObject` (hidden or visible) `ExportProjectXml` returns `0x1901`; save
+  does not restore export.  `DeleteProjectViewObject` on an imported ST FB
+  returns `0x1902` for object_type 1/8, `0x1001` otherwise.  The catalog maps
+  them to `GX_APP_ERROR` / `GX_EXPORT_WARNING` with a restart remediation;
+  restart GX Works3 / reopen a fresh host and do not rely on those two
+  operations on 1.130/FX5U.
+
 ## 29. Live GX exports are timestamped; token artifacts and host-death tests (M1/M2, t53)
 - **A generated payload rebuilt from a fresh export is different bytes every
   second.**  Every real GX export carries a new `fileHeader/@creationDateTime`.

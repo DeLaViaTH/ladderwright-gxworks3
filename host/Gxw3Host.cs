@@ -32,6 +32,7 @@ internal static class Program
         string selftest = null;
         string listenFile = null;
         string token = null;
+        bool reaccept = false;
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i] == "--connect" && i + 1 < args.Length) port = int.Parse(args[++i]);
@@ -39,11 +40,12 @@ internal static class Program
             else if (args[i] == "--dll" && i + 1 < args.Length) dll = args[++i];
             else if (args[i] == "--selftest" && i + 1 < args.Length) selftest = args[++i];
             else if (args[i] == "--token" && i + 1 < args.Length) token = args[++i];
+            else if (args[i] == "--reaccept") reaccept = true;
             else if (args[i] == "--version") { Console.WriteLine("gxw3host 0.1 (x86)"); return 0; }
         }
         if (port <= 0 && selftest == null && listenFile == null)
         {
-            Console.Error.WriteLine("usage: Gxw3Host.exe --connect PORT | --listen PORTFILE --token TOKEN [--dll PATH]");
+            Console.Error.WriteLine("usage: Gxw3Host.exe --connect PORT | --listen PORTFILE --token TOKEN [--reaccept] [--dll PATH]");
             return 2;
         }
         // A listening host is reachable by any local process; it must not accept a
@@ -52,6 +54,11 @@ internal static class Program
         if (listenFile != null && string.IsNullOrEmpty(token))
         {
             Console.Error.WriteLine("--listen requires --token");
+            return 2;
+        }
+        if (reaccept && listenFile == null)
+        {
+            Console.Error.WriteLine("--reaccept requires --listen");
             return 2;
         }
         System.Net.Sockets.TcpListener listener = null;
@@ -77,7 +84,43 @@ internal static class Program
                 int listenPort = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
                 File.WriteAllText(listenFile, listenPort.ToString(System.Globalization.CultureInfo.InvariantCulture), new UTF8Encoding(false));
                 listener.Server.ReceiveTimeout = 0;
-                client = listener.AcceptTcpClient();
+                // Default: one client only (gx3ctl.ps1 wrapper semantics).  With
+                // --reaccept the host keeps listening and accepts a fresh
+                // authenticated client after its current client disconnects, so
+                // a restarted session daemon can re-attach the still-open host
+                // (the COM project handles live in this process).
+                while (true)
+                {
+                    client = listener.AcceptTcpClient();
+                    client.NoDelay = true;
+                    bool authed;
+                    bool shouldExit = false;
+                    try
+                    {
+                        shouldExit = ServeClient(core, client, token, out authed);
+                    }
+                    catch (Exception)
+                    {
+                        // A client that disconnects abruptly (e.g. a killed
+                        // session daemon) surfaces as IOException / reset
+                        // instead of a clean EOF.  In --reaccept mode that must
+                        // not kill the host: drop this client and wait for the
+                        // next authenticated one so the orphan host can be
+                        // re-attached.  The single-client wrapper mode keeps the
+                        // old fail-fast behaviour.
+                        if (!reaccept) throw;
+                        authed = true;
+                        shouldExit = false;
+                    }
+                    try { client.Close(); } catch { }
+                    client = null;
+                    if (!authed)
+                    {
+                        if (reaccept) continue;
+                        return 3;
+                    }
+                    if (shouldExit || !reaccept) break;
+                }
                 listener.Stop();
                 listener = null;
             }
@@ -86,31 +129,10 @@ internal static class Program
                 client = new TcpClient();
                 client.NoDelay = true;
                 client.Connect("127.0.0.1", port);
-            }
-            using (NetworkStream net = client.GetStream())
-            using (StreamReader reader = new StreamReader(net, new UTF8Encoding(false)))
-            using (StreamWriter writer = new StreamWriter(net, new UTF8Encoding(false)))
-            {
-                writer.AutoFlush = true;
-                if (listenFile != null)
-                {
-                    // First line must be {"op":"hello","token":"..."} with the
-                    // token passed at launch.  Core.Hello builds the JSON reply;
-                    // the Python client fails with a clear HostUnreachable.
-                    string hello = reader.ReadLine();
-                    bool authed;
-                    writer.WriteLine(core.Hello(hello, token, out authed));
-                    if (!authed) return 3;
-                }
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    string response;
-                    try { response = core.Handle(line); }
-                    catch (Exception e) { response = Core.ErrorJson(e); }
-                    writer.WriteLine(response);
-                    if (core.ShouldExit) break;
-                }
+                bool authed;
+                ServeClient(core, client, null, out authed);
+                try { client.Close(); } catch { }
+                client = null;
             }
         }
         catch (Exception e)
@@ -125,6 +147,37 @@ internal static class Program
             if (client != null) client.Close();
         }
         return 0;
+    }
+
+    // Serve one client connection until it disconnects or asks the host to
+    // shut down.  Returns true when the host must exit.  A listening host
+    // requires {"op":"hello","token":"..."} as its first line; Core.Hello
+    // builds the reply and sets authed=false on a bad token.
+    private static bool ServeClient(Core core, TcpClient client, string token, out bool authed)
+    {
+        authed = true;
+        using (NetworkStream net = client.GetStream())
+        using (StreamReader reader = new StreamReader(net, new UTF8Encoding(false)))
+        using (StreamWriter writer = new StreamWriter(net, new UTF8Encoding(false)))
+        {
+            writer.AutoFlush = true;
+            if (token != null)
+            {
+                string hello = reader.ReadLine();
+                writer.WriteLine(core.Hello(hello, token, out authed));
+                if (!authed) return false;
+            }
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                string response;
+                try { response = core.Handle(line); }
+                catch (Exception e) { response = Core.ErrorJson(e); }
+                writer.WriteLine(response);
+                if (core.ShouldExit) return true;
+            }
+        }
+        return false;
     }
 }
 

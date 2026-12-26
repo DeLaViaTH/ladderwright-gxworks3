@@ -1,0 +1,96 @@
+{
+  "schema": "gxw3.receipt/2",
+  "run_id": "20261226T165136Z-d06099",
+  "ts": "2026-12-26T23:51:37+07:00",
+  "tool": {
+    "gxw3ctl": "0.2.0",
+    "hash_algo": "gxw3.file/1",
+    "protocol": 1,
+    "host_sha256": "42b5aa2ec23a6427d400f810dbce659e04066e13d312296ccd2dab7a3339ee7f",
+    "openif": 35
+  },
+  "op": "plc_stop",
+  "level": "C5",
+  "target": {
+    "project_path": "D:\\Deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226T234536\\sim.gx3",
+    "canonical_path": "d:\\deepseek\\ladderwright\\tests\\work\\live_capability_sweep\\20261226t234536\\sim.gx3",
+    "mode": "copy",
+    "kind": "project",
+    "target_kind": "project_file",
+    "attached": false,
+    "readonly": false
+  },
+  "before": {
+    "file_sha256": "3b6698f5ac92299c317deffd86f4516ba20f3044fcf2c444444de71dd8b8b262",
+    "flags": {
+      "compiled": true,
+      "modified": true
+    },
+    "state_hash": "4cc3bf3de3e4f446f1f359b74f6e50524c311828eb76404d7d26a1ead6114208"
+  },
+  "after": {},
+  "payload": {},
+  "checks": [
+    {
+      "name": "preflight_ok",
+      "want": true,
+      "got": true,
+      "ok": true,
+      "gating": true
+    },
+    {
+      "name": "gui_action",
+      "want": "stop",
+      "got": "stop",
+      "ok": true,
+      "gating": true
+    }
+  ],
+  "validations": {
+    "ok": true,
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "diff_summary": {},
+  "steps": [
+    {
+      "name": "preflight",
+      "level": "C5",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true
+    },
+    {
+      "name": "gui_stop",
+      "level": "C5",
+      "decision": "allowed",
+      "rc": 0,
+      "ok": true,
+      "gui_action": "stop"
+    }
+  ],
+  "cold_reopen": null,
+  "offline_verify": null,
+  "backup": null,
+  "artifacts": {},
+  "approval": "not_applicable",
+  "outcome": "committed",
+  "leave_state": {
+    "modified": true,
+    "compiled": true
+  },
+  "recover_note": null,
+  "duration_s": 0.332,
+  "gui_actions": [
+    {
+      "action": "stop",
+      "window": 28184002,
+      "button": 26544822,
+      "pid": 9544,
+      "title": "GX Simulator3"
+    }
+  ]
+}
