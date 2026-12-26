@@ -125,8 +125,8 @@ Because "the agent changed my PLC project" has to be *checkable*. Ladderwright i
 ## Quick start
 
 ```powershell
-git clone https://github.com/DeLaViaTH/ladderwright.git
-cd ladderwright
+git clone https://github.com/DeLaViaTH/ladderwright-gxworks3.git
+cd ladderwright-gxworks3
 python -m venv .venv
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 

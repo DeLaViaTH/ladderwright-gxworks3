@@ -9,7 +9,9 @@ documentation changes alone.
 
 ## 0.3.0 — first public release (Ladderwright) — 2026-12-26
 
-- Renamed the public project to **Ladderwright** (repository `DeLaViaTH/ladderwright`); the CLI and package
+- Repository renamed from `DeLaViaTH/ladderwright` to **`DeLaViaTH/ladderwright-gxworks3`** so the name says
+  which IDE it targets (GX Works3); GitHub redirects the old URLs.
+- Renamed the public project to **Ladderwright** (repository `DeLaViaTH/ladderwright-gxworks3`); the CLI and package
   stay `gxw3ctl`.  The public tree excludes vendor sample projects, bundled Python / venv, third-party study
   checkouts (`refs/`), raw live-work dirs and the stale pre-upgrade `AGENT_PROMPT.md`.  Local Windows user
   paths in evidence were redacted (`C:\Users\user`); `registry/evidence/*.json` sha256 values were recomputed
